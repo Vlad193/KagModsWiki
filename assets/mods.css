@@ -1,0 +1,6 @@
+/* "All mods" button added to every wiki page */
+.allmods{display:flex;align-items:center;gap:6px;flex:none;padding:6px 11px;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.allmods:hover{border-color:var(--acc);text-decoration:none}
+@media (max-width:900px){.allmods span{display:none}.allmods{padding:5px 10px}}
+.mi{width:18px;height:18px;flex:none;fill:currentColor}
+nav .home .mi{margin:0 -1px}

@@ -1,0 +1,9 @@
+/* Mod list page: no sidebar */
+header .brand{width:auto}
+.lang button{padding:6px 11px;border:0;background:none;font:600 13px "Segoe UI",system-ui,sans-serif;color:var(--dim);cursor:pointer}
+.lang button:hover{background:#231f35}.lang button.on{background:#e6b85c;color:#1b1406}
+main{margin:0 auto;max-width:900px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.mods .school-card{padding:28px 20px;gap:12px}.mods .school-card b{font:700 24px Georgia,serif}
+.mods img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated}
+@media (max-width:900px){header .brand b{display:inline}}
