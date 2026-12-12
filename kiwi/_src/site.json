@@ -3,9 +3,9 @@
   "version": "v1.8",
   "short": "KIWI",
   "tagline": {
-    "ua": "Вікі мода KAG KIWI: війна двох королівств, Cletta та Imperata, з вогнепальною зброєю, танками й захопленням таборів.",
-    "ru": "Вики мода KAG KIWI: война двух королевств, Клеты и Императы, с огнестрельным оружием, танками и захватом лагерей.",
-    "en": "Wiki for the KAG KIWI mod: two kingdoms, Cletta and Imperata, at war with firearms, tanks and camp capture."
+    "ua": "Вікі мода KAG KIWI: війна двох королівств, Cletta та Imperata, з вогнепальною зброєю, танками й захопленням таборів.<br><br><img src=\"assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;border-radius:14px\"><br><br><img src=\"assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"> &nbsp; <img src=\"assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"><br><small>Cletta &nbsp;·&nbsp; Imperata</small>",
+    "ru": "Вики мода KAG KIWI: война двух королевств, Клеты и Императы, с огнестрельным оружием, танками и захватом лагерей.<br><br><img src=\"../assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;border-radius:14px\"><br><br><img src=\"../assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"> &nbsp; <img src=\"../assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"><br><small>Клета &nbsp;·&nbsp; Императа</small>",
+    "en": "Wiki for the KAG KIWI mod: two kingdoms, Cletta and Imperata, at war with firearms, tanks and camp capture.<br><br><img src=\"../assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;border-radius:14px\"><br><br><img src=\"../assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"> &nbsp; <img src=\"../assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"><br><small>Cletta &nbsp;·&nbsp; Imperata</small>"
   },
   "footer": {
     "ua": "Складено з коду мода KAG KIWI (коміт 4d5c32e). У грі не перевірено.",
@@ -13,36 +13,170 @@
     "en": "Compiled from the KAG KIWI mod source (commit 4d5c32e). Not verified in game."
   },
   "cta": [
-    {"page": "start", "label": {"ua": "Почати грати", "ru": "Начать играть", "en": "Start playing"}},
-    {"page": "rifles", "label": {"ua": "Арсенал", "ru": "Арсенал", "en": "Arsenal"}}
+    {
+      "page": "start",
+      "label": {
+        "ua": "Почати грати",
+        "ru": "Начать играть",
+        "en": "Start playing"
+      }
+    },
+    {
+      "page": "rifles",
+      "label": {
+        "ua": "Арсенал",
+        "ru": "Арсенал",
+        "en": "Arsenal"
+      }
+    }
   ],
   "featured": "arsenal",
-  "featured_title": {"ua": "Арсенал", "ru": "Арсенал", "en": "Arsenal"},
+  "featured_title": {
+    "ua": "Арсенал",
+    "ru": "Арсенал",
+    "en": "Arsenal"
+  },
   "groups": [
-    {"id": "start", "title": {"ua": "Початок", "ru": "Начало", "en": "Getting started"}, "pages": ["about", "start"]},
-    {"id": "match", "title": {"ua": "Матч", "ru": "Матч", "en": "The match"}, "pages": ["camps", "ranks", "economy"]},
-    {"id": "arsenal", "title": {"ua": "Арсенал", "ru": "Арсенал", "en": "Arsenal"}, "pages": ["pistols", "rifles", "shotguns", "heavy", "explosives", "melee"]},
-    {"id": "soldier", "title": {"ua": "Солдат", "ru": "Солдат", "en": "The soldier"}, "pages": ["health", "gear"]},
-    {"id": "base", "title": {"ua": "База й техніка", "ru": "База и техника", "en": "Base and vehicles"}, "pages": ["shops", "building", "vehicles"]},
-    {"id": "extra", "title": {"ua": "Додаток", "ru": "Приложение", "en": "Appendix"}, "pages": ["unknown"]}
+    {
+      "id": "start",
+      "title": {
+        "ua": "Початок",
+        "ru": "Начало",
+        "en": "Getting started"
+      },
+      "pages": [
+        "about",
+        "start"
+      ]
+    },
+    {
+      "id": "match",
+      "title": {
+        "ua": "Матч",
+        "ru": "Матч",
+        "en": "The match"
+      },
+      "pages": [
+        "camps",
+        "ranks",
+        "economy"
+      ]
+    },
+    {
+      "id": "arsenal",
+      "title": {
+        "ua": "Арсенал",
+        "ru": "Арсенал",
+        "en": "Arsenal"
+      },
+      "pages": [
+        "pistols",
+        "rifles",
+        "shotguns",
+        "heavy",
+        "explosives",
+        "melee",
+        "ammo"
+      ]
+    },
+    {
+      "id": "soldier",
+      "title": {
+        "ua": "Солдат",
+        "ru": "Солдат",
+        "en": "The soldier"
+      },
+      "pages": [
+        "health",
+        "gear"
+      ]
+    },
+    {
+      "id": "base",
+      "title": {
+        "ua": "База й техніка",
+        "ru": "База и техника",
+        "en": "Base and vehicles"
+      },
+      "pages": [
+        "shops",
+        "building",
+        "vehicles"
+      ]
+    },
+    {
+      "id": "extra",
+      "title": {
+        "ua": "Додаток",
+        "ru": "Приложение",
+        "en": "Appendix"
+      },
+      "pages": [
+        "unknown"
+      ]
+    }
   ],
   "pages": {
-    "about": {"icon": "camp.png"},
-    "start": {"icon": "hammer.png"},
-    "camps": {"icon": "camp.png"},
-    "ranks": {"icon": "helm.png"},
-    "economy": {"icon": "steel.png"},
-    "pistols": {"color": "#f2c14e", "icon": "revolver.png"},
-    "rifles": {"color": "#6fd3a0", "icon": "assault.png"},
-    "shotguns": {"color": "#ff9d5c", "icon": "pumpshotgun.png"},
-    "heavy": {"color": "#ff6b6b", "icon": "bazooka.png"},
-    "explosives": {"color": "#c792ea", "icon": "frag.png"},
-    "melee": {"color": "#6fbfe6", "icon": "shovel.png"},
-    "health": {"icon": "firstaid.png"},
-    "gear": {"icon": "medhelm.png"},
-    "shops": {"icon": "craft.png"},
-    "building": {"icon": "hammer.png"},
-    "vehicles": {"icon": "tank.png"},
-    "unknown": {"icon": "bino.png"}
+    "about": {
+      "icon": "camp.png"
+    },
+    "start": {
+      "icon": "hammer.png"
+    },
+    "camps": {
+      "icon": "camp.png"
+    },
+    "ranks": {
+      "icon": "helm.png"
+    },
+    "economy": {
+      "icon": "steel.png"
+    },
+    "pistols": {
+      "color": "#f2c14e",
+      "icon": "revolver.png"
+    },
+    "rifles": {
+      "color": "#6fd3a0",
+      "icon": "assault.png"
+    },
+    "shotguns": {
+      "color": "#ff9d5c",
+      "icon": "pumpshotgun.png"
+    },
+    "heavy": {
+      "color": "#ff6b6b",
+      "icon": "bazooka.png"
+    },
+    "explosives": {
+      "color": "#c792ea",
+      "icon": "frag.png"
+    },
+    "melee": {
+      "color": "#6fbfe6",
+      "icon": "shovel.png"
+    },
+    "health": {
+      "icon": "firstaid.png"
+    },
+    "gear": {
+      "icon": "medhelm.png"
+    },
+    "shops": {
+      "icon": "craft.png"
+    },
+    "building": {
+      "icon": "hammer.png"
+    },
+    "vehicles": {
+      "icon": "tank.png"
+    },
+    "unknown": {
+      "icon": "bino.png"
+    },
+    "ammo": {
+      "color": "#e6d36f",
+      "icon": "ammo.png"
+    }
   }
 }
