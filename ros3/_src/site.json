@@ -1,0 +1,212 @@
+{
+ "name": "Realm of Secrets",
+ "badge": "3",
+ "version": "v5",
+ "tagline": {
+  "ua": "Вікі моду для King Arthur's Gold: тіло, магія, ремесло й таємниці світу.",
+  "ru": "Вики мода для King Arthur's Gold: тело, магия, ремесло и тайны мира.",
+  "en": "Wiki for a King Arthur's Gold mod: body, magic, crafting and the secrets of the world."
+ },
+ "footer": {
+  "ua": "Складено з коду моду ROS_v5. У грі не перевірено.",
+  "ru": "Составлено по коду мода ROS_v5. В игре не проверено.",
+  "en": "Compiled from the ROS_v5 mod code. Not tested in game."
+ },
+ "cta": [
+  {
+   "page": "start",
+   "label": {
+    "ua": "Почати грати",
+    "ru": "Начать играть",
+    "en": "Start playing"
+   }
+  },
+  {
+   "page": "howschool",
+   "label": {
+    "ua": "Обрати школу магії",
+    "ru": "Выбрать школу магии",
+    "en": "Choose a magic school"
+   }
+  }
+ ],
+ "featured": "g4",
+ "featured_title": {
+  "ua": "Школи магії",
+  "ru": "Школы магии",
+  "en": "Schools of magic"
+ },
+ "short": "RoS3",
+ "groups": [
+  {
+   "id": "g1",
+   "title": {
+    "ua": "Початок",
+    "ru": "Начало",
+    "en": "Getting started"
+   },
+   "pages": [
+    "about",
+    "start"
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "ua": "Тіло",
+    "ru": "Тело",
+    "en": "Body"
+   },
+   "pages": [
+    "body",
+    "damage",
+    "surgery",
+    "food"
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "ua": "Магія",
+    "ru": "Магия",
+    "en": "Magic"
+   },
+   "pages": [
+    "magic",
+    "howschool"
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "ua": "Школи",
+    "ru": "Школы",
+    "en": "Schools"
+   },
+   "pages": [
+    "soul",
+    "spirit",
+    "blood",
+    "nature",
+    "heat",
+    "light",
+    "dark"
+   ]
+  },
+  {
+   "id": "g5",
+   "title": {
+    "ua": "Спорядження",
+    "ru": "Снаряжение",
+    "en": "Equipment"
+   },
+   "pages": [
+    "staffs",
+    "ward",
+    "enchants",
+    "weapons"
+   ]
+  },
+  {
+   "id": "g6",
+   "title": {
+    "ua": "Споруди",
+    "ru": "Постройки",
+    "en": "Structures"
+   },
+   "pages": [
+    "altar",
+    "build"
+   ]
+  },
+  {
+   "id": "g7",
+   "title": {
+    "ua": "Ремесло",
+    "ru": "Ремесло",
+    "en": "Crafting"
+   },
+   "pages": [
+    "metal",
+    "anvil",
+    "recipes"
+   ]
+  },
+  {
+   "id": "g8",
+   "title": {
+    "ua": "Дослідження",
+    "ru": "Исследования",
+    "en": "Research"
+   },
+   "pages": [
+    "research"
+   ]
+  },
+  {
+   "id": "g9",
+   "title": {
+    "ua": "Істоти",
+    "ru": "Существа",
+    "en": "Creatures"
+   },
+   "pages": [
+    "ghosts",
+    "beings"
+   ]
+  },
+  {
+   "id": "g10",
+   "title": {
+    "ua": "Світ",
+    "ru": "Мир",
+    "en": "World"
+   },
+   "pages": [
+    "plants",
+    "world"
+   ]
+  },
+  {
+   "id": "g11",
+   "title": {
+    "ua": "Додаток",
+    "ru": "Приложение",
+    "en": "Appendix"
+   },
+   "pages": [
+    "unknown"
+   ]
+  }
+ ],
+ "pages": {
+  "soul": {
+   "color": "#6fe6e6",
+   "frame": 4
+  },
+  "spirit": {
+   "color": "#c9f0c9",
+   "frame": 5
+  },
+  "blood": {
+   "color": "#ff6a4d",
+   "frame": 3
+  },
+  "nature": {
+   "color": "#b5e24e",
+   "frame": 2
+  },
+  "heat": {
+   "color": "#ffb65c",
+   "frame": 1
+  },
+  "light": {
+   "color": "#ffe98a",
+   "frame": 6
+  },
+  "dark": {
+   "color": "#b183e8",
+   "frame": 7
+  }
+ }
+}

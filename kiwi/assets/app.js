@@ -14,7 +14,7 @@ q.addEventListener('input',()=>{
   return [score,e]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,12);
  res.innerHTML=found.length?found.map(([,e])=>{const at=Math.max(0,e[3].toLowerCase().indexOf(words[0])-50);
   return '<a href="'+root+e[0]+'"><b>'+esc(e[1])+'</b>'+(e[2]?' › '+esc(e[2]):'')+'<small>'+(at?'…':'')+paint(mark(e[3].slice(at,at+150),words))+'…</small></a>'}).join('')
-  :'<div class="none">'+(document.body.dataset.none||'Нічого не знайдено')+'</div>';
+  :'<div class="none">'+(document.body.dataset.none||'Nothing found')+'</div>';
  res.style.display='block';
 });
 q.addEventListener('keydown',e=>{const a=[...res.querySelectorAll('a')];

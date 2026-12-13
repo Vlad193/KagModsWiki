@@ -70,7 +70,7 @@ h2{font-family:Georgia,serif;font-size:24px;margin:38px 0 14px}
 @media (max-width:900px){.lang a{padding:5px 7px;font-size:12px}}
 /* flags next to UA / RU / EN (the order of the languages is fixed) */
 .lang a{display:flex;align-items:center;gap:6px}
-.lang a::before{content:"";width:20px;height:16px;flex:none;background:url(img/flag_ua.png) 0 0/100% 100% no-repeat;image-rendering:pixelated}
-.lang a:nth-child(2)::before{background-image:url(img/flag_ru.png)}
-.lang a:nth-child(3)::before{background-image:url(img/flag_en.png)}
+.lang a::before{content:"";width:20px;height:16px;flex:none;background:url(img/flag_en.png) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.lang a:nth-child(2)::before{background-image:url(img/flag_ua.png)}
+.lang a:nth-child(3)::before{background-image:url(img/flag_ru.png)}
 @media (max-width:900px){.lang a{font-size:0;gap:0;padding:7px 8px}}

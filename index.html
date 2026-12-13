@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAG Mods Wiki</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/hub.css"></head><body>
-<header><a class="brand" href="index.html"><b>KAG Mods Wiki</b><small>Built with Claude AI</small></a><div class="lang"><button type="button" data-set="ua" class="on">UA</button><button type="button" data-set="ru">RU</button><button type="button" data-set="en">EN</button></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAG Mods Wiki</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/hub.css"></head><body>
+<header><a class="brand" href="index.html"><b>KAG Mods Wiki</b><small>Built with Claude AI</small></a><div class="lang"><button type="button" data-set="en" class="on">EN</button><button type="button" data-set="ua">UA</button><button type="button" data-set="ru">RU</button></div></header>
 <main>
-<div class="banner"><h1>KAG Mods Wiki</h1><p id="tagline">Вікі модів для King Arthur's Gold. Оберіть мод.</p></div>
+<div class="banner"><h1>KAG Mods Wiki</h1><p id="tagline">Wikis for King Arthur's Gold mods. Pick a mod.</p></div>
 <div class="mods">
-<a class="school-card" style="--c:#e6b85c" data-mod="ros3" href="ros3/index.html"><img src="assets/img/ros3.png" alt=""><b>Realm of Secrets 3</b><small id="ros3">Тіло, магія, ремесло й таємниці світу.</small></a>
-<a class="school-card" style="--c:#6fd3a0" data-mod="kiwi" href="kiwi/index.html"><img src="assets/img/kiwi.png" alt=""><b>KIWI</b><small id="kiwi">Війна двох королівств: вогнепальна зброя, танки й захоплення таборів.</small></a>
-<a class="school-card" style="--c:#e2503f" data-mod="tcr" href="tcr/index.html"><img src="assets/img/tcr.png" alt=""><b>Territory Control: Reforged</b><small id="tcr">Війна фракцій: виробництво, зброя, техніка, препарати й боги.</small></a>
- <a class="school-card" style="--c:#5aa9e6" data-mod="ww" href="ww/index.html"><img src="assets/img/ww.png" alt=""><b>Wizard Wars</b><small id="ww">Дуелі магів: десять класів, понад 130 заклинань і мана.</small></a>
+<a class="school-card" style="--c:#e6b85c" data-mod="ros3" href="ros3/index.html"><img src="assets/img/ros3.png" alt=""><b>Realm of Secrets 3</b><small id="ros3">Body, magic, crafting and the secrets of the world.</small></a>
+<a class="school-card" style="--c:#6fd3a0" data-mod="kiwi" href="kiwi/index.html"><img src="assets/img/kiwi.png" alt=""><b>KIWI</b><small id="kiwi">Two kingdoms at war: firearms, tanks and camp capture.</small></a>
+<a class="school-card" style="--c:#e2503f" data-mod="tcr" href="tcr/index.html"><img src="assets/img/tcr.png" alt=""><b>Territory Control: Reforged</b><small id="tcr">A war of factions: industry, weapons, vehicles, drugs and gods.</small></a>
+ <a class="school-card" style="--c:#5aa9e6" data-mod="ww" href="ww/index.html"><img src="assets/img/ww.png" alt=""><b>Wizard Wars</b><small id="ww">Wizard duels: ten classes, over 130 spells and mana.</small></a>
 </div>
 </main>
 <script>
@@ -20,11 +20,11 @@ const TEXT={
 const KEY='kagModsLang';
 const saved=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 function show(lang){
- if(!TEXT[lang])lang='ua';
+ if(!TEXT[lang])lang='en';
  const t=TEXT[lang];
  document.documentElement.lang=t.code;
  for(const id of ['tagline','ros3','kiwi','tcr','ww'])document.getElementById(id).textContent=t[id];
- document.querySelectorAll('[data-mod]').forEach(a=>a.href=a.dataset.mod+(lang==='ua'?'':'/'+lang)+'/index.html');
+ document.querySelectorAll('[data-mod]').forEach(a=>a.href=a.dataset.mod+(lang==='en'?'':'/'+lang)+'/index.html');
  document.querySelectorAll('[data-set]').forEach(b=>b.classList.toggle('on',b.dataset.set===lang));
 }
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{try{localStorage.setItem(KEY,b.dataset.set)}catch(e){}show(b.dataset.set)});
