@@ -3,9 +3,9 @@
   "version": "v1.8",
   "short": "KIWI",
   "tagline": {
-    "ua": "Вікі мода KAG KIWI: війна двох королівств, Cletta та Imperata, з вогнепальною зброєю, танками й захопленням таборів.<br><br><img src=\"assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;border-radius:14px\"><br><br><img src=\"assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"> &nbsp; <img src=\"assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"><br><small>Cletta &nbsp;·&nbsp; Imperata</small>",
-    "ru": "Вики мода KAG KIWI: война двух королевств, Клеты и Императы, с огнестрельным оружием, танками и захватом лагерей.<br><br><img src=\"../assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;border-radius:14px\"><br><br><img src=\"../assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"> &nbsp; <img src=\"../assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"><br><small>Клета &nbsp;·&nbsp; Императа</small>",
-    "en": "Wiki for the KAG KIWI mod: two kingdoms, Cletta and Imperata, at war with firearms, tanks and camp capture.<br><br><img src=\"../assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;border-radius:14px\"><br><br><img src=\"../assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"> &nbsp; <img src=\"../assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:middle;max-width:100%;width:96px\"><br><small>Cletta &nbsp;·&nbsp; Imperata</small>"
+    "ua": "Вікі мода KAG KIWI: війна двох королівств, Cletta та Imperata, з вогнепальною зброєю, танками й захопленням таборів.<br><br><span style=\"display:block;max-width:480px;margin:auto\"><img src=\"assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;width:100%;vertical-align:middle\"><br><br><span style=\"display:flex;justify-content:center;gap:6%\"><img src=\"assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;width:26.667%;vertical-align:middle\"><img src=\"assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;width:26.667%;vertical-align:middle\"></span><small>Cletta &nbsp;·&nbsp; Imperata</small></span>",
+    "ru": "Вики мода KAG KIWI: война двух королевств, Клеты и Императы, с огнестрельным оружием, танками и захватом лагерей.<br><br><span style=\"display:block;max-width:480px;margin:auto\"><img src=\"../assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;width:100%;vertical-align:middle\"><br><br><span style=\"display:flex;justify-content:center;gap:6%\"><img src=\"../assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;width:26.667%;vertical-align:middle\"><img src=\"../assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;width:26.667%;vertical-align:middle\"></span><small>Клета &nbsp;·&nbsp; Императа</small></span>",
+    "en": "Wiki for the KAG KIWI mod: two kingdoms, Cletta and Imperata, at war with firearms, tanks and camp capture.<br><br><span style=\"display:block;max-width:480px;margin:auto\"><img src=\"../assets/img/poster.png\" alt=\"\" style=\"image-rendering:pixelated;width:100%;vertical-align:middle\"><br><br><span style=\"display:flex;justify-content:center;gap:6%\"><img src=\"../assets/img/emblem_c.png\" alt=\"\" style=\"image-rendering:pixelated;width:26.667%;vertical-align:middle\"><img src=\"../assets/img/emblem_i.png\" alt=\"\" style=\"image-rendering:pixelated;width:26.667%;vertical-align:middle\"></span><small>Cletta &nbsp;·&nbsp; Imperata</small></span>"
   },
   "footer": {
     "ua": "Складено з коду мода KAG KIWI (коміт 4d5c32e). У грі не перевірено.",
@@ -76,7 +76,8 @@
         "heavy",
         "explosives",
         "melee",
-        "ammo"
+        "ammo",
+        "attachments"
       ]
     },
     {
@@ -177,6 +178,10 @@
     "ammo": {
       "color": "#e6d36f",
       "icon": "ammo.png"
+    },
+    "attachments": {
+      "color": "#8fa8ff",
+      "icon": "bayonet.png"
     }
   }
 }

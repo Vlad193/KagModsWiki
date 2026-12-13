@@ -1,176 +1,334 @@
 #!/usr/bin/env python3
 """Compose the wiki pictures from the mod's own sprites.
 
-usage: python -I make_images.py <path to kag-kiwi>      (writes into ./img)
+usage: python -I make_images.py <path to kag-kiwi> [<KAG>/Base]   (writes into ./img)
 
-Layers, offsets and frames follow the mod's scripts and configs; images are
-scaled up with nearest-neighbour so pages can show them at their natural size.
+Every picture is saved 1:1 (one file pixel = one art pixel). make_pages.py then
+gives all pictures of a page the same zoom. Layers, offsets and frames follow the
+mod's scripts and configs.
 """
 import os, re, sys
-from PIL import Image
+from PIL import Image, ImageDraw
 
-MOD = sys.argv[1]
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sprites import Mod, canvas, trim
+
+MOD = Mod(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img')
-
-PNG, CFG = {}, []
-for folder, _, files in os.walk(MOD):
-    for f in files:
-        path = os.path.join(folder, f)
-        if f.lower().endswith('.png'):
-            PNG.setdefault(f.lower(), path)
-        elif f.lower().endswith('.cfg'):
-            CFG.append(path)
+CLETTA, IMPERATA = 6, 1
 
 
-def sheet(name):
-    return Image.open(PNG[name.lower()]).convert('RGBA')
+def save(name, im):
+    im.save(os.path.join(OUT, name + '.png'))
 
 
-def frame(name, w=None, h=None, n=0):
-    im = sheet(name)
-    w, h = w or im.width, h or im.height
-    cols = max(1, im.width // w)
-    x, y = (n % cols) * w, (n // cols) * h
-    return im.crop((x, y, x + w, y + h))
+def center(w, h, im):
+    return canvas(w, h, [(im, (w - im.width) // 2, (h - im.height) // 2)])
 
 
-def trim(im):
-    box = im.getbbox()
-    return im.crop(box) if box else im
-
-
-def save(name, im, scale=2):
-    im.resize((im.width * scale, im.height * scale), Image.NEAREST).save(os.path.join(OUT, name + '.png'))
-
-
-def canvas(w, h, layers):
-    """layers: (image, x, y) from back to front."""
-    c = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+def put(layers, size=None):
+    """Layers given as (image, x, y) that may fall partly outside the canvas."""
+    c = Image.new('RGBA', size, (0, 0, 0, 0))
     for im, x, y in layers:
-        c.alpha_composite(im, (x, y))
+        c.paste(im, (x, y), im) if x < 0 or y < 0 else c.alpha_composite(im, (x, y))
     return c
 
 
-def recolour(im, team):
-    """The engine's team palette swap: colours of column 0 become column <team>."""
-    pal = sheet('TeamPalette.png')
-    swap = {pal.getpixel((0, y))[:3]: pal.getpixel((team, y))[:3] for y in range(pal.height)}
-    out = im.copy()
-    px = out.load()
-    for x in range(out.width):
-        for y in range(out.height):
-            r, g, b, a = px[x, y]
-            if a and (r, g, b) in swap:
-                px[x, y] = swap[r, g, b] + (a,)
-    return out
-
-
-# --- inventory icons, the same picture the game shows in menus -----------------
-ITEMS = ('lowcal highpow shells draground tankshells fuelcanister froggy molotov abomb bigbomb nuka '
-         'landmine tankmine helm hehelm medhelm bino food firstaid bigmedkit bandage knightshield '
-         'riotshield pointer bayonet underbarrelnader wrench masonhammer shovel sugoma drug mat_steel dirtpile').split()
-
-
-def cfg_value(text, key):
-    m = re.search(r'^[ \t]*[$@]?(?:[a-z0-9]+[_ \t]+)?' + key + r'[ \t]*=[ \t]*([^\r\n#]+)', text, re.M)
-    return m.group(1).strip() if m else ''
-
-
-def item_icons():
-    done = set()
-    for path in CFG:
-        text = open(path, encoding='utf-8-sig', errors='replace').read()
-        m = re.search(r'^\$name\s*=\s*(\S+)', text, re.M)
-        if not m or m.group(1) not in ITEMS or m.group(1) in done:
-            continue
-        name = m.group(1)
-        icon = cfg_value(text, 'inventory_icon')
-        if not icon.lower().endswith('.png'):
-            icon = cfg_value(text, 'sprite_texture')
-        w = int(cfg_value(text, 'inventory_icon_frame_width') or 0) or int(cfg_value(text, r'sprite_frame_width') or 0)
-        h = int(cfg_value(text, 'inventory_icon_frame_height') or 0) or int(cfg_value(text, r'sprite_frame_height') or 0)
-        n = int(cfg_value(text, 'inventory_icon_frame') or 0)
-        if icon.lower() not in PNG:
-            continue
-        im = sheet(icon)
-        if w and h and n >= (im.width // w) * (im.height // h):
-            n = 0                                   # the config points past the sheet
-        if name == 'food':
-            n = 5                                   # the Armory sells "$food_5$", the burger
-        save('i_' + name, trim(frame(icon, w, h, n)), 2)
-        done.add(name)
-    print('item icons:', len(done), 'missing:', sorted(set(ITEMS) - done))
+def frame(name, w=None, h=None, n=0, team=0):
+    return MOD.recolour(MOD.frame(name, w, h, n), team)
 
 
 # --- guns -----------------------------------------------------------------------
+# name: file, frame w, frame h, SPRITE_TRANSLATION, sprite offset y, ADDON, ADDON_UNDER_BARREL
+GUNS = {
+    'revolver': ('nagant.png', 12, 8, (4, 2), 0, (1, -5), (7, 1)),
+    'semipistol': ('c96.png', 14, 8, (5, 2), 0, (2, -5), (9, 1)),
+    'drumsmg': ('ppsh.png', 20, 10, (5, 3), 0, (-2, -6), (10, 2)),
+    'pocketsmg': ('uzi.png', 18, 16, (5, 5), 2, (-1, -7), (10, 0)),
+    'semirifle': ('svt.png', 24, 8, (7, 2), 0, (-2, -6), (13, 1)),
+    'assault': ('m16.png', 24, 10, (8, 2), 0, (-1, -6), (8, 3)),
+    'sniper': ('Niper.png', 32, 10, (9, 2), 0, (-2, -6), (18, 0)),
+    'atr': ('ATR.png', 48, 16, (19, 1), 0, (-2, -6), (26, 2)),
+    'pumpshotgun': ('shaggy.png', 20, 8, (5, 2), 0, (3, -5), (13, 1)),
+    'autoshotgun': ('PTZ.png', 24, 8, (7, 2), 0, (-2, -6), (13, 0)),
+    'nader': ('GrenadeLauncher.png', 20, 8, (5, 2), 0, (-1, -4), (12, 4)),
+    'bazooka': ('RocketLauncher.png', 24, 12, (-1, 2), 0, (-2, -6), (15, 2)),
+    'multibazooka': ('multi_shot_bazooka.png', 38, 16, (-5, 1), 2, (-2, -7), (13, 5)),
+    'flamer': ('flamethrower.png', 28, 12, (14, 1), 0, (-1, -6), (8, 3)),
+    'highmg': ('high_mg.png', 42, 14, (8, 0), 0, (-4, -8), (10, 2)),
+}
+# name: file, frame, PICKUP offset of the addon, its sprite offset (x forward)
+ADDONS = {
+    'pointer': ('att_laserpointer.png', 11, 4, (-4, 0), (2, 2)),
+    'bayonet': ('Bayonet.png', 14, 6, (-4, -2), (0, 0)),
+    'nader': ('Podstvolnik.png', 10, 4, (0, 0), (0, 0)),
+}
+COMBOS = {
+    'svt_bayonet': ('semirifle', ['bayonet']),
+    'm16_full': ('assault', ['pointer', 'nader']),
+    'sniper_pointer': ('sniper', ['pointer']),
+    'ppsh_bayonet': ('drumsmg', ['bayonet']),
+    'ppsh_nader': ('drumsmg', ['nader']),
+}
+
+
+def gun_layers(name, x, y, addons=(), team=0):
+    """The gun centred on (x, y) with its attachments, as (image, left, top)."""
+    f, w, h, _, so, top, under = GUNS[name]
+    im = frame(f, w, h, 0, team)
+    layers = [(im, x - w // 2, y - h // 2)]
+    for a in addons:
+        af, aw, ah, plug, off = ADDONS[a]
+        socket = top if a == 'pointer' else under
+        cx = x + socket[0] + plug[0] + off[0]
+        cy = y + socket[1] - so + plug[1] + off[1]
+        layers.append((frame(af, aw, ah, 0, team), cx - aw // 2, cy - ah // 2))
+    return layers
+
+
 def guns():
-    for name, src, w, h in [
-            ('revolver', 'nagant.png', 12, 8), ('semipistol', 'c96.png', 14, 8), ('drumsmg', 'ppsh.png', 20, 10),
-            ('pocketsmg', 'uzi.png', 18, 16), ('semirifle', 'svt.png', 24, 8), ('assault', 'm16.png', 24, 10),
-            ('sniper', 'Niper.png', 32, 10), ('atr', 'ATR.png', 48, 16), ('pumpshotgun', 'shaggy.png', 20, 8),
-            ('autoshotgun', 'PTZ.png', 24, 8), ('nader', 'GrenadeLauncher.png', 20, 8),
-            ('bazooka', 'RocketLauncher.png', 24, 12), ('multibazooka', 'multi_shot_bazooka.png', 38, 16),
-            ('flamer', 'flamethrower.png', 28, 12), ('highmg', 'high_mg.png', 42, 14)]:
-        save('g_' + name, trim(frame(src, w, h)), 3)
+    for name, (f, w, h, *_) in GUNS.items():
+        save('g_' + name, center(48, 16, trim(frame(f, w, h))))
+    for combo, (gun, addons) in COMBOS.items():
+        save('a_' + combo, center(64, 24, trim(put(gun_layers(gun, 32, 12, addons), (80, 32)))))
 
 
-# --- soldiers -------------------------------------------------------------------
-def soldier(team, officer, hat=None):
-    """SoldierAnim.as: torso frame 0 (40 for officers), arms 10, legs 20; RunnerHead.as: head and hat."""
-    def part(n):
-        return recolour(frame('SoldierParts.png', 32, 32, n), team)
-    top = 6
-    layers = [(part(40 if officer else 0), 0, top), (part(20), 0, top), (part(10), 0, top),
-              (recolour(frame('GruntHead.png', 16, 16, 0), team), 9, top + 6)]
+# --- soldiers ---------------------------------------------------------------------
+# The body parts share one 32x32 frame; the head sits where SoldierMale.png has its
+# marker pixel (RunnerHead.as); the blob's centre is 4 px below the frame centre.
+HEAD = {'stand': (17, 16), 'prone': (20, 22)}
+
+
+def part(n, team):
+    return frame('SoldierParts.png', 32, 32, n, team)
+
+
+def head_layers(fx, fy, pose, team, hat):
+    mx, my = HEAD[pose]
+    layers = [(frame('GruntHead.png', 16, 16, 0, team), fx + mx - 8, fy + my - 10)]
     if hat:
-        layers.append((recolour(frame(hat + '.png', 32, 32, 0), team), 0, top - 4))
-    return canvas(32, 40, layers)
+        layers.append((frame(hat + '.png', 32, 32, 0, team), fx + mx - 17, fy + my - 20))
+    return layers
+
+
+def helmet(team, officer=False):
+    return ('sov' if team == CLETTA else 'imp') + ('_cap' if officer else '_helm')
+
+
+def soldier(team, officer, hat=None):
+    fx, fy = 0, 6
+    layers = [(part(40 if officer else 0, team), fx, fy), (part(20, team), fx, fy), (part(10, team), fx, fy)]
+    return put(layers + head_layers(fx, fy, 'stand', team, hat), (32, 40))
 
 
 def soldiers():
-    for team, t, nation in ((6, 'c', 'sov'), (1, 'i', 'imp')):
+    for team, t in ((CLETTA, 'c'), (IMPERATA, 'i')):
         for officer, r in ((False, 'sol'), (True, 'off')):
-            save('s_%s_%s' % (t, r), trim(soldier(team, officer)), 5)
-            save('s_%s_%s_helm' % (t, r), trim(soldier(team, officer, nation + ('_cap' if officer else '_helm'))), 5)
-    save('s_medic', trim(soldier(6, False, 'hat_medhelm')), 5)
-    save('s_blast', trim(soldier(6, False, 'hat_hehelm')), 5)
+            save('s_%s_%s' % (t, r), soldier(team, officer))
+            save('s_%s_%s_helm' % (t, r), soldier(team, officer, helmet(team, officer)))
+    save('s_medic', soldier(CLETTA, False, 'hat_medhelm'))
+    save('s_blast', soldier(CLETTA, False, 'hat_hehelm'))
 
 
-# --- ranks, emblems, poster -------------------------------------------------------
+def holding(gun, team, pose='stand', addons=()):
+    """A helmeted soldier aiming straight ahead. StandardFire2.as puts the gun at
+    SPRITE_TRANSLATION from the soldier's centre and draws the arm as its own layer."""
+    bx, by = 20, 24                              # blob centre on the 72x40 canvas
+    fx, fy = bx - 16, by - 20
+    f, w, h, st, so, *_ = GUNS[gun]
+    if pose == 'prone':                          # trans_from_holder = (-3, 4)
+        body = [(strip_marker(frame('SoldierMale.png', 32, 32, 10, team)), fx, fy)]
+        gx, gy, ax, ay = bx + st[0] + 3, by + st[1] + 4, bx + 5, by + 4 + so
+    else:
+        body = [(part(0, team), fx, fy), (part(20, team), fx, fy)]
+        gx, gy, ax, ay = bx + st[0], by + st[1], bx + 2, by + so
+    arm = frame('right_arm.png', 16, 16, 0, team)
+    return put(body + gun_layers(gun, gx, gy, addons, team) + head_layers(fx, fy, pose, team, helmet(team))
+               + [(arm, ax - 8, ay - 8)], (72, 40))
+
+
+def strip_marker(im):
+    im = im.copy()
+    px = im.load()
+    for x in range(im.width):
+        for y in range(im.height):
+            if px[x, y][:3] in ((255, 0, 255), (255, 255, 0)):
+                px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+def hands():
+    for i, name in enumerate(GUNS):
+        for team, t in ((CLETTA, 'c'), (IMPERATA, 'i')):
+            save('h_%s_%s' % (name, t), holding(name, team))
+    for name in ('sniper', 'atr'):
+        for team, t in ((CLETTA, 'c'), (IMPERATA, 'i')):
+            save('p_%s_%s' % (name, t), holding(name, team, 'prone'))
+    for i, (combo, (gun, addons)) in enumerate(COMBOS.items()):
+        save('ha_' + combo, holding(gun, (CLETTA, IMPERATA)[i % 2], 'stand', addons))
+
+
+# --- items: what the inventory shows and what lies in the world --------------------
+ITEMS = ('lowcal highpow shells draground tankshells fuelcanister froggy molotov abomb bigbomb nuka '
+         'landmine tankmine helm hehelm medhelm bino food firstaid bigmedkit bandage drug knightshield '
+         'riotshield pointer bayonet underbarrelnader wrench masonhammer shovel sugoma mat_steel').split()
+# name: (file, frame w, frame h, frame) of the sprite lying in the world, where it differs from the icon
+WORLD = {
+    'bino': ('Binoculars.png', 12, 5, 0), 'masonhammer': ('MasonHammer.png', 11, 13, 0),
+    'drug': ('drug_pill_ingame.png', 8, 8, 0), 'firstaid': ('SmallMedBag.png', 16, 16, 0),
+    'bigmedkit': ('BigMedBag.png', 16, 16, 0), 'lowcal': ('Lowcal.png', 9, 9, 0),
+    'highpow': ('Highpow.png', 9, 9, 0), 'shells': ('Shells.png', 12, 12, 0),
+}
+
+
+def items():
+    save('i_bucket', center(24, 24, trim(frame('Bucket.png', 16, 16))))     # from the game's Base
+    missing = []
+    for name in ITEMS:
+        im = MOD.icon(name)
+        if name == 'food':
+            im = trim(frame('Food.png', 16, 16, 5))       # the Armory sells "$food_5$"
+        if name == 'froggy':
+            im = trim(frame('cool_FragGrenade.png', 8, 10))  # set by FragGrenade.as
+            save('w_froggy', center(24, 24, trim(frame('FragGrenade.png', 8, 10))))
+        if im is None:
+            missing.append(name)
+            continue
+        save('i_' + name, center(24, 24, im))
+    for name, (f, w, h, n) in WORLD.items():
+        save('w_' + name, center(24, 24, trim(frame(f, w, h, n))))
+    save('i_crate', center(32, 16, trim(frame('Crate.png', 32, 16, 0))))
+    save('i_steelcrate', center(32, 16, trim(frame('Crate.png', 32, 16, 2))))
+    save('i_lantern', center(24, 24, trim(frame('Lantern.png', 8, 8, 0))))
+    save('i_tripod', center(72, 48, frame('high_mg_icon.png', 48, 18)))
+    save('i_tank', center(72, 48, frame('TankIcon.png', 72, 48)))
+    save('i_mortar', center(72, 48, frame('MortarIcon.png', 48, 48)))
+    print('items without icon:', missing)
+
+
+# --- menus, cell by cell as the game lays them out ----------------------------------
+def menu(cols, buttons):
+    """buttons: (image or None, width, height) in the order the script adds them;
+    each takes the first free place, left to right and top to bottom."""
+    taken, placed = set(), []
+    for im, w, h in buttons:
+        y = 0
+        while True:
+            x = next((x for x in range(cols - w + 1)
+                      if not any((x + i, y + j) in taken for i in range(w) for j in range(h))), None)
+            if x is not None:
+                break
+            y += 1
+        taken.update((x + i, y + j) for i in range(w) for j in range(h))
+        placed.append((im, x, y, w, h))
+    rows = 1 + max(y for _, y in taken)
+    page = Image.new('RGBA', (cols * 24 + 4, rows * 24 + 4), (28, 25, 42, 255))
+    draw = ImageDraw.Draw(page)
+    for im, x, y, w, h in placed:
+        box = (x * 24 + 2, y * 24 + 2, (x + w) * 24 + 1, (y + h) * 24 + 1)
+        draw.rectangle(box, fill=(62, 56, 88, 255), outline=(112, 102, 150, 255))
+        if im is not None:
+            bw, bh = box[2] - box[0] + 1, box[3] - box[1] + 1
+            if im.width > bw or im.height > bh:
+                im = trim(im)
+            page.alpha_composite(im, (box[0] + (bw - im.width) // 2, box[1] + (bh - im.height) // 2))
+    return page
+
+
+def icon(name):
+    return Image.open(os.path.join(OUT, name + '.png')).convert('RGBA')
+
+
+def gun(name):
+    return trim(icon('g_' + name))
+
+
+def item(name):
+    return trim(icon('i_' + name))
+
+
+def menus():
+    def one(name, w=1, h=1):
+        return (item(name), w, h)
+
+    def g(name, w):
+        return (gun(name), w, 1)
+    empty = (None, 3, 1)
+
+    def banner(f):
+        return (frame(f, 168, 28).crop((0, 2, 168, 26)), 7, 1)
+    amogus = frame('AmogusIcon.png', 24, 24)
+    # Armory.as, MakeWarTradeMenu
+    save('menu_armory', menu(7, [
+        banner('TradingMenuGunsTier1.png'), g('revolver', 1), g('drumsmg', 2), g('pumpshotgun', 2),
+        g('semirifle', 2), g('nader', 2), g('bazooka', 2), empty,
+        banner('TradingMenuGunsTier2.png'), g('semipistol', 1), g('pocketsmg', 2), g('autoshotgun', 2),
+        g('assault', 2), g('sniper', 3), g('atr', 4), g('flamer', 2), g('multibazooka', 2), empty,
+        banner('TradingMenuAmmo.png')]
+        + [one(n) for n in ('froggy_shop', 'molotov', 'abomb', 'landmine', 'tankmine', 'helm', 'hehelm',
+                            'lowcal', 'draground', 'tankshells', 'shells', 'fuelcanister', 'highpow')]
+        + [(amogus, 1, 1)] + [one(n) for n in ('bino', 'food', 'firstaid', 'bigmedkit')]))
+    # CraftingTable.as
+    bucket = (trim(frame('Bucket.png', 16, 16)), 1, 1) if 'bucket.png' in MOD.png else (None, 1, 1)
+    save('menu_craft', menu(4, [
+        bucket, one('crate', 2), one('knightshield'), one('helm'), one('froggy_shop'), one('landmine'),
+        one('riotshield'), one('bino'), one('bayonet'), one('pointer'), one('underbarrelnader'),
+        one('lowcal'), one('draground'), one('tankshells'), one('lantern'), one('highpow'), one('shells'),
+        one('wrench'), one('masonhammer'), one('steelcrate', 2), one('tankmine', 2), one('medhelm'),
+        one('bandage'), one('shovel', 2)]))
+    # ConstructionYard.as
+    save('menu_yard', menu(5, [one('tank', 3, 2), one('mortar', 2, 2), one('nuka'), one('tripod', 3)]))
+
+
+def addon_menu():
+    """GunAttachmentsFromInv.as: a 3x2 grid of 24x28 pictures, rows 24 px apart."""
+    for name, on in (('menu_addons_off', 0), ('menu_addons_on', 1)):
+        layers = []
+        for i in range(6):
+            sheet = MOD.sheet('gun_addons_slot_%d.png' % (i + 1))
+            n = on if sheet.width >= 48 else 0
+            layers.append((sheet.crop((24 * n, 0, 24 * n + 24, 28)), 24 * (i % 3), 24 * (i // 3)))
+        save(name, canvas(72, 52, layers))
+
+
+# --- ranks, emblems, poster -----------------------------------------------------------
 def ranks():
     for n in (0, 1, 2, 3, 5, 6, 7, 8):
-        save('r_%d' % n, frame('ranks_big.png', 32, 56, n), 2)
+        save('r_%d' % n, frame('ranks_big.png', 32, 56, n))
 
 
 def emblems():
     for src, name in (('bluz_emblem.png', 'emblem_c'), ('redz_emblem.png', 'emblem_i'), ('kiwi_poster.png', 'poster')):
-        save(name, sheet(src), 1)
+        im = MOD.sheet(src)                      # drawn at 4x: back to one pixel per art pixel
+        save(name, im.resize((im.width // 4, im.height // 4), Image.NEAREST))
 
 
-# --- blocks (world.png, ids from the base map and CustomBlocks.as) ----------------
+# --- blocks (world.png, ids from the base map and CustomBlocks.as) --------------------
 def blocks():
-    world = sheet('world.png')
+    world = MOD.sheet('world.png')
     for name, tile in (('stone', 48), ('backstone', 64), ('wood', 196), ('backwood', 205), ('steel', 384),
                        ('beam', 288), ('dirt', 16), ('gold', 80), ('thickstone', 208)):
         x, y = (tile % 16) * 8, (tile // 16) * 8
-        save('b_' + name, world.crop((x, y, x + 8, y + 8)), 5)
+        save('b_' + name, world.crop((x, y, x + 8, y + 8)))
 
 
-# --- structures and vehicles ------------------------------------------------------
+# --- structures and vehicles ------------------------------------------------------------
 def structures():
-    for name, src, w, h, scale in (
-            ('armory', 'Armory.png', 24, 24, 4), ('craft', 'CraftingTable.png', 32, 16, 4),
-            ('yard', 'ConstructionYard.png', 64, 32, 3), ('camp', 'Camp.png', 64, 40, 3),
-            ('forge', 'StoneForge.png', 24, 24, 3), ('rig', 'MiningRig.png', 32, 56, 2),
-            ('sandbag', 'Sandbag.png', 32, 32, 3), ('door', 'SteelDoor.png', 16, 16, 3),
-            ('banner', 'TeamBanner.png', 24, 36, 2), ('lamp', 'MercuryLamp.png', 16, 8, 3),
-            ('conveyor', 'AdvancedConveyor.png', 24, 8, 3), ('meganuka', 'MegaNuka.png', 40, 112, 2),
-            ('bigbomb', 'BigBomb.png', 16, 24, 3)):
-        save('o_' + name, trim(frame(src, w, h)), scale)
+    for name, src, w, h in (
+            ('armory', 'Armory.png', 24, 24), ('craft', 'CraftingTable.png', 32, 16),
+            ('yard', 'ConstructionYard.png', 64, 32), ('camp', 'Camp.png', 64, 40),
+            ('forge', 'StoneForge.png', 24, 24), ('rig', 'MiningRig.png', 32, 56),
+            ('sandbag', 'Sandbag.png', 32, 32), ('door', 'SteelDoor.png', 16, 16),
+            ('banner', 'TeamBanner.png', 24, 36), ('lamp', 'MercuryLamp.png', 16, 8),
+            ('conveyor', 'AdvancedConveyor.png', 24, 8), ('meganuka', 'MegaNuka.png', 40, 112),
+            ('bigbomb', 'BigBomb.png', 16, 24), ('knightshield', 'KagKnightShield.png', 24, 24),
+            ('riotshield', 'RiotShield.png', 24, 24)):
+        save('o_' + name, trim(frame(src, w, h, 1 if 'shield' in name else 0)))
 
     # SteelCrusher: pillar (z -2, offset 0,-25) and head (z -1) behind the body
     pillar, head, body = (frame(f, 24, 56) for f in ('CrusherPillar.png', 'CrusherHead.png', 'SteelCrusher.png'))
-    save('o_crusher', trim(canvas(24, 81, [(pillar, 0, 0), (head, 0, 25), (body, 0, 25)])), 2)
+    save('o_crusher', trim(canvas(24, 81, [(pillar, 0, 0), (head, 0, 25), (body, 0, 25)])))
 
     # W.Tank M1: offsets from FirstTank.as; x offsets are mirrored by the engine
     cx, cy = 40, 40                       # blob centre on the canvas
@@ -183,30 +341,28 @@ def structures():
     def at(im, ox, oy):
         return (im, cx - ox - im.width // 2, cy + oy - im.height // 2)
     save('o_tank', trim(canvas(96, 64, [at(seat, 6, -22), (cannon, cx - 6, cy - 27), at(hull, 0, -6),
-                                        at(tracks, 0, -6), at(plate, 6, -22)])), 4)
+                                        at(tracks, 0, -6), at(plate, 6, -22)])))
 
     # High MG: the gun sits on the tripod's GUNPOINT (5,-3)
     tripod = frame('Tripod.png', 40, 16, 0)
-    gun = frame('high_mg.png', 42, 14, 0)
-    save('o_tripod', trim(canvas(64, 40, [(tripod, 12, 18), (gun, 14, 13)])), 4)
+    save('o_tripod', trim(canvas(64, 40, [(tripod, 12, 18), (frame('high_mg.png', 42, 14), 14, 13)])))
 
     # Mortar on its carriage: MortarCarriage.as layers, barrel on the MORTAR point (0,-7), raised 50 degrees
     carriage = frame('MortarCarriage.png', 24, 24, 0)
     plank = frame('MortarCarriage.png', 32, 8, 3)
     barrel = canvas(48, 16, [(frame('Mortar.png', 48, 16, 1), 0, 0), (frame('Mortar.png', 48, 16, 0), 0, 0)])
     barrel = barrel.rotate(50, Image.NEAREST, expand=True)
-    cx, cy = 40, 40
     save('o_mortar', trim(canvas(80, 72, [(barrel, cx - barrel.width // 2, cy - 7 - barrel.height // 2),
-                                          (carriage, cx - 12, cy - 7), (plank, cx - 16, cy + 2)])), 3)
+                                          (carriage, cx - 12, cy - 7), (plank, cx - 16, cy + 2)])))
 
 
-# --- bullets: texture and size as BulletClass.as draws them ------------------------
+# --- bullets: texture and size as BulletClass.as draws them -------------------------------
 def bullets():
     def bullet(name, texture, speed, heavy=False, big=1.0):
         width = 8 * (1.5 if heavy and speed >= 30 else 1.0)
         length = 16 * 1.25 if speed < 30 else min(max(16 * speed / 13, 20), 48)
-        im = sheet(texture).resize((round(length * big), round(width * big)), Image.BILINEAR)
-        save('u_' + name, im, 3)
+        im = MOD.sheet(texture).resize((round(length * big), round(width * big)), Image.BILINEAR)
+        save('u_' + name, im)
     bullet('slow', 'f2456f00.png', 12)
     bullet('fast', 'f2456f00.png', 40)
     bullet('heavy', 'f2456f00.png', 60, heavy=True)
@@ -215,18 +371,10 @@ def bullets():
 
 
 os.makedirs(OUT, exist_ok=True)
-for step in (item_icons, guns, soldiers, ranks, emblems, blocks, structures, bullets):
+for step in (guns, soldiers, hands, items):
     step()
+save('i_froggy_shop', icon('w_froggy'))          # shops use the cfg icon, not the script's one
+for step in (menus, addon_menu, ranks, emblems, blocks, structures, bullets):
+    step()
+save('ammo', center(24, 24, trim(icon('i_highpow'))))   # square page icon
 print('done')
-
-# --- crates, lantern and the square page icon of the ammo page ---------------------
-save('i_crate', trim(frame('Crate.png', 32, 16, 0)), 2)
-save('i_steelcrate', trim(frame('Crate.png', 32, 16, 2)), 2)
-save('i_lantern', trim(frame('Lantern.png', 8, 8, 0)), 2)
-icon = Image.open(os.path.join(OUT, 'i_highpow.png')).convert('RGBA')
-side = max(icon.size) + 4
-save('ammo', canvas(side, side, [(icon, (side - icon.width) // 2, (side - icon.height) // 2)]), 1)
-
-# --- big shields: atlas frame 1, the one the shield shows while raised ---------------
-save('o_knightshield', trim(frame('KagKnightShield.png', 24, 24, 1)), 4)
-save('o_riotshield', trim(frame('RiotShield.png', 24, 24, 1)), 4)
