@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cut the wiki pictures out of the ROS_v5 sprites.
+"""Cut the wiki pictures out of the ROS_v6 sprites.
 
-    python -I make_images.py "<KAG>/Mods/ROS_v5"
+    python -I make_images.py "<KAG>/Mods/ROS_v6"
 
 Writes into img/ next to this file. Needs Pillow. <KAG>/Base is searched for
 what the mod does not ship.
@@ -217,6 +217,23 @@ try:
 except KeyError:
     missing.append('c_nature_being')
 
+# the stone elemental: StoneElemental.as pose(), stones are separate blobs placed around the core
+def stone_elemental():
+    rock = mod.frame('LifeBoulder.png', 16, 16, 0)
+    core, head = mod.frame('ElementalCore.png', 16, 16, 0), mod.frame('ElementalHead.png', 16, 16, 0)
+    joints = [(-13, 22), (-14, 44), (13, 22), (14, 44), (-20, -4), (-33, 4), (-43, 16), (20, -4), (33, 4), (43, 16)]
+    parts = [(rock, x, y) for x, y in joints] + [(core, 0, 0), (head, 2, -16)]
+    return canvas(120, 90, [(im, 60 + x - 8, 26 + y - 8) for im, x, y in parts])
+
+
+put('c_elemental', stone_elemental(), 2)
+cut('c_bat', 'RealmBat.png', 24, 16, 0, 3)
+cut('c_life_boulder', 'LifeBoulder.png', 16, 16, 0, 3)
+cut('c_elemental_head', 'ElementalHead.png', 16, 16, 0, 3)
+cut('c_dark_pillar', 'DarkPillar.png', 64, 256, 0, 1)
+cut('c_evil_ghost', 'Ghost.png', 11, 14, 0, 3)
+cut('c_blood_bolt', 'RealmBloodBolt.png', 16, 8, 0, 3)
+
 # ------------------------------------------------------------------ home page and page icons
 heads = [Image.open(os.path.join(OUT, 'body_%s.png' % n)) for n in
          ('human', 'zombie', 'wood', 'golem', 'metal', 'gold', 'shadow', 'wraith', 'soul')]
@@ -266,6 +283,7 @@ for page, im in {
              Image.open(os.path.join(OUT, 'b_research.png')).height // 2), Image.NEAREST),
         'sources': mod.frame('GoldOre.png', 10, 10, 0), 'jars': mod.frame('wisp_jar.png', 7, 8, 0),
         'world': mod.frame('RealmSunMinimap.png', 16, 16, 0), 'plants': mod.icon('denshy'),
+        'nights': mod.frame('ElementalHead.png', 16, 16, 0),
         'animals': mod.frame('Chicken.png', 16, 16, 0), 'ghosts': body('RealmSoul'),
         'beings': mod.frame('GoldenBeingIcon.png', 16, 16, 0), 'unknown': mod.frame('Poltergeist.png', 12, 15, 0),
 }.items():

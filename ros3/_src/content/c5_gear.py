@@ -15,7 +15,7 @@ def weapons(b):
     b.table(head, (
         ('{i_metal_sword} Metal Sword', 2, sword, anvil),
         ('{i_gold_sword} Gold Sword', 2.5, ('вдвічі повільніший', 'вдвое медленнее', 'half as fast'), anvil),
-        ('{i_dark_sword} Dark Sword', 2, ('темна зброя', 'тёмное оружие', 'a dark weapon'), ('@dark: Shadow Blade; ковадло з Black Bar', '@dark: Shadow Blade; наковальня из Black Bar', '@dark: Shadow Blade, or an anvil with a Black Bar')),
+        ('{i_dark_sword} Dark Sword', 2, ('темна зброя', 'тёмное оружие', 'a dark weapon'), ('@dark: Shadow Blade; ковадло з Black Bar; мисливці темного стовпа (@nights)', '@dark: Shadow Blade; наковальня из Black Bar; охотники тёмного столба (@nights)', '@dark: Shadow Blade; an anvil with a Black Bar; dark pillar hunters (@nights)')),
         ('{i_metal_blade} Metal Blade', 3, ('дві руки; удар із ривком уперед', 'две руки; удар с рывком вперёд', 'two hands; the swing lunges forward'), anvil),
         ('{i_gold_blade} Gold Blade', 4, ('ривок сильніший, удар повільний', 'рывок сильнее, удар медленный', 'longer lunge, slow'), anvil),
         ('{i_shadow_blade} Shadow Blade', 3, ('тримайте ПКМ і летіть, доки є темрява', 'держите ПКМ и летите, пока есть тьма', 'hold right click to fly while you have darkness'), ('лише істота темряви', 'только существо тьмы', 'the dark being only')),
@@ -32,9 +32,9 @@ def weapons(b):
         ('{i_bow} Bow', 1, ('стріли звичайні, водяні, вогняні, бомбові; довгий заряд — три постріли поспіль; недотягнута стріла — 0.5', 'стрелы обычные, водяные, огненные, бомбовые; долгий заряд — три выстрела подряд; недотянутая стрела — 0.5', 'normal, water, fire and bomb arrows; a long charge gives a triple shot; a weak arrow does 0.5'), table_),
         ('{i_grapple} Grapple', '—', ('гак-кішка на ПКМ-слот', 'крюк-кошка', 'grappling hook'), ('лише з меню класів, якого в режимі немає', 'только из меню классов, которого в режиме нет', 'only from the class menu, which this mode lacks')),
     ))
-    b.warn(('Стріл {i_mat_arrows} у v5 не крафтять і не продають: джерела не знайдено. Встромлені стріли можна підбирати.',
-            'Стрелы {i_mat_arrows} в v5 не крафтят и не продают: источник не найден. Воткнувшиеся стрелы можно подбирать.',
-            'Arrows {i_mat_arrows} cannot be crafted or bought in v5: no source was found. Stuck arrows can be picked up again.'))
+    b.warn(('Стріл {i_mat_arrows} не крафтять і не продають: джерела не знайдено. Встромлені стріли можна підбирати.',
+            'Стрелы {i_mat_arrows} не крафтят и не продают: источник не найден. Воткнувшиеся стрелы можно подбирать.',
+            'Arrows {i_mat_arrows} cannot be crafted or bought: no source was found. Stuck arrows can be picked up again.'))
     b.h(('Інструменти й легка зброя', 'Инструменты и лёгкое оружие', 'Tools and light weapons'))
     b.table(head, (
         (('Кулак', 'Кулак', 'Fist'), 0.25, ('порожня рука без чаклування', 'пустая рука без колдовства', 'an empty hand with casting off'), '—'),
@@ -89,6 +89,10 @@ def armour(b):
     b.note(('Щит додає 0.5 захисту руці, що його тримає, і цілком зупиняє удар з боку прицілу.',
             'Щит добавляет 0.5 защиты руке, что его держит, и целиком останавливает удар со стороны прицела.',
             'A shield adds 0.5 defence to the arm holding it and stops a hit from the aimed side completely.'))
+    b.h(('Тепло', 'Тепло', 'Warmth'))
+    b.p(('Будь-яка сорочка чи шкіряна куртка дає +10 тепла, шапка Санти ще +10. Нагрудники (Blood, Metal, Gold) не гріють. Eastern Hat на сонці знімає 10. Холод сповільнює: @damage.',
+         'Любая рубашка или кожаная куртка даёт +10 тепла, шапка Санты ещё +10. Нагрудники (Blood, Metal, Gold) не греют. Eastern Hat на солнце снимает 10. Холод замедляет: @damage.',
+         'Any shirt or leather jacket gives +10 warmth, the Santa hat +10 more. Breastplates (Blood, Metal, Gold) give none. The Eastern Hat takes 10 off in the sun. Cold slows you: @damage.'))
 
 
 @page('staffs', ('Посохи', 'Посохи', 'Staffs'), ('15 посохів, їх зливання та бонуси', '15 посохов, их слияние и бонусы', 'Fifteen staffs, how to combine them, their bonuses'))
@@ -124,6 +128,16 @@ def staffs(b):
     b.note(('Самоцвіт вставляють так само, через Combine. Під час злиття двох посохів зачарування складаються: два однакові самоцвіти дають наступний ранг, надлишок нестабільного випадає.',
             'Самоцвет вставляют так же, через Combine. При слиянии двух посохов зачарования складываются: два одинаковых самоцвета дают следующий ранг, лишний нестабильный выпадает.',
             'Gems go in the same way, with Combine. When two staffs merge their enchantments add up: two equal gems make the next rank, a spare unstable gem drops out.'))
+    b.h(('Що кастує посох сам', 'Что колдует посох сам', 'What a staff casts by itself'))
+    b.table((('Посох', 'Посох', 'Staff'), ('Закляття', 'Заклинание', 'Spell'), ('Ціна', 'Цена', 'Cost'), ('Дія', 'Действие', 'Effect')), (
+        ('{i_staff} Flow', '<b>Vortex</b>', '—', ('Смерч уперед: тягне істот і речі, по 0.125 шкоди двічі на секунду, відхиляє стріли й магічні снаряди, відбиває кинуті брили.',
+                                                 'Смерч вперёд: тащит существ и вещи, по 0.125 урона дважды в секунду, отклоняет стрелы и магические снаряды, отбивает брошенные глыбы.',
+                                                 'A gust forward: it drags creatures and items, deals 0.125 twice a second, deflects arrows and magic bolts and throws boulders back.')),
+        ('{i_fire_staff} Fire', '<b>Searing Bolt</b> {=SearingBolt}', ('30 тепла', '30 тепла', '30 heat'), ('Вогняна куля: @heat.', 'Огненный шар: @heat.', 'Fireball: @heat.')),
+        ('{i_blood_staff} Blood', '<b>Hemoric Bolt</b> {c_blood_bolt}', ('5 крові', '5 крови', '5 blood'), ('Залп кривавих стріл: @blood.', 'Залп кровавых стрел: @blood.', 'A volley of blood bolts: @blood.')),
+        ('{i_gold_staff} Gold', '<b>Light Beam</b> {=LightBeam}', ('1 світла; вдень 0', '1 света; днём 0', '1 light; 0 by day'), ('Промінь: @light.', 'Луч: @light.', 'Beam: @light.')),
+        (('Усі інші', 'Все остальные', 'All others'), '<b>Magic Missile</b> {=MagicMissileIcon}', ('1 життя', '1 жизнь', '1 life'), ('Магічні стріли: @magic.', 'Магические стрелы: @magic.', 'Magic bolts: @magic.')),
+    ))
 
 
 @page('ward', ('Обереги', 'Обереги', 'Wards'), ('Тотеми з аурою на вісім стихій', 'Тотемы с аурой восьми стихий', 'Totems with an aura, one per element'))

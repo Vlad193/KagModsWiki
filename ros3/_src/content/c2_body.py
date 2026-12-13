@@ -33,15 +33,15 @@ def bodies(b):
         row('gold', ('Золото', 'Золото', 'Gold'), '8 · 12 · 16', '×1.5', '×0.5', '—',
             ('золотий злиток {i_gold_bar}; дотик Golden Fish', 'золотой слиток {i_gold_bar}; касание Golden Fish', 'gold bar {i_gold_bar}; touching a Golden Fish')),
         row('shadow', ('Тінь', 'Тень', 'Shadow'), '4 · 6 · 8', '×1', '×1', '×1',
-            ('@dark: Dark Growth', '@dark: Dark Growth', '@dark: Dark Growth')),
+            ('@dark: Dark Growth; зникає, коли темрява 0', '@dark: Dark Growth; исчезает, когда тьма 0', '@dark: Dark Growth; vanishes when darkness hits 0')),
         row('soul', ('Ефірна', 'Эфирная', 'Ethereal'), '2 · 3 · 4', '—', '—', '—',
             ('виростає на місці втраченої, якщо в вас є ектоплазма', 'вырастает на месте потерянной, если у вас есть эктоплазма', 'fills a missing part while you hold ectoplasm')),
         row('wraith', ('Примарна', 'Призрачная', 'Wraith'), '3 · 5 · 6', '×1', '×1', '×0.5',
             ('@spirit: Ethereal Manifest', '@spirit: Ethereal Manifest', '@spirit: Ethereal Manifest')),
     ))
-    b.note(('Ще в коді є тіла феї, гобліна й гнома, але жодна дія у v5 їх не створює: @unknown.',
-            'Ещё в коде есть тела феи, гоблина и гнома, но ни одно действие в v5 их не создаёт: @unknown.',
-            'The code also has fairy, goblin and gnome bodies, but nothing in v5 creates them: @unknown.'))
+    b.note(('Ще в коді є тіла феї, гобліна й гнома, але жодна дія їх не створює: @unknown.',
+            'Ещё в коде есть тела феи, гоблина и гнома, но ни одно действие их не создаёт: @unknown.',
+            'The code also has fairy, goblin and gnome bodies, but nothing creates them: @unknown.'))
     b.figs(('body_fairy', 'Fairy'), ('body_goblin', 'Goblin'), ('body_gnome', 'Gnome'))
     b.h(('Осердя', 'Сердцевина', 'Core'))
     b.table((('Осердя', 'Сердцевина', 'Core'), ('Що означає', 'Что значит', 'Meaning')),
@@ -78,7 +78,7 @@ def damage(b):
              (('Падіння', 'Падение', 'Fall'), ('ноги', 'ноги', 'legs')),
              (('Вибух', 'Взрыв', 'Explosion'), ('усе, крім голови', 'всё, кроме головы', 'everything but the head'))))
     b.h(('Типи ударів', 'Типы ударов', 'Hit types'))
-    b.table((('Тип', 'Тип', 'Type'), ('Чим', 'Чем', 'From'), ('Проти броні', 'Против брони', 'Against armour'), ('Оглушення людини', 'Оглушение человека', 'Stun on the living')),
+    b.table((('Тип', 'Тип', 'Type'), ('Чим', 'Чем', 'From'), ('Проти броні', 'Против брони', 'Against armour'), ('Оглушення людини (шкода від 2)', 'Оглушение человека (урон от 2)', 'Stun on the living (2+ damage)')),
             ((('Тупий', 'Тупой', 'Blunt'), ('кулак, молоток, лопата, щит, камінь', 'кулак, молот, лопата, щит, камень', 'fist, hammer, spade, shield, boulder'), ('захист = ½ броні ÷ шкода: чим сильніший удар, тим менше рятує', 'защита = ½ брони ÷ урон: чем сильнее удар, тем меньше спасает', 'defence = ½ armour ÷ damage: the harder the blow, the less it helps'), ('0.5 с', '0.5 с', '0.5 s')),
              (('Колючий', 'Колющий', 'Pierce'), ('спис, піка, ніж, стріла, шипи, укус', 'копьё, пика, нож, стрела, шипы, укус', 'spear, pike, knife, arrow, spikes, bite'), ('якщо сильніший за броню — проходить повністю', 'если сильнее брони — проходит полностью', 'if stronger than the armour, ignores it'), ('0.17 с', '0.17 с', '0.17 s')),
              (('Рублячий', 'Рубящий', 'Hack'), ('сокира, алебарда', 'топор, алебарда', 'axe, halberd'), ('звичайне віднімання', 'обычное вычитание', 'plain subtraction'), ('0.33 с', '0.33 с', '0.33 s')),
@@ -113,12 +113,15 @@ def damage(b):
          ('<b>Вогонь</b> палить кожну горючу частину окремо; золото, камінь і метал не горять.',
           '<b>Огонь</b> жжёт каждую горючую часть отдельно; золото, камень и металл не горят.',
           '<b>Fire</b> burns every flammable part separately; gold, stone and metal do not burn.'),
-         ('<b>Температура</b> (норма 50): нижче 35 ви повільніші, нижче 10 — ще повільніші, на 0 заморожені й невразливі, відтаєте по 1 за 5 секунд. '
-          '+10 з ліхтарем, +25 біля топки, −25 у воді чи під дощем.',
-          '<b>Температура</b> (норма 50): ниже 35 вы медленнее, ниже 10 — ещё медленнее, на 0 заморожены и неуязвимы, оттаиваете по 1 за 5 секунд. '
-          '+10 с фонарём, +25 у топки, −25 в воде или под дождём.',
-          '<b>Temperature</b> (normal 50): below 35 you slow down, below 10 much more, at 0 you freeze solid and cannot be hurt, thawing 1 per 5 seconds. '
-          '+10 with a lantern, +25 near a lit hearth, −25 in water or rain.'))
+         ('<b>Оглушення.</b> Удар, що після броні забрав менше 1 здоров\'я, не оглушує; від 1 до 2 — оглушення вдвічі коротше за вказане в таблиці.',
+          '<b>Оглушение.</b> Удар, снявший после брони меньше 1 здоровья, не оглушает; от 1 до 2 — оглушение вдвое короче указанного в таблице.',
+          '<b>Stun.</b> A blow that takes less than 1 health after armour does not stun; from 1 to 2 the stun is half what the table says.'),
+         ('<b>Температура</b> (голе тіло — 30): нижче 35 живі руки й ноги на 30% повільніші (і лук натягується довше), нижче 10 — удвічі, на 0 заморожені й невразливі, відтаєте по 1 за 5 секунд. '
+          '+10 сорочка, +10 шапка Санти, +10 з ліхтарем, +25 біля топки, +10 під ясним небом удень; −25 у воді, −20 під дощем, −10 під мрякою.',
+          '<b>Температура</b> (голое тело — 30): ниже 35 живые руки и ноги на 30% медленнее (и лук натягивается дольше), ниже 10 — вдвое, на 0 заморожены и неуязвимы, оттаиваете по 1 за 5 секунд. '
+          '+10 рубашка, +10 шапка Санты, +10 с фонарём, +25 у топки, +10 под ясным небом днём; −25 в воде, −20 под дождём, −10 под моросью.',
+          '<b>Temperature</b> (a bare body sits at 30): below 35 living arms and legs are 30% slower (and bows draw slower), below 10 half speed, at 0 you freeze solid and cannot be hurt, thawing 1 per 5 s. '
+          '+10 shirt, +10 Santa hat, +10 lantern, +25 by a hearth, +10 under a clear day sky; −25 in water, −20 in rain, −10 in drizzle.'))
     b.h(('Коли настає смерть', 'Когда наступает смерть', 'When death comes'))
     b.ul(('Голова перестала бути живою плоттю або не слухається.', 'Голова перестала быть живой плотью или не слушается.', 'The head stops being usable living flesh.'),
          ('Знищений тулуб.', 'Уничтожено туловище.', 'The torso is destroyed.'),

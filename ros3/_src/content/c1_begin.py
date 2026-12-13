@@ -28,6 +28,9 @@ def about(b):
          ('<b>Смерть — не одразу кінець.</b> Душа стає привидом, тіло можна оживити, а труп із часом встає зомбі. @ghosts',
           '<b>Смерть — не сразу конец.</b> Душа становится призраком, тело можно оживить, а труп со временем встаёт зомби. @ghosts',
           '<b>Death is not the end at once.</b> The soul turns into a ghost, the body can be revived, and a corpse may rise as a zombie. @ghosts'))
+    b.ul(('<b>Кожна ніч — подія.</b> Кажани, повінь, кам\'яні велетні, орда зомбі, темний стовп або спека. @nights',
+          '<b>Каждая ночь — событие.</b> Летучие мыши, потоп, каменные великаны, орда зомби, тёмный столб или жара. @nights',
+          '<b>Every night brings an event.</b> Bats, a flood, stone giants, a zombie horde, a dark pillar or a heat wave. @nights'))
     b.h(('Команди та стосунки', 'Команды и отношения', 'Teams and relations'))
     b.p(('Кожен гравець з\'являється у власній нейтральній «команді». Дружбу оголошують самі: відкрийте інвентар поруч '
          'з іншим гравцем (до 128 px) і в меню <b>Alliances</b> оберіть Enemy, Neutral чи Ally. Діє найгірша з двох оцінок: '
@@ -97,9 +100,15 @@ def start(b):
          ('<b>Вогонь і холод.</b> Перегрів палить, нуль температури заморожує на місці.',
           '<b>Огонь и холод.</b> Перегрев жжёт, нулевая температура замораживает на месте.',
           '<b>Fire and cold.</b> Overheating burns you, temperature zero freezes you in place.'),
-         ('<b>Ніч.</b> З 21:00 до 05:00 трупи-зомбі бачать далеко, а злі духи шукають тих, хто в темряві.',
-          '<b>Ночь.</b> С 21:00 до 05:00 зомби видят далеко, а злые духи ищут тех, кто в темноте.',
-          '<b>Night.</b> From 21:00 to 05:00 zombies see far and evil spirits hunt those in the dark.'))
+         ('<b>Ніч.</b> З 21:00 до 05:00 щоразу стається випадкова подія (@nights), зомбі сильніші, а злі привиди шукають тих, хто в темряві.',
+          '<b>Ночь.</b> С 21:00 до 05:00 каждый раз случается событие (@nights), зомби сильнее, а злые призраки ищут тех, кто в темноте.',
+          '<b>Night.</b> From 21:00 to 05:00 a random event strikes (@nights), zombies are stronger and evil ghosts hunt those in the dark.'),
+         ('<b>Стартові речі тимчасові.</b> Викинуті чи зняті киянка, сокирка й сорочка зникають за хвилину; нічний ліхтар теж живе близько хвилини.',
+          '<b>Стартовые вещи временные.</b> Выброшенные или снятые киянка, топорик и рубашка исчезают за минуту; ночной фонарь тоже живёт около минуты.',
+          '<b>Starter gear is temporary.</b> A dropped or removed mallet, hatchet or shirt vanishes after a minute; the night lantern lasts about a minute too.'),
+         ('<b>Сорочка гріє.</b> Без неї тіло мерзне (30 замість 40) і рухається повільніше. @damage',
+          '<b>Рубашка греет.</b> Без неё тело мёрзнет (30 вместо 40) и двигается медленнее. @damage',
+          '<b>A shirt keeps you warm.</b> Without one your body is cold (30 instead of 40) and slower. @damage'))
 
 
 @page('controls', ('Керування та інвентар', 'Управление и инвентарь', 'Controls and inventory'),
@@ -116,7 +125,7 @@ def controls(b):
              (('Голова', 'Голова', 'Head'), ('шапка чи шолом', 'шапка или шлем', 'hat or helmet'), '—'),
              (('Спина', 'Спина', 'Back'), ('оберіг, клітка', 'оберег, клетка', 'ward, cage'), '—'),
              (('Пояс', 'Пояс', 'Waist'), ('будь-яка річ, напр. ліхтар', 'любая вещь, напр. фонарь', 'any item, e.g. a lantern'), '—'),
-             (('Ноги', 'Ноги', 'Legs'), ('у v5 для них немає речей', 'в v5 для них нет вещей', 'v5 has nothing to wear there'), '—')))
+             (('Ноги', 'Ноги', 'Legs'), ('для них немає речей', 'для них нет вещей', 'there is nothing to wear there'), '—')))
     b.note(('Дворучний меч {i_metal_blade} займає обидві руки. Зачарований кров\'ю предмет зняти не можна.',
             'Двуручный меч {i_metal_blade} занимает обе руки. Зачарованный кровью предмет снять нельзя.',
             'A great blade {i_metal_blade} takes both hands. An item cursed with blood cannot be taken off.'))

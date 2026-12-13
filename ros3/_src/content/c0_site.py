@@ -7,7 +7,7 @@ def group(gid, title, pages):
 
 
 SITE = {
-    'name': 'Realm of Secrets', 'badge': '3', 'version': 'v5', 'short': 'RoS3',
+    'name': 'Realm of Secrets', 'badge': '3', 'version': 'v6', 'short': 'RoS3',
     'tagline': tr(
         "Вікі моду для King Arthur's Gold: тіло з окремими частинами, магія, ремесло й таємниці світу."
         '<br><img src="assets/img/home_bodies.png" alt="" style="image-rendering:pixelated;max-width:100%;margin-top:14px">',
@@ -15,9 +15,9 @@ SITE = {
         '<br><img src="assets/img/home_bodies.png" alt="" style="image-rendering:pixelated;max-width:100%;margin-top:14px">',
         "Wiki for a King Arthur's Gold mod: a body made of parts, magic, crafting and the secrets of the world."
         '<br><img src="assets/img/home_bodies.png" alt="" style="image-rendering:pixelated;max-width:100%;margin-top:14px">'),
-    'footer': tr('Складено з коду моду ROS_v5. У грі не перевірено.',
-                 'Составлено по коду мода ROS_v5. В игре не проверено.',
-                 'Compiled from the ROS_v5 mod code. Not tested in game.'),
+    'footer': tr('Складено з коду моду ROS_v6. У грі не перевірено.',
+                 'Составлено по коду мода ROS_v6. В игре не проверено.',
+                 'Compiled from the ROS_v6 mod code. Not tested in game.'),
     'cta': [{'page': 'start', 'label': tr('Почати грати', 'Начать играть', 'Start playing')},
             {'page': 'spells', 'label': tr('Обрати школу магії', 'Выбрать школу магии', 'Choose a magic school')}],
     'featured': 'schools',
@@ -31,7 +31,7 @@ SITE = {
         group('craft', tr('Ремесло', 'Ремесло', 'Crafting'), 'build recipes metal anvil blocks'),
         group('secrets', tr('Вівтар і наука', 'Алтарь и наука', 'Altar and research'), 'altar research'),
         group('items', tr('Припаси', 'Припасы', 'Supplies'), 'sources jars'),
-        group('world', tr('Світ', 'Мир', 'World'), 'world plants animals ghosts beings'),
+        group('world', tr('Світ', 'Мир', 'World'), 'world nights plants animals ghosts beings'),
         group('extra', tr('Додаток', 'Приложение', 'Appendix'), 'unknown'),
     ],
     'pages': {pid: {'color': colour, 'icon': 'p_%s.png' % pid} for pid, colour in (

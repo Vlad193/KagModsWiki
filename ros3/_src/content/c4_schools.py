@@ -73,24 +73,28 @@ def soul(b):
     b.note(('Понад 100 життя ви бачите душі («soul vision»).', 'Свыше 100 жизни вы видите души («soul vision»).', 'Above 100 life you can see souls.'))
     b.h(('Закляття', 'Заклинания', 'Spells'))
     b.table(HEAD, (
-        spell('MagicMissileIcon', 'Magic Missile', ('посох', 'посох', 'a staff'), life(1), H, 0.2, ('Магічна стріла; 1, 3 або 5 залежно від заряду.', 'Магическая стрела; 1, 3 или 5 в зависимости от заряда.', 'Magic bolt; 1, 3 or 5 depending on charge.')),
+        spell('MagicMissileIcon', 'Magic Missile', ('посох', 'посох', 'a staff'), life(1), H, 0, ('Магічна стріла; 1, 3 або 5 залежно від заряду.', 'Магическая стрела; 1, 3 или 5 в зависимости от заряда.', 'Magic bolt; 1, 3 or 5 depending on charge.')),
         spell('LifeLink', 'Life Link', need(LIFE, 150), '—', I, 0.2, ('Зв\'язати душу з ціллю біля курсора (до 320 px × сила). Бачите очима одне одного. Повторно — розірвати.', 'Связать душу с целью у курсора (до 320 px × сила). Видите глазами друг друга. Повторно — разорвать.', 'Link souls with a target at the cursor (up to 320 px × power). You see through each other. Cast again to break.')),
         spell('LifeFlow', 'Life Flow', need(LIFE, 150), '—', I, 0.3, ('Перемикач по колу: вимк → тягнути життя зі зв\'язаного → вимк → віддавати.', 'Переключатель по кругу: выкл → тянуть жизнь из связанного → выкл → отдавать.', 'Cycles off → drain the linked one → off → give to it.')),
-        spell('LifeKiss', "Wisp's Kiss", need(LIFE, 200), life(1), H, 0.5, ('Самонавідна іскра: шкода і +1 життя цілі.', 'Самонаводящаяся искра: урон и +1 жизни цели.', 'A homing mote: damage and +1 life to the target.')),
+        spell('LifeKiss', "Wisp's Kiss", need(LIFE, 200), life(1), H, 0, ('Самонавідна іскра: шкода і +1 життя цілі.', 'Самонаводящаяся искра: урон и +1 жизни цели.', 'A homing mote: damage and +1 life to the target.')),
         spell('LifeInfuse', 'Infuse: Life', need(LIFE, 250), life(10), V, 5, ('Предмет у руці починає левітувати; з ним можна зв\'язатися.', 'Предмет в руке начинает левитировать; с ним можно связаться.', 'The held item floats and can be linked to.')),
-        spell('LifeBurst', 'Unnerving Burst', need(LIFE, 300), life(10), H, 0.2, ('Куля, що розпадається на 8 менших.', 'Шар, распадающийся на 8 меньших.', 'An orb that bursts into 8 smaller ones.')),
-        spell('LifeFalter', 'Unnerving Falter', need(LIFE, 350), life(4), H, 1, ('8 іскор навсібіч, інші кулі летять назад.', '8 искр во все стороны, остальные шары летят назад.', '8 sparks around you; other orbs reverse.')),
-        spell('LifeForceOrb', 'Unnerving Force', need(LIFE, 400), life(5), H, 0.2, ('Куля, що штовхає інші кулі.', 'Шар, толкающий другие шары.', 'An orb that shoves other orbs.')),
+        spell('LifeBurst', 'Unnerving Burst', need(LIFE, 300), life(10), H, 0, ('Куля, що розпадається на 8 менших.', 'Шар, распадающийся на 8 меньших.', 'An orb that bursts into 8 smaller ones.')),
+        spell('LifeFalter', 'Unnerving Falter', need(LIFE, 350), life(4), H, 0, ('8 іскор навсібіч, інші кулі летять назад.', '8 искр во все стороны, остальные шары летят назад.', '8 sparks around you; other orbs reverse.')),
+        spell('LifeForceOrb', 'Unnerving Force', need(LIFE, 400), life(5), H, 0, ('Куля, що штовхає інші кулі.', 'Шар, толкающий другие шары.', 'An orb that shoves other orbs.')),
         spell('SummonWisp', 'Summon: Wisp', need(LIFE, 450), life(10), I, 5, ('Власний вогник, дружній людям.', 'Свой огонёк, дружественный людям.', 'A wisp of your own, friendly to humans.')),
-        spell('LifeParting', 'Unnerving Parting', need(LIFE, 500), life(40), H, 1, ('Дві великі кулі вгору; всі кулі діляться.', 'Два больших шара вверх; все шары делятся.', 'Two large orbs upward; all orbs split.')),
+        spell('LifeParting', 'Unnerving Parting', need(LIFE, 500), life(40), H, 0, ('Дві великі кулі вгору; всі кулі діляться.', 'Два больших шара вверх; все шары делятся.', 'Two large orbs upward; all orbs split.')),
         spell('FormWisp', 'Form: Wisp', need(LIFE, 550), ('все життя', 'вся жизнь', 'all your life'), I, 1, ('Душа виходить із тіла вогником, яким ви керуєте.', 'Душа выходит из тела огоньком, которым вы управляете.', 'Your soul leaves as a wisp that you control.')),
-        spell('LifeGlobe', 'Unnerving Globe', need(LIFE, 600), life(20), H, 1, ('Величезна куля життя.', 'Огромный шар жизни.', 'A huge orb of life.')),
+        spell('LifeGlobe', 'Unnerving Globe', need(LIFE, 600), life(20), H, 0, ('Величезна куля життя.', 'Огромный шар жизни.', 'A huge orb of life.')),
         spell('SoulInfuse', 'Infuse: Soul', need(LIFE, 650), ('все, крім 1', 'всё, кроме 1', 'all but 1'), V, 5, ('Переселитися в зв\'язане тіло без душі (ваше життя має бути не меншим за його).', 'Переселиться в связанное тело без души (ваша жизнь должна быть не меньше его).', 'Move into a linked soulless body (your life must be at least its own).')),
         spell('LifeCage', 'Unnerving Cage', need(LIFE, 700), life(100), H, 15, ('Дві великі кулі, які породжують менші.', 'Два больших шара, порождающих меньшие.', 'Two large orbs that keep spawning smaller ones.')),
     ))
     b.note(('Кулі б\'ють ворогів на 0.5 × сила × розмір (8, 16, 32 чи 64). Натиск без заряду не створює нових куль, а керує вже випущеними кулями вашої команди. Ціни взято з коду: описи в грі занижують їх.',
             'Шары бьют врагов на 0.5 × сила × размер (8, 16, 32 или 64). Нажатие без заряда не создаёт новых шаров, а управляет уже выпущенными шарами вашей команды. Цены взяты из кода: описания в игре занижают их.',
             'Orbs hit enemies for 0.5 × power × size (8, 16, 32 or 64). A tap without charge makes no new orbs; it steers your team\'s existing ones. Costs are from the code: the in-game descriptions understate them.'))
+    b.h(('Вогники з елементалів', 'Огоньки из элементалей', 'Wisps from elementals'))
+    b.p(('Розбита голова кам\'яного елементаля {c_elemental_head} завжди випускає вогника {c_wisp}. @nights',
+         'Разбитая голова каменного элементаля {c_elemental_head} всегда выпускает огонька {c_wisp}. @nights',
+         'Breaking a stone elemental\'s head {c_elemental_head} always releases a wisp {c_wisp}. @nights'))
 
 
 @page('spirit', ('Spirit — ектоплазма', 'Spirit — эктоплазма', 'Spirit — ectoplasm'), ('Смерть, привиди, коса', 'Смерть, призраки, коса', 'Death, ghosts, the scythe'))
@@ -142,14 +146,21 @@ def blood_page(b):
     b.h(('Закляття', 'Заклинания', 'Spells'))
     b.table(HEAD, (
         spell('HemoricYank', 'Hemoric Yank', need(BLOOD, 200), '—', I, 5, ('Висмоктує кров із тих, хто кровоточить поруч, і тягне їх до вас.', 'Высасывает кровь из кровоточащих рядом и тянет их к вам.', 'Rips blood out of bleeding creatures nearby and pulls them in.')),
-        spell('HemoricHealing', 'Hemoric Healing', need(BLOOD, 300), ('4 за пункт', '4 за пункт', '4 per point'), H, 0.2, ('Перемикач: лікує найслабші частини за кров. Треба ≥ 50.', 'Переключатель: лечит самые слабые части за кровь. Нужно ≥ 50.', 'Toggle: heals your weakest parts for blood. Needs 50.')),
-        spell('HemoricStrength', 'Hemoric Strengthening', need(BLOOD, 400), '—', H, 0.2, ('Перемикач: удари сильніші на 50% × силу крові. Треба ≥ 50.', 'Переключатель: удары сильнее на 50% × силу крови. Нужно ≥ 50.', 'Toggle: blows hit 50% × blood power harder. Needs 50.')),
-        spell('HemoricSpikes', 'Pins and Needles', need(BLOOD, 500), ('5+ за голку', '5+ за иглу', '5+ per needle'), H, 10, ('Тримайте — біля курсора виростають голки; відпустіть — залп у бік прицілу.', 'Держите — у курсора растут иглы; отпустите — залп в сторону прицела.', 'Hold to grow needles at the cursor; release to volley them.')),
+        spell('HemoricHealing', 'Hemoric Healing', need(BLOOD, 300), ('4 за пункт', '4 за пункт', '4 per point'), H, 0, ('Перемикач: лікує найслабші частини за кров. Треба ≥ 50.', 'Переключатель: лечит самые слабые части за кровь. Нужно ≥ 50.', 'Toggle: heals your weakest parts for blood. Needs 50.')),
+        spell('HemoricStrength', 'Hemoric Strengthening', need(BLOOD, 400), '—', H, 0, ('Перемикач: удари сильніші на 50% × силу крові. Треба ≥ 50.', 'Переключатель: удары сильнее на 50% × силу крови. Нужно ≥ 50.', 'Toggle: blows hit 50% × blood power harder. Needs 50.')),
+        spell('HemoricSpikes', 'Pins and Needles', need(BLOOD, 500), ('5+ за голку', '5+ за иглу', '5+ per needle'), H, 0, ('Тримайте — біля курсора виростають голки; відпустіть — залп у бік прицілу.', 'Держите — у курсора растут иглы; отпустите — залп в сторону прицела.', 'Hold to grow needles at the cursor; release to volley them.')),
         spell('HemoricInfusion', 'Infuse: Blood', need(BLOOD, 600), blood(20), V, 5, ('Прокляття: такий предмет не зняти.', 'Проклятие: такой предмет не снять.', 'A curse: the item cannot be taken off.')),
-        spell('HemoricGrowth', 'Hemoric Growth', need(BLOOD, 700), blood(50), T, 5, ('Відрощує втрачену руку чи ногу з рожевої плоті. Треба ≥ 100.', 'Отращивает потерянную руку или ногу из розовой плоти. Нужно ≥ 100.', 'Regrows a missing arm or leg in pink flesh. Needs 100.')),
-        spell('HemoricArmour', 'Hemoric Congealing', need(BLOOD, 800), blood(100), T, 10, ('Кров застигає нагрудником (захист 1.5) на вільному тулубі.', 'Кровь застывает нагрудником (защита 1.5) на свободном туловище.', 'Blood hardens into a breastplate (defence 1.5) on a bare torso.')),
+        spell('HemoricGrowth', 'Hemoric Growth', need(BLOOD, 700), blood(50), T, 0, ('Відрощує втрачену руку чи ногу з рожевої плоті. Треба ≥ 100.', 'Отращивает потерянную руку или ногу из розовой плоти. Нужно ≥ 100.', 'Regrows a missing arm or leg in pink flesh. Needs 100.')),
+        spell('HemoricArmour', 'Hemoric Congealing', need(BLOOD, 800), blood(100), T, 0, ('Кров застигає нагрудником (захист 1.5) на вільному тулубі.', 'Кровь застывает нагрудником (защита 1.5) на свободном туловище.', 'Blood hardens into a breastplate (defence 1.5) on a bare torso.')),
         spell('HemoricWings', 'Hemoric Adaption', need(BLOOD, 900), blood(500), V, 10, ('Крила назавжди; на спину після цього нічого не одягнути.', 'Крылья навсегда; на спину после этого ничего не надеть.', 'Permanent wings; nothing can be worn on your back afterwards.')),
     ))
+    b.h(('Посох крові та кажани', 'Посох крови и летучие мыши', 'Blood staff and bats'))
+    b.p(('Blood Staff {i_blood_staff} без вибраного закляття стріляє <b>Hemoric Bolt</b> {c_blood_bolt}: тримайте, і над головою кожні 0.7 с росте ще одне коло (до 9); відпустіть — залп, по 1 × силу за стрілу. Залп коштує 5 крові.',
+         'Blood Staff {i_blood_staff} без выбранного заклинания стреляет <b>Hemoric Bolt</b> {c_blood_bolt}: держите, и над головой каждые 0.7 с растёт ещё один круг (до 9); отпустите — залп, по 1 × силу за стрелу. Залп стоит 5 крови.',
+         'A Blood Staff {i_blood_staff} with no spell selected fires <b>Hemoric Bolt</b> {c_blood_bolt}: hold and another circle grows overhead every 0.7 s (up to 9); release for a volley, 1 × power per bolt. A volley costs 5 blood.'))
+    b.note(('Краплі крові тягнуться й до кажанів {c_bat}: ті їх випивають і лікуються.',
+            'Капли крови тянутся и к летучим мышам {c_bat}: те выпивают их и лечатся.',
+            'Blood drops are also drawn to bats {c_bat}, which drink them and heal.'))
 
 
 @page('nature', ('Nature — природа', 'Nature — природа', 'Nature — nature'), ('Есенція, сік, дерев\'яне тіло', 'Эссенция, сок, деревянное тело', 'Essence, sap, a wooden body'))
@@ -182,8 +193,8 @@ def nature_page(b):
     b.h(('Закляття', 'Заклинания', 'Spells'))
     b.table(HEAD, (
         spell('TranquilPull', 'Tranquil Pull', need(NAT, 10), '—', I, 0, ('Перемикач: есенція в радіусі 160 px летить до вас.', 'Переключатель: эссенция в радиусе 160 px летит к вам.', 'Toggle: essence within 160 px flies to you.')),
-        spell('BarkSkin', 'Bark Skin', need(NAT, 100), nature_(20), H, 1, ('Кора: запас 50 × сила, поглинає до 0.5 з удару; вогонь палить її вдвічі швидше.', 'Кора: запас 50 × сила, поглощает до 0.5 с удара; огонь жжёт её вдвое быстрее.', 'Bark with 50 × power durability, absorbing up to 0.5 per hit; fire burns it twice as fast.')),
-        spell('TranquilGrowth', 'Tranquil Growth', need(NAT, 200), nature_(100), I, 5, ('Заростання навколо; за 25 соку вирощує дерев\'яну кінцівку.', 'Заросли вокруг; за 25 сока выращивает деревянную конечность.', 'Overgrows the area; spends 25 sap to regrow a wooden limb.')),
+        spell('BarkSkin', 'Bark Skin', need(NAT, 100), nature_(20), H, 0, ('Кора: запас 50 × сила, поглинає до 0.5 з удару; вогонь палить її вдвічі швидше.', 'Кора: запас 50 × сила, поглощает до 0.5 с удара; огонь жжёт её вдвое быстрее.', 'Bark with 50 × power durability, absorbing up to 0.5 per hit; fire burns it twice as fast.')),
+        spell('TranquilGrowth', 'Tranquil Growth', need(NAT, 200), nature_(100), I, 5, ('Заростання навколо; за 25 соку вирощує з дерева втрачену частину (навіть голову чи тулуб).', 'Заросли вокруг; за 25 сока выращивает из дерева потерянную часть (даже голову или туловище).', 'Overgrows the area; spends 25 sap to regrow a lost part in wood (even the head or torso).')),
         spell('InfuseNature', 'Infuse: Nature', need(NAT, 300), nature_(10), V, 5, ('10 природи в предмет; з\'їдена їжа віддає все, метал корозує.', '10 природы в предмет; съеденная еда отдаёт всё, металл корродирует.', 'Stores 10 nature in an item; eating it releases it, metal corrodes.')),
         spell('SummonSlime', 'Summon: Slime', need(NAT, 600), nature_(50), V, 1, ('Кущ стає слаймом; дотик дає людині сік.', 'Куст становится слаймом; касание даёт человеку сок.', 'Turns a bush into a slime; its touch gives humans sap.')),
         spell('SummonEnt', 'Summon: Ent', need(NAT, 800), nature_(100), V, 1, ('Колоди й палиці поруч стають Ентом.', 'Брёвна и палки рядом становятся Энтом.', 'Logs and sticks around you become an Ent.')),
@@ -212,13 +223,20 @@ def heat_page(b):
         spell('SearingWave', 'Searing Wave', ('разом з Intake', 'вместе с Intake', 'with Intake'), heat_(3), H, 0, ('Струмінь вогню з руки.', 'Струя огня из руки.', 'A spray of fire from your hand.')),
         spell('SearingVent', 'Searing Vent', need(TEMP, 100), '—', I, 0.2, ('Перемикач: плавно скидати зайве тепло без шкоди.', 'Переключатель: плавно сбрасывать лишнее тепло без вреда.', 'Toggle: bleed off excess heat harmlessly.')),
         spell('SearingInfusion', 'Infuse: Heat', need(TEMP, 150), heat_(30), V, 5, ('Тепло в предмет на 5 с: плавить метал, підпалює; можна забрати назад.', 'Тепло в предмет на 5 с: плавит металл, поджигает; можно забрать обратно.', 'Puts heat into an item for 5 s: melts metal, ignites, can be drawn back.')),
-        spell('SearingNova', 'Searing Nova', need(TEMP, 250), ('до 300', 'до 300', 'up to 300'), H, 10, ('Вибух вогню навколо вас.', 'Взрыв огня вокруг вас.', 'A blast of fire around you.')),
-        spell('SearingBolt', 'Searing Bolt', need(TEMP, 350), heat_(30), H, 1, ('Вогняна куля, що палить усе поруч.', 'Огненный шар, жгущий всё рядом.', 'A ball of flame that burns all it passes.')),
+        spell('SearingNova', 'Searing Nova', need(TEMP, 250), ('до 300', 'до 300', 'up to 300'), H, 0, ('Вибух вогню навколо вас.', 'Взрыв огня вокруг вас.', 'A blast of fire around you.')),
+        spell('SearingBolt', 'Searing Bolt', need(TEMP, 350), heat_(30), H, 0, ('Відпустіть після 1-го кола (1 с). Кожне наступне (2.5, 4.5, 7, 10 с) робить кулю більшою (до ×5) і повільнішою. Летить крізь цілі й палить усе поруч. Утримання після 2-го кола часом обпікає вас.', 'Отпустите после 1-го круга (1 с). Каждый следующий (2.5, 4.5, 7, 10 с) делает шар больше (до ×5) и медленнее. Летит сквозь цели и жжёт всё рядом. Удержание после 2-го круга порой обжигает вас.', 'Release after the first circle (1 s). Each further one (2.5, 4.5, 7, 10 s) makes a bigger (up to ×5), slower ball. It passes through targets, burning everything near. Holding past the second circle can burn you.')),
         spell('BlazingTrail', 'Blazing Trail', need(TEMP, 450), ('6 за с', '6 в с', '6 per s'), I, 0.2, ('Перемикач: вогняний слід. З двома випаленими очима вдвічі дешевше.', 'Переключатель: огненный след. С двумя выжженными глазами вдвое дешевле.', 'Toggle: a trail of fire. Half price with two seared eyes.')),
-        spell('SearingDischarge', 'Searing Discharge', need(TEMP, 550), '—', H, 10, ('Усі вогні поруч вибухають.', 'Все огни рядом взрываются.', 'Every fire nearby explodes.')),
+        spell('SearingDischarge', 'Searing Discharge', need(TEMP, 550), '—', H, 0, ('Усі вогні поруч вибухають.', 'Все огни рядом взрываются.', 'Every fire nearby explodes.')),
         spell('FormPyro', 'Form: Pyromaniac', need(TEMP, 950), heat_(150), V, 0.2, ('Тіло горить назавжди й гріється; це вас уб\'є.', 'Тело горит навсегда и греется; это вас убьёт.', 'Your body burns for good and heats up; it will kill you.')),
         spell('SummonSun', 'Summon: Sun', need(TEMP, 1000), heat_(300), H, 120, ('Повний заряд (6 с): з неба падає зірка радіусом 100 × сила, що випалює все й руйнує блоки.', 'Полный заряд (6 с): с неба падает звезда радиусом 100 × сила, выжигающая всё и рушащая блоки.', 'Full charge (6 s): a star of radius 100 × power falls, burning everything and breaking blocks.')),
     ))
+    b.h(('Тепло тіла й погода', 'Тепло тела и погода', 'Body heat and weather'))
+    b.p(('Тіло саме тягнеться до своєї «норми»: 30 + одяг, випалені очі, шрами від опіків, погода й оберіг Heat. Чим далі від норми, тим швидше змінюється температура.',
+         'Тело само тянется к своей «норме»: 30 + одежда, выжженные глаза, следы ожогов, погода и оберег Heat. Чем дальше от нормы, тем быстрее меняется температура.',
+         'A body drifts towards its own norm: 30 plus clothing, seared eyes, burn damage, weather and a Heat ward. The further off, the faster it moves.'))
+    b.warn(('У спеку (@nights) вдень +50 і ще +20 під сонцем: у сорочці це вже понад 100, і тіло горить. Сидіть під дахом або вдягніть Eastern Hat {i_eastern_hat} (−10 на сонці).',
+            'В жару (@nights) днём +50 и ещё +20 на солнце: в рубашке это уже больше 100, и тело горит. Сидите под крышей или наденьте Eastern Hat {i_eastern_hat} (−10 на солнце).',
+            'In a heat wave (@nights) days add +50 and another +20 in the sun: with a shirt that is over 100 and you burn. Stay under a roof or wear an Eastern Hat {i_eastern_hat} (−10 in the sun).'))
 
 
 @page('light', ('Light — світло', 'Light — свет', 'Light — light'), ('Зцілення, маяки, золота істота', 'Исцеление, маяки, золотое существо', 'Healing, beacons, the golden being'))
@@ -236,16 +254,23 @@ def light_page(b):
     b.table(HEAD, (
         spell('lo_icon', 'Bright Beacon', need(LIG, 100), light_(50), I, 60, ('Світна кулька, що освітлює округу.', 'Светящийся шарик, освещающий округу.', 'A small orb that lights the area.')),
         spell('LightBeam', 'Light Beam', ('> 50 і є Beacon', '> 50 и есть Beacon', '> 50 with Beacon'), light_(1), H, 0.3, ('Промінь уздовж прицілу: лікує; у кулю вівтаря — заряджає її.', 'Луч вдоль прицела: лечит; в шар алтаря — заряжает его.', 'A restoring beam; aimed at the altar orb it charges it.')),
-        spell('LightHeal', 'Bright Restoration', need(LIG, 101), light_(50), H, 0.3, ('Зцілення 4 × сила; шкодить тим, у кого багато крові чи темряви.', 'Исцеление 4 × сила; вредит тем, у кого много крови или тьмы.', 'Restores 4 × power; harms those full of blood or darkness.')),
+        spell('LightHeal', 'Bright Restoration', need(LIG, 101), light_(50), H, 0, ('Зцілення 4 × сила; шкодить тим, у кого багато крові чи темряви.', 'Исцеление 4 × сила; вредит тем, у кого много крови или тьмы.', 'Restores 4 × power; harms those full of blood or darkness.')),
         spell('LightInfuse', 'Infuse: Light', need(LIG, 151), light_(100), V, 5, ('Золото злітає; зброя замість шкоди лікує.', 'Золото взлетает; оружие вместо урона лечит.', 'Gold floats; a weapon restores instead of harming.')),
         spell('LightRecall', 'Heavensward', need(LIG, 201), light_(100), I, 1, ('Екстрений переліт до вівтаря чи золота.', 'Экстренный перелёт к алтарю или золоту.', 'Emergency recall to an altar or gold.')),
         spell('LightWisp', 'Summon: Seeker', need(LIG, 251), light_(100), I, 60, ('Вогник світла летить на найближче зло.', 'Огонёк света летит на ближайшее зло.', 'A light wisp that hunts the nearest evil.')),
         spell('LightInvis', 'Plain Sight', need(LIG, 301), ('5 за с', '5 в с', '5 per s'), T, 10, ('Невидимість, доки є світло.', 'Невидимость, пока есть свет.', 'Invisibility for as long as the light lasts.')),
-        spell('LightRedeem', 'Dim Redemption', need(LIG, 351), light_(100), H, 60, ('Ореол шукає привида й відпускає його; гравець без життів отримує одне.', 'Ореол ищет призрака и отпускает его; игрок без жизней получает одну.', 'A halo seeks a ghost and releases it; a player with no lives gets one.')),
+        spell('LightRedeem', 'Dim Redemption', need(LIG, 351), light_(100), H, 60, ('Ореол шукає привида або примарне тіло й відпускає дух; гравець без життів отримує одне.', 'Ореол ищет призрака или призрачное тело и отпускает дух; игрок без жизней получает одну.', 'A halo seeks a ghost or a spectral body and releases the spirit; a player with no lives gets one.')),
     ))
     b.p(('Лише золота істота (@beings) може <b>Summon: Golden Fish</b> {=LightFishy} (понад 300 світла, 100 за раз). Дотик цієї рибки перетворює всю плоть людини на золото.',
          'Только золотое существо (@beings) может <b>Summon: Golden Fish</b> {=LightFishy} (свыше 300 света, 100 за раз). Касание этой рыбки превращает всю плоть человека в золото.',
          'Only the golden being (@beings) can <b>Summon: Golden Fish</b> {=LightFishy} (over 300 light, 100 a cast). Its touch turns all of a human\'s flesh to gold.'))
+    b.h(('Промінь проти нічних створінь', 'Луч против ночных созданий', 'The beam against night creatures'))
+    b.p(('Light Beam {=LightBeam} шкодить кажанам {c_bat}, темному стовпу {c_dark_pillar} і злим привидам {c_evil_ghost} — привидів інакше не вбити. Так само діє промінь золотої істоти.',
+         'Light Beam {=LightBeam} ранит летучих мышей {c_bat}, тёмный столб {c_dark_pillar} и злых призраков {c_evil_ghost} — призраков иначе не убить. Так же действует луч золотого существа.',
+         'Light Beam {=LightBeam} hurts bats {c_bat}, the dark pillar {c_dark_pillar} and evil ghosts {c_evil_ghost}, which nothing else can kill. The golden being\'s beam does the same.'))
+    b.p(('Gold Staff {i_gold_staff} кастує промінь без вивчення, а вдень під небом (чи без задньої стіни) — безкоштовно.',
+         'Gold Staff {i_gold_staff} колдует луч без изучения, а днём под небом (или без задней стены) — бесплатно.',
+         'A Gold Staff {i_gold_staff} casts the beam without learning it, and for free by day under open sky (or with no back wall).'))
 
 
 @page('dark', ('Dark — темрява', 'Dark — тьма', 'Dark — darkness'), ('Жертви, тіні, істота темряви', 'Жертвы, тени, существо тьмы', 'Sacrifice, shadows, the dark being'))
@@ -259,6 +284,9 @@ def dark_page(b):
           'Tainted items in your pack and Dark-infused equipment add darkness every second.'),
          ('Темний оберіг (@ward) піднімає темряву всім поруч до 50.', 'Тёмный оберег (@ward) поднимает тьму всем рядом до 50.', 'A dark ward (@ward) raises everyone nearby up to 50.'),
          ('Тіньові кінцівки самі виробляють темряву.', 'Теневые конечности сами вырабатывают тьму.', 'Shadow limbs produce darkness on their own.'))
+    b.warn(('Коли темрява падає до 0, тіньові кінцівки зникають, а з тіньовим тулубом ви гинете.',
+            'Когда тьма падает до 0, теневые конечности исчезают, а с теневым туловищем вы погибаете.',
+            'When darkness drops to 0 your shadow limbs vanish, and with a shadow torso you die.'))
     b.warn(('Поки у вас є життя, темрява тане: щосекунди −5 темряви, −1 життя, +1 ектоплазми. Накопичуйте швидко.',
             'Пока у вас есть жизнь, тьма тает: каждую секунду −5 тьмы, −1 жизни, +1 эктоплазмы. Копите быстро.',
             'While you have life, darkness drains away: −5 darkness, −1 life, +1 ectoplasm every second. Gather fast.'))
@@ -269,7 +297,7 @@ def dark_page(b):
         spell('DarkPearlIcon', 'Shadow Pearl', need(DARK, 300), dark_(100), V, 10, ('Створює перлину темряви.', 'Создаёт жемчужину тьмы.', 'Forms a pearl of darkness.')),
         spell('DarkRecall', 'Nothing to Fear', need(DARK, 400), dark_(20), I, 10, ('Телепорт у випадкове темне сухе місце.', 'Телепорт в случайное тёмное сухое место.', 'Teleports you to a random dark, dry spot.')),
         spell('DarkInfuse', 'Infuse: Darkness', need(DARK, 600), dark_(100), V, 5, ('Проклятий предмет отруює темрявою власника й тих, хто поруч.', 'Проклятый предмет отравляет тьмой владельца и тех, кто рядом.', 'A cursed item corrupts its bearer and everyone close.')),
-        spell('DarkRegrowth', 'Dark Growth', need(DARK, 600), dark_(100), T, 5, ('Тіньова копія втраченої руки чи ноги.', 'Теневая копия потерянной руки или ноги.', 'A shadow copy of a missing arm or leg.')),
+        spell('DarkRegrowth', 'Dark Growth', need(DARK, 600), dark_(100), T, 0, ('Тіньова копія втраченої руки чи ноги.', 'Теневая копия потерянной руки или ноги.', 'A shadow copy of a missing arm or leg.')),
         spell('DarkBlade', 'Shadow Blade', need(DARK, 800), dark_(200), V, 60, ('Створює темний меч.', 'Создаёт тёмный меч.', 'Forms a dark sword.')),
-        spell('DarkFade', 'Punching Shadows', need(DARK, 950), dark_(50), H, 10, ('5 с × сила: політ і проходження крізь стіни.', '5 с × сила: полёт и проход сквозь стены.', '5 s × power of flight through walls.')),
+        spell('DarkFade', 'Punching Shadows', need(DARK, 950), dark_(50), H, 0, ('5 с × сила: політ і проходження крізь стіни.', '5 с × сила: полёт и проход сквозь стены.', '5 s × power of flight through walls.')),
     ))
