@@ -73,4 +73,4 @@ h2{font-family:Georgia,serif;font-size:24px;margin:38px 0 14px}
 .lang a::before{content:"";width:20px;height:16px;flex:none;background:url(img/flag_ua.png) 0 0/100% 100% no-repeat;image-rendering:pixelated}
 .lang a:nth-child(2)::before{background-image:url(img/flag_ru.png)}
 .lang a:nth-child(3)::before{background-image:url(img/flag_en.png)}
-@media (max-width:600px){.lang a{flex-direction:column;justify-content:center;gap:2px;padding:3px 6px;font-size:11px}.lang a::before{width:10px;height:8px}}
+@media (max-width:900px){.lang a{font-size:0;gap:0;padding:7px 8px}}
