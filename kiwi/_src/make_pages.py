@@ -14,7 +14,7 @@ LANGS = ('ua', 'ru', 'en')
 # One zoom per page: every art pixel on a page is drawn with the same size.
 SCALE = {'pistols': 4, 'rifles': 4, 'shotguns': 4, 'heavy': 4, 'melee': 4, 'attachments': 4}
 DEFAULT_SCALE = 3
-LIT = ('g_', 'a_', 'h_', 'ha_', 'p_', 'i_', 'w_', 'u_', 's_')
+LIT = ('g_', 'a_', 'h_', 'ha_', 'p_', 'i_', 't_', 'w_', 'u_', 's_')
 
 
 def T(ua, ru, en):
@@ -59,13 +59,48 @@ HEAD_ICONS = T(('Предмет', 'В інвентарі', 'У світі'), ('�
 TEAM = ('Cletta', 'Imperata')
 
 
+LASER = ('assault', 'sniper')
+
+
+def wide(figures):
+    return ('<div style="overflow-x:auto;margin:14px 0"><div style="display:flex;flex-direction:column;gap:18px;width:max-content">%s</div></div>'
+            % ''.join(figures))
+
+
 def hands(lang, guns):
-    figs = [fig('h_%s_%s' % (g, 'ci'[i % 2]), '%s · %s' % (name, TEAM[i % 2])) for i, (g, name) in enumerate(guns)]
-    return '<h3>%s</h3><p>%s</p>%s' % (H_HANDS[lang], P_HANDS[lang], grid(figs, 300))
+    figs = [(g, fig('h_%s_%s' % (g, 'ci'[i % 2]), '%s · %s' % (name, TEAM[i % 2]))) for i, (g, name) in enumerate(guns)]
+    out = '<h3>%s</h3><p>%s</p>%s' % (H_HANDS[lang], P_HANDS[lang], grid([f for g, f in figs if g not in LASER], 300))
+    lasers = [f for g, f in figs if g in LASER]
+    if lasers:
+        out += '<p>%s</p>%s' % (P_LASER[lang], wide(lasers))
+    return out
 
 
 def prone(gun, name):
-    return grid([fig('p_%s_c' % gun, name + ' · Cletta'), fig('p_%s_i' % gun, name + ' · Imperata')], 300)
+    figs = [fig('p_%s_c' % gun, name + ' · Cletta'), fig('p_%s_i' % gun, name + ' · Imperata')]
+    return wide(figs) if gun in LASER else grid(figs, 300)
+
+
+# --- gunshot previews (make_sounds.py) ----------------------------------------------------
+BUTTON = ('<button class="snd" type="button" title="%s" aria-label="%s" onclick="new Audio(\'../assets/snd/%s.mp3\').play()" '
+          'style="margin-left:12px;vertical-align:middle;cursor:pointer;background:#272239;color:var(--text);'
+          'border:1px solid var(--line);border-radius:8px;padding:3px 11px">▶</button>')
+LISTEN = T('Звук пострілу', 'Звук выстрела', 'Gunshot sound')
+
+
+def buttons(lang, text):
+    """A play button after every weapon picture that names a gun."""
+    text = re.sub(r'<button class="snd"[^>]*>▶</button>', '', text)
+    return re.sub(r'((?:<td class="n"[^>]*>|<p>)<img src="\.\./assets/img/g_(\w+)\.png"[^>]*>)',
+                  lambda m: m.group(1) + BUTTON % (LISTEN[lang], LISTEN[lang], m.group(2)), text)
+
+
+P_SOUND = T('▶ — звук із файлів мода з інтервалами й пітчем зі скриптів: одиночна зброя — один постріл (і перезведення, якщо воно є), чергова — черга з трьох, автоматична — пів секунди вогню. У грі пітч щоразу трохи різний (±0,1).',
+            '▶ — звук из файлов мода с интервалами и питчем из скриптов: одиночное оружие — один выстрел (и передёргивание, если есть), очередями — очередь из трёх, автоматическое — полсекунды огня. В игре питч каждый раз чуть разный (±0,1).',
+            '▶ plays the mod\'s own sound with the intervals and pitch from the scripts: one shot for single-fire guns (plus the cycling sound where there is one), a three-round burst for the burst rifle, half a second of fire for automatic guns. In game the pitch varies a little each shot (±0.1).')
+P_LASER = T('Ця зброя одразу з лазерним указником. Промінь — до 80 пікселів і коротший, якщо впирається в ціль.',
+            'Это оружие сразу с лазерным указателем. Луч — до 80 пикселей и короче, если упирается в цель.',
+            'These guns come with a laser pointer. The ray is up to 80 pixels long, shorter when something is in the way.')
 
 
 def real(lang, rows):
@@ -120,9 +155,9 @@ HEAVY = [
                   'A shoulder tube with the rocket showing: the M1 Bazooka / RPG.')),
     ('Rocket Launcher', T('Короб на чотири ракети — американський M202 FLASH.', 'Короб на четыре ракеты — американский M202 FLASH.',
                           'A box holding four rockets: the American M202 FLASH.')),
-    ('Flamer', T('Струменевий вогнемет із жовтим балоном прямо на зброї; у реальних піхотних вогнеметів бак зазвичай ранцевий.',
-                 'Струйный огнемёт с жёлтым баллоном прямо на оружии; у реальных пехотных огнемётов бак обычно ранцевый.',
-                 'A flamethrower with its yellow tank on the weapon itself; real infantry flamethrowers usually carry a backpack tank.')),
+    ('Flamer', T('Струменевий вогнемет із балоном за спиною, як у реальних ранцевих вогнеметів (РОКС, M2); «ранець» у грі — спрайт парового двигуна.',
+                 'Струйный огнемёт с баллоном за спиной, как у реальных ранцевых огнемётов (РОКС, M2); «ранец» в игре — спрайт парового двигателя.',
+                 'A flamethrower with a tank on the back, like real backpack models (ROKS, M2); the in-game pack is the steam engine sprite.')),
     ('High MG', T('Важкий кулемет із коробкою набоїв — на зразок M2 Browning чи ДШК.',
                   'Тяжёлый пулемёт с патронной коробкой — вроде M2 Browning или ДШК.',
                   'A heavy machine gun with an ammunition box, like the M2 Browning or the DShK.')),
@@ -239,17 +274,87 @@ def attachments(lang):
               ('ppsh_nader', t('Drum SMG + гранатомет', 'Drum SMG + подствольник', 'Drum SMG + \'nader'))]
     out.append('<h3>%s</h3>' % t('Як це виглядає', 'Как это выглядит', 'How it looks'))
     out.append(grid([fig('a_' + c, n) for c, n in combos], 260))
-    out.append(grid([fig('ha_' + c, n) for c, n in combos], 300))
+    lasers = ('m16_full', 'sniper_pointer')
+    out.append(grid([fig('ha_' + c, n) for c, n in combos if c not in lasers], 300))
+    out.append('<p>%s</p>' % t('З указником: промінь видно, лише поки зброя в руках.',
+                               'С указателем: луч виден, только пока оружие в руках.',
+                               'With the pointer: the ray shows only while the gun is held.'))
+    out.append(wide([fig('ha_' + c, n) for c, n in combos if c in lasers]))
     return '\n'.join(out) + '\n'
 
 
+# --- the tank (FirstTank.as, KIWITank.as, SteelPlate.as, DamageProcessing.as) ----------------
+def tank(lang):
+    def t(ua, ru, en):
+        return T(ua, ru, en)[lang]
+
+    def items(rows):
+        return '<ul>%s</ul>' % ''.join('<li>%s</li>' % t(*r) for r in rows)
+    out = '<h3>%s</h3>' % t('Танк з екіпажем', 'Танк с экипажем', 'The tank with its crew')
+    out += '<p>%s</p>' % t(
+        'Ззовні водія сховано за корпусом, а навідник сидить за щитком: над люком видно його голову. Коли сидите в танку ви самі (водієм чи навідником), корпус показано в розрізі — видно обидва крісла й обох солдатів.',
+        'Снаружи водитель скрыт за корпусом, а наводчик сидит за щитком: над люком видна его голова. Когда в танке сидите вы сами (водителем или наводчиком), корпус показан в разрезе — видны оба кресла и оба солдата.',
+        'From outside the driver is hidden by the hull and the gunner sits behind the shield, head above the hatch. When you are in the tank yourself (as driver or gunner), the hull is drawn cut away, showing both seats and both soldiers.')
+    out += grid([fig('o_tank', t('Порожній', 'Пустой', 'Empty')),
+                 fig('o_tank_crew', t('З екіпажем, як бачать інші', 'С экипажем, как видят другие', 'Crewed, as others see it')),
+                 fig('o_tank_inside', t('Зсередини, як бачить екіпаж', 'Изнутри, как видит экипаж', 'Inside, as the crew sees it'))], 310)
+    out += '<h3>%s</h3>' % t('Екіпаж і керування', 'Экипаж и управление', 'Crew and controls')
+    out += items([
+        ('<b>Водій</b> (нижнє крісло): A / D — їхати; з затиснутою ПКМ напрямок назад дає задній хід без розвороту; S — нахил; W — вийти. Поки водій сидить, шкоду він не отримує.',
+         '<b>Водитель</b> (нижнее кресло): A / D — ехать; с зажатой ПКМ направление назад даёт задний ход без разворота; S — наклон; W — выйти. Пока водитель сидит, урон он не получает.',
+         '<b>Driver</b> (lower seat): A / D to drive; holding the right mouse button, the backward key reverses without turning round; S tilts; W gets out. A seated driver takes no damage.'),
+        ('<b>Навідник</b> (верхнє крісло): мишею наводить, ЛКМ — постріл. Гармата піднімається на 15° і опускається на 20°. Навідник <b>вразливий</b>.',
+         '<b>Наводчик</b> (верхнее кресло): наводит мышью, ЛКМ — выстрел. Пушка поднимается на 15° и опускается на 20°. Наводчик <b>уязвим</b>.',
+         '<b>Gunner</b> (upper seat): aims with the mouse and fires with the left button. The gun goes 15° up and 20° down. The gunner <b>can be hit</b>.'),
+        ('Танк з’являється з 15 патронами Драгунова всередині; ще додаються кнопкою «Add ammo».',
+         'Танк появляется с 15 патронами Драгунова внутри; ещё добавляются кнопкой «Add ammo».',
+         'A new tank carries 15 Dragunov rounds; add more with the “Add ammo” button.'),
+        ('Міцність у конфігу — у 20 разів більша, ніж у солдата.',
+         'Прочность в конфиге — в 20 раз больше, чем у солдата.',
+         'Its health in the config is 20 times a soldier’s.'),
+        ('Постріл протитанкової рушниці глушить танк на 6 секунд: він не керується.',
+         'Выстрел противотанкового ружья глушит танк на 6 секунд: он не управляется.',
+         'An anti-tank rifle hit stuns the tank for 6 seconds: it cannot be driven.'),
+        ('На ходу танк збиває й травмує ворожу піхоту. Знищений танк вибухає, вбиває екіпаж і розкидає вогонь.',
+         'На ходу танк сбивает и калечит вражескую пехоту. Уничтоженный танк взрывается, убивает экипаж и разбрасывает огонь.',
+         'A moving tank rams and hurts enemy infantry. A destroyed one explodes, kills its crew and scatters fire.')])
+    out += '<h3>%s</h3>' % t('Сталеві пластини', 'Стальные плиты', 'The steel plates')
+    out += grid([fig('o_tank_plates', t('Червоним — де пластини ловлять влучання (у грі їх не видно)',
+                                        'Красным — где плиты ловят попадания (в игре их не видно)',
+                                        'Red: where the plates catch hits (they are invisible in game)'))], 310)
+    out += '<p>%s</p>' % t(
+        'Спереду танк прикритий двома окремими невидимими пластинами: нижня нахилена на 55°, верхня — на 15°. Вони працюють як щит із власними правилами:',
+        'Спереди танк прикрыт двумя отдельными невидимыми плитами: нижняя наклонена на 55°, верхняя — на 15°. Они работают как щит со своими правилами:',
+        'The front of the tank is covered by two separate invisible plates, the lower tilted 55°, the upper 15°. They act as a shield with rules of their own:')
+    out += items([
+        ('Зруйнувати пластину не можна, і кулі крізь неї не проходять.',
+         'Разрушить плиту нельзя, и пули сквозь неё не проходят.',
+         'A plate cannot be destroyed, and bullets do not go through it.'),
+        ('Танку передається лише 20% шкоди, вже зміненої «сталлю»: від куль — <b>6%</b> прямого влучання, від вибухів — <b>80%</b>, від вогню й штика — <b>нічого</b>.',
+         'Танку передаётся лишь 20% урона, уже изменённого «сталью»: от пуль — <b>6%</b> прямого попадания, от взрывов — <b>80%</b>, от огня и штыка — <b>ничего</b>.',
+         'Only 20% of the steel-adjusted damage reaches the tank: <b>6%</b> of a direct hit for bullets, <b>80%</b> for explosions, <b>nothing</b> for fire and bayonets.'),
+        ('За один тік (1/30 с) проходить тільки одне влучання: із залпу дробовика в пластину рахується одна дробинка.',
+         'За один тик (1/30 с) проходит только одно попадание: из залпа дробовика в плиту засчитывается одна дробина.',
+         'Only one hit gets through per tick (1/30 s): of a shotgun blast into a plate, one pellet counts.'),
+        ('Постріл протитанкової рушниці в пластину все одно глушить танк.',
+         'Выстрел противотанкового ружья в плиту всё равно глушит танк.',
+         'An anti-tank rifle round into a plate still stuns the tank.'),
+        ('Ззаду й збоку від пластин захисту немає: там уся шкода йде в корпус. Тож тримайте ворога спереду.',
+         'Сзади и сбоку от плит защиты нет: там весь урон идёт в корпус. Так что держите врага спереди.',
+         'Away from the plates there is no such cover: all damage goes into the hull. Keep the enemy in front.')])
+    return out
+
+
 # --- page edits -------------------------------------------------------------------------------
-def block(text, bid, body, after=None):
+def block(text, bid, body, after=None, before=None):
     """Replace the generated block bid, or add it after the line containing `after` (else at the end)."""
     wrapped = '<!-- gen:%s -->%s<!-- /gen:%s -->' % (bid, body, bid)
     pattern = r'<!-- gen:%s -->.*?<!-- /gen:%s -->' % (bid, bid)
     if re.search(pattern, text, re.S):
         return re.sub(pattern, lambda m: wrapped, text, flags=re.S)
+    if before:
+        at = text.index(before)
+        return text[:at] + wrapped + '\n' + text[at:]
     if after:
         lines = text.split('\n')
         for i, line in enumerate(lines):
@@ -268,7 +373,9 @@ ICON = r'<span class="ic" style="background-image:url\(\.\./assets/img/(\w+)\.pn
 
 
 def unframe(text):
-    text = re.sub(r'(<td class="n">)' + ICON + r'\s*', lambda m: m.group(1) + img(PLAIN[m.group(2)]) + '<br>', text)
+    text = text.replace('<td class="n" style="text-align:center">', '<td class="n">')
+    text = re.sub(r'(<td class="n"><img src="\.\./assets/img/)i_', r'\1t_', text)      # trimmed, flush left
+    text = re.sub(r'(<td class="n">)' + ICON + r'\s*', lambda m: m.group(1) + img(PLAIN[m.group(2)].replace('i_', 't_', 1)) + '<br>', text)
     return re.sub(ICON, lambda m: img(PLAIN[m.group(1)]), text)
 
 
@@ -324,6 +431,9 @@ def edit(page, lang, text):
     def t(ua, ru, en):
         return T(ua, ru, en)[lang]
     text = unframe(text)
+    if page in ('pistols', 'rifles', 'shotguns', 'heavy'):
+        text = buttons(lang, text)
+        text = block(text, 'snd', '<p><small>%s</small></p>' % P_SOUND[lang], after='</table></div>')
     if page == 'pistols':
         text = block(text, 'hands', hands(lang, [('revolver', 'Revolver'), ('semipistol', 'Semi-Auto Pistol'),
                                                  ('drumsmg', 'Drum SMG'), ('pocketsmg', 'Pocket SMG')]))
@@ -339,7 +449,7 @@ def edit(page, lang, text):
         text = block(text, 'real', real(lang, SHOTGUNS))
     elif page == 'heavy':
         text = block(text, 'hands', hands(lang, [('nader', 'Single Shot \'Nader'), ('bazooka', 'Bazooka'),
-                                                 ('multibazooka', 'Rocket Launcher'), ('flamer', 'Flamer'), ('highmg', 'High MG')]))
+                                                 ('multibazooka', 'Rocket Launcher'), ('flamer', 'Flamer')]))
         text = block(text, 'real', real(lang, HEAVY))
     elif page == 'melee':
         text = block(text, 'icons', icons(lang, [('Brick Hammer', 'i_masonhammer', 'w_masonhammer')]))
@@ -362,6 +472,7 @@ def edit(page, lang, text):
         text = block(text, 'icons', icons(lang, [('W.Tank M1', 'i_tank', 'o_tank'), ('High MG', 'i_tripod', 'o_tripod'),
                                                  ('Mortar', 'i_mortar', 'o_mortar')]))
         text = block(text, 'real', real(lang, VEHICLES))
+        text = block(text, 'tank', tank(lang), before='<h3>High MG</h3>')
     elif page == 'gear':
         note = t('Шоломи в інвентарі й на землі виглядають однаково; на голові солдата бойова каска залежить від королівства.',
                  'Шлемы в инвентаре и на земле выглядят одинаково; на голове солдата боевая каска зависит от королевства.',
@@ -400,7 +511,6 @@ def fit(page, text):
                 'style="image-rendering:pixelated;vertical-align:middle;max-width:none%s">'
                 % (name, alt.group(1) if alt else '', w * scale, h * scale, glow))
     text = re.sub(r'<img src="\.\./assets/img/(\w+)\.png"[^>]*>', tag, text)
-    text = text.replace('<td class="n"><img', '<td class="n" style="text-align:center"><img')
     # galleries of equally sized pictures line up in a grid
     return text.replace('display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end;margin:14px 0',
                         'display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 10px;'

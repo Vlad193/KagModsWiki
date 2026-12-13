@@ -73,23 +73,46 @@ COMBOS = {
 }
 
 
+# Guns that are born with attachments (StandardFire2.as, onInit)
+FITTED = {'semirifle': ['bayonet'], 'assault': ['pointer', 'nader'], 'sniper': ['pointer']}
+TRENCH = ('bazooka', 'multibazooka')   # vars.TRENCH_AIM: always held on the shoulder
+
+
+def addon_centre(name, a, x, y):
+    """Centre of attachment a on the gun centred on (x, y): the gun's socket meets the
+    attachment's own PICKUP point."""
+    so, top, under = GUNS[name][4:]
+    _, _, _, plug, off = ADDONS[a]
+    socket = top if a == 'pointer' else under
+    return x + socket[0] - plug[0] + off[0], y + socket[1] - so - plug[1] + off[1]
+
+
+def addon_layer(name, a, x, y, team=0):
+    f, w, h = ADDONS[a][:3]
+    cx, cy = addon_centre(name, a, x, y)
+    return frame(f, w, h, 0, team), cx - w // 2, cy - h // 2
+
+
 def gun_layers(name, x, y, addons=(), team=0):
     """The gun centred on (x, y) with its attachments, as (image, left, top)."""
-    f, w, h, _, so, top, under = GUNS[name]
-    im = frame(f, w, h, 0, team)
-    layers = [(im, x - w // 2, y - h // 2)]
-    for a in addons:
-        af, aw, ah, plug, off = ADDONS[a]
-        socket = top if a == 'pointer' else under
-        cx = x + socket[0] + plug[0] + off[0]
-        cy = y + socket[1] - so + plug[1] + off[1]
-        layers.append((frame(af, aw, ah, 0, team), cx - aw // 2, cy - ah // 2))
-    return layers
+    f, w, h = GUNS[name][:3]
+    return [(frame(f, w, h, 0, team), x - w // 2, y - h // 2)] + [addon_layer(name, a, x, y, team) for a in addons]
+
+
+def laser_layer(x, y):
+    """Pointer.as: the 32x1 ray, stretched to its 80 px limit, additive, on top of the pointer.
+    (x, y) is the centre of the pointer's sprite."""
+    ray = MOD.sheet('Laserpointer_Ray.png')
+    beam = Image.new('RGBA', ray.size)
+    for i in range(ray.width):
+        r = ray.getpixel((i, 0))[0]                  # black adds nothing: red is the strength
+        beam.putpixel((i, 0), (255, 40, 40, min(255, r + r // 4)))
+    return beam.resize((80, 1), Image.NEAREST), x + 2, y - 1
 
 
 def guns():
     for name, (f, w, h, *_) in GUNS.items():
-        save('g_' + name, center(48, 16, trim(frame(f, w, h))))
+        save('g_' + name, trim(frame(f, w, h)))       # no padding: left edges line up in tables
     for combo, (gun, addons) in COMBOS.items():
         save('a_' + combo, center(64, 24, trim(put(gun_layers(gun, 32, 12, addons), (80, 32)))))
 
@@ -97,7 +120,9 @@ def guns():
 # --- soldiers ---------------------------------------------------------------------
 # The body parts share one 32x32 frame; the head sits where SoldierMale.png has its
 # marker pixel (RunnerHead.as); the blob's centre is 4 px below the frame centre.
-HEAD = {'stand': (17, 16), 'prone': (20, 22)}
+# Z order: torso +.1, legs +.2, arms +.4, gun 0 (drawn in front of the body), head +.55,
+# helmet +.85, laser pointer offsetZ 1, the gun's arm layer +50.
+HEAD = {'stand': (17, 16), 'prone': (20, 22), 'sit': (17, 18)}
 
 
 def part(n, team):
@@ -131,21 +156,32 @@ def soldiers():
     save('s_blast', soldier(CLETTA, False, 'hat_hehelm'))
 
 
-def holding(gun, team, pose='stand', addons=()):
+def holding(gun, team, pose='stand', addons=None):
     """A helmeted soldier aiming straight ahead. StandardFire2.as puts the gun at
     SPRITE_TRANSLATION from the soldier's centre and draws the arm as its own layer."""
-    bx, by = 20, 24                              # blob centre on the 72x40 canvas
+    addons = FITTED.get(gun, []) if addons is None else addons
+    laser = 'pointer' in addons
+    bx, by = 20, 24                              # blob centre on the canvas
     fx, fy = bx - 16, by - 20
-    f, w, h, st, so, *_ = GUNS[gun]
+    st = GUNS[gun][3]
     if pose == 'prone':                          # trans_from_holder = (-3, 4)
         body = [(strip_marker(frame('SoldierMale.png', 32, 32, 10, team)), fx, fy)]
-        gx, gy, ax, ay = bx + st[0] + 3, by + st[1] + 4, bx + 5, by + 4 + so
+        gx, gy, ax, ay = bx + st[0] + 3, by + st[1] + 4, bx + 5, by + 4
     else:
         body = [(part(0, team), fx, fy), (part(20, team), fx, fy)]
-        gx, gy, ax, ay = bx + st[0], by + st[1], bx + 2, by + so
-    arm = frame('right_arm.png', 16, 16, 0, team)
-    return put(body + gun_layers(gun, gx, gy, addons, team) + head_layers(fx, fy, pose, team, helmet(team))
-               + [(arm, ax - 8, ay - 8)], (72, 40))
+        gx, gy, ax, ay = bx + st[0], by + st[1], bx + 2, by
+    arm_frame = 0
+    if gun in TRENCH:                            # trench_aim = (3,-5), arm animation "aim"
+        gx, gy, arm_frame = gx + 3, gy - 5, 1
+    if gun == 'flamer':                          # flamethrower.as: tank layer behind the soldier
+        body.insert(0, (frame('SteamEngine.png', 32, 32, 0, team), bx - 6 - 16, by - 8 - 16))
+    under = [a for a in addons if a != 'pointer']
+    layers = body + gun_layers(gun, gx, gy, under, team) + head_layers(fx, fy, pose, team, helmet(team))
+    if laser:
+        layers.append(addon_layer(gun, 'pointer', gx, gy, team))
+        layers.append(laser_layer(*addon_centre(gun, 'pointer', gx, gy)))
+    layers.append((frame('right_arm.png', 16, 16, arm_frame, team), ax - 8, ay - 8))
+    return put(layers, (124 if laser else 72, 40))
 
 
 def strip_marker(im):
@@ -159,7 +195,9 @@ def strip_marker(im):
 
 
 def hands():
-    for i, name in enumerate(GUNS):
+    for name in GUNS:
+        if name == 'highmg':                      # only exists mounted on the tripod
+            continue
         for team, t in ((CLETTA, 'c'), (IMPERATA, 'i')):
             save('h_%s_%s' % (name, t), holding(name, team))
     for name in ('sniper', 'atr'):
@@ -196,6 +234,7 @@ def items():
             missing.append(name)
             continue
         save('i_' + name, center(24, 24, im))
+        save('t_' + name, trim(im))
     for name, (f, w, h, n) in WORLD.items():
         save('w_' + name, center(24, 24, trim(frame(f, w, h, n))))
     save('i_crate', center(32, 16, trim(frame('Crate.png', 32, 16, 0))))
@@ -330,30 +369,74 @@ def structures():
     pillar, head, body = (frame(f, 24, 56) for f in ('CrusherPillar.png', 'CrusherHead.png', 'SteelCrusher.png'))
     save('o_crusher', trim(canvas(24, 81, [(pillar, 0, 0), (head, 0, 25), (body, 0, 25)])))
 
-    # W.Tank M1: offsets from FirstTank.as; x offsets are mirrored by the engine
-    cx, cy = 40, 40                       # blob centre on the canvas
-    seat = frame('FirstTankTurret.png', 40, 20, 0)
-    plate = frame('FirstTankTurret.png', 40, 20, 1)
-    hull = frame('FirstTank.png', 64, 32, 0)
-    tracks = frame('FirstTankTracks.png', 64, 32, 0)
-    cannon = frame('FirstTankCannon.png', 38, 10, 0)
+    tank()
 
-    def at(im, ox, oy):
-        return (im, cx - ox - im.width // 2, cy + oy - im.height // 2)
-    save('o_tank', trim(canvas(96, 64, [at(seat, 6, -22), (cannon, cx - 6, cy - 27), at(hull, 0, -6),
-                                        at(tracks, 0, -6), at(plate, 6, -22)])))
+    # High MG on its tripod: GUNPOINT (5,-3) plus the gun's SPRITE_TRANSLATION (8,0), gun in front (offsetZ 2.3)
+    bx, by = 24, 20
+    save('o_tripod', trim(put([(frame('Tripod.png', 40, 16, 0), bx - 20, by - 8),
+                               (frame('high_mg.png', 42, 14), bx + 13 - 21, by - 3 - 7)], (72, 40))))
+    mortar()
 
-    # High MG: the gun sits on the tripod's GUNPOINT (5,-3)
-    tripod = frame('Tripod.png', 40, 16, 0)
-    save('o_tripod', trim(canvas(64, 40, [(tripod, 12, 18), (frame('high_mg.png', 42, 14), 14, 13)])))
 
-    # Mortar on its carriage: MortarCarriage.as layers, barrel on the MORTAR point (0,-7), raised 50 degrees
-    carriage = frame('MortarCarriage.png', 24, 24, 0)
-    plank = frame('MortarCarriage.png', 32, 8, 3)
-    barrel = canvas(48, 16, [(frame('Mortar.png', 48, 16, 1), 0, 0), (frame('Mortar.png', 48, 16, 0), 0, 0)])
-    barrel = barrel.rotate(50, Image.NEAREST, expand=True)
-    save('o_mortar', trim(canvas(80, 72, [(barrel, cx - barrel.width // 2, cy - 7 - barrel.height // 2),
-                                          (carriage, cx - 12, cy - 7), (plank, cx - 16, cy + 2)])))
+def turned(layer, angle, bx, by, w, h):
+    """A sprite centred on (bx, by) and rotated counter-clockwise, as (image, left, top)."""
+    im = layer.rotate(angle, Image.NEAREST, expand=True)
+    return im, bx - im.width // 2, by - im.height // 2
+
+
+def mortar():
+    """Mortar.as and MortarCarriage.as: back (z -45), barrel (-5), cap (-4), carriage (-2, turned
+    45 degrees), plank (-1). The barrel rests at -50 degrees."""
+    bx, by = 48, 48
+    back, body, cap = (frame('Mortar.png', 48, 16, n) for n in (1, 0, 2))
+    layers = [turned(back, 50, bx - 1, by - 11, 48, 16), turned(body, 50, bx - 1, by - 11, 48, 16),
+              turned(cap, 50, bx - 1, by - 11, 48, 16),
+              turned(frame('MortarCarriage.png', 24, 24, 0), -45, bx, by + 5, 24, 24),
+              (frame('MortarCarriage.png', 32, 8, 3), bx - 16, by + 3)]
+    save('o_mortar', trim(put(layers, (96, 72))))
+
+
+def seated(team, x, y):
+    """A crew member in the crouch pose; (x, y) is the soldier's blob centre."""
+    fx, fy = x - 16, y - 20
+    body = [(part(5, team), fx, fy), (part(25, team), fx, fy), (part(15, team), fx, fy)]
+    return body + head_layers(fx, fy, 'sit', team, helmet(team))
+
+
+def tank():
+    """FirstTank.as. Points are (forward, down) from the hull's centre. Cannon -31, gunner seat -21,
+    crew -10 (behind the hull), hull, tracks and front plate -1. For the crew itself the hull
+    switches to frame 1, the cut-away, and the driver is drawn inside it."""
+    w, h, bx, by = 100, 76, 46, 58
+
+    def at(im, forward, down):
+        return (im, bx + forward - im.width // 2, by + down - im.height // 2)
+    cannon = at(frame('FirstTankCannon.png', 38, 10, 0, CLETTA), 11, -20)
+    seat = at(frame('FirstTankTurret.png', 40, 20, 0, CLETTA), -6, -22)
+    plate = at(frame('FirstTankTurret.png', 40, 20, 1, CLETTA), -6, -22)
+    tracks = at(frame('FirstTankTracks.png', 64, 32, 0, CLETTA), 0, -6)
+    hull = at(frame('FirstTank.png', 64, 32, 0, CLETTA), 0, -6)
+    cutaway = at(frame('FirstTank.png', 64, 32, 1, CLETTA), 0, -6)
+    # seat socket minus the soldier's plug (-4,2)
+    gunner = seated(CLETTA, bx - 7, by - 27)
+    driver = seated(CLETTA, bx + 4, by - 9)
+    # the cannon draws the gunner's arm itself (StandardFire2.as, layer +50)
+    arm = (frame('right_arm.png', 16, 16, 0, CLETTA), bx + 5 - 8, by - 20 - 8)
+
+    empty = [cannon, seat, hull, tracks, plate]
+    crew = [cannon, seat] + gunner + driver + [hull, tracks, plate, arm]
+    inside = [cannon, seat] + gunner + [cutaway] + driver + [tracks, plate, arm]
+    for name, layers in (('o_tank', empty), ('o_tank_crew', crew), ('o_tank_inside', inside)):
+        save(name, put(layers, (w, h)))
+
+    # the two steelplate hit boxes (6x18, invisible in game) over the hull
+    over = put(empty, (w, h))
+    for forward, down, angle in ((15, -10, 55), (5, -20, 15)):
+        box = Image.new('RGBA', (6, 18), (255, 70, 70, 120))
+        ImageDraw.Draw(box).rectangle((0, 0, 5, 17), outline=(255, 90, 90, 255))
+        im, left, top = turned(box, angle, bx + forward, by + down, 6, 18)
+        over.alpha_composite(im, (left, top))
+    save('o_tank_plates', over)
 
 
 # --- bullets: texture and size as BulletClass.as draws them -------------------------------
