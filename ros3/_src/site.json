@@ -2,10 +2,11 @@
  "name": "Realm of Secrets",
  "badge": "3",
  "version": "v5",
+ "short": "RoS3",
  "tagline": {
-  "ua": "Вікі моду для King Arthur's Gold: тіло, магія, ремесло й таємниці світу.",
-  "ru": "Вики мода для King Arthur's Gold: тело, магия, ремесло и тайны мира.",
-  "en": "Wiki for a King Arthur's Gold mod: body, magic, crafting and the secrets of the world."
+  "ua": "Вікі моду для King Arthur's Gold: тіло з окремими частинами, магія, ремесло й таємниці світу.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">",
+  "ru": "Вики мода для King Arthur's Gold: тело из отдельных частей, магия, ремесло и тайны мира.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">",
+  "en": "Wiki for a King Arthur's Gold mod: a body made of parts, magic, crafting and the secrets of the world.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">"
  },
  "footer": {
   "ua": "Складено з коду моду ROS_v5. У грі не перевірено.",
@@ -22,7 +23,7 @@
    }
   },
   {
-   "page": "howschool",
+   "page": "spells",
    "label": {
     "ua": "Обрати школу магії",
     "ru": "Выбрать школу магии",
@@ -30,16 +31,15 @@
    }
   }
  ],
- "featured": "g4",
+ "featured": "schools",
  "featured_title": {
   "ua": "Школи магії",
   "ru": "Школы магии",
   "en": "Schools of magic"
  },
- "short": "RoS3",
  "groups": [
   {
-   "id": "g1",
+   "id": "begin",
    "title": {
     "ua": "Початок",
     "ru": "Начало",
@@ -47,25 +47,26 @@
    },
    "pages": [
     "about",
-    "start"
+    "start",
+    "controls"
    ]
   },
   {
-   "id": "g2",
+   "id": "body",
    "title": {
     "ua": "Тіло",
     "ru": "Тело",
     "en": "Body"
    },
    "pages": [
-    "body",
+    "bodies",
     "damage",
     "surgery",
     "food"
    ]
   },
   {
-   "id": "g3",
+   "id": "magic",
    "title": {
     "ua": "Магія",
     "ru": "Магия",
@@ -73,11 +74,12 @@
    },
    "pages": [
     "magic",
-    "howschool"
+    "spells",
+    "books"
    ]
   },
   {
-   "id": "g4",
+   "id": "schools",
    "title": {
     "ua": "Школи",
     "ru": "Школы",
@@ -94,81 +96,76 @@
    ]
   },
   {
-   "id": "g5",
+   "id": "gear",
    "title": {
     "ua": "Спорядження",
     "ru": "Снаряжение",
     "en": "Equipment"
    },
    "pages": [
+    "weapons",
+    "armour",
     "staffs",
     "ward",
-    "enchants",
-    "weapons"
+    "enchants"
    ]
   },
   {
-   "id": "g6",
-   "title": {
-    "ua": "Споруди",
-    "ru": "Постройки",
-    "en": "Structures"
-   },
-   "pages": [
-    "altar",
-    "build"
-   ]
-  },
-  {
-   "id": "g7",
+   "id": "craft",
    "title": {
     "ua": "Ремесло",
     "ru": "Ремесло",
     "en": "Crafting"
    },
    "pages": [
+    "build",
+    "recipes",
     "metal",
     "anvil",
-    "recipes"
+    "blocks"
    ]
   },
   {
-   "id": "g8",
+   "id": "secrets",
    "title": {
-    "ua": "Дослідження",
-    "ru": "Исследования",
-    "en": "Research"
+    "ua": "Вівтар і наука",
+    "ru": "Алтарь и наука",
+    "en": "Altar and research"
    },
    "pages": [
+    "altar",
     "research"
    ]
   },
   {
-   "id": "g9",
+   "id": "items",
    "title": {
-    "ua": "Істоти",
-    "ru": "Существа",
-    "en": "Creatures"
+    "ua": "Припаси",
+    "ru": "Припасы",
+    "en": "Supplies"
    },
    "pages": [
-    "ghosts",
-    "beings"
+    "sources",
+    "jars"
    ]
   },
   {
-   "id": "g10",
+   "id": "world",
    "title": {
     "ua": "Світ",
     "ru": "Мир",
     "en": "World"
    },
    "pages": [
+    "world",
     "plants",
-    "world"
+    "animals",
+    "ghosts",
+    "beings"
    ]
   },
   {
-   "id": "g11",
+   "id": "extra",
    "title": {
     "ua": "Додаток",
     "ru": "Приложение",
@@ -182,31 +179,121 @@
  "pages": {
   "soul": {
    "color": "#6fe6e6",
-   "frame": 4
+   "icon": "p_soul.png"
   },
   "spirit": {
    "color": "#c9f0c9",
-   "frame": 5
+   "icon": "p_spirit.png"
   },
   "blood": {
    "color": "#ff6a4d",
-   "frame": 3
+   "icon": "p_blood.png"
   },
   "nature": {
    "color": "#b5e24e",
-   "frame": 2
+   "icon": "p_nature.png"
   },
   "heat": {
    "color": "#ffb65c",
-   "frame": 1
+   "icon": "p_heat.png"
   },
   "light": {
    "color": "#ffe98a",
-   "frame": 6
+   "icon": "p_light.png"
   },
   "dark": {
    "color": "#b183e8",
-   "frame": 7
+   "icon": "p_dark.png"
+  },
+  "about": {
+   "icon": "p_about.png"
+  },
+  "start": {
+   "icon": "p_start.png"
+  },
+  "controls": {
+   "icon": "p_controls.png"
+  },
+  "bodies": {
+   "icon": "p_bodies.png"
+  },
+  "damage": {
+   "icon": "p_damage.png"
+  },
+  "surgery": {
+   "icon": "p_surgery.png"
+  },
+  "food": {
+   "icon": "p_food.png"
+  },
+  "magic": {
+   "icon": "p_magic.png"
+  },
+  "spells": {
+   "icon": "p_spells.png"
+  },
+  "books": {
+   "icon": "p_books.png"
+  },
+  "weapons": {
+   "icon": "p_weapons.png"
+  },
+  "armour": {
+   "icon": "p_armour.png"
+  },
+  "staffs": {
+   "icon": "p_staffs.png"
+  },
+  "ward": {
+   "icon": "p_ward.png"
+  },
+  "enchants": {
+   "icon": "p_enchants.png"
+  },
+  "build": {
+   "icon": "p_build.png"
+  },
+  "recipes": {
+   "icon": "p_recipes.png"
+  },
+  "metal": {
+   "icon": "p_metal.png"
+  },
+  "anvil": {
+   "icon": "p_anvil.png"
+  },
+  "blocks": {
+   "icon": "p_blocks.png"
+  },
+  "altar": {
+   "icon": "p_altar.png"
+  },
+  "research": {
+   "icon": "p_research.png"
+  },
+  "sources": {
+   "icon": "p_sources.png"
+  },
+  "jars": {
+   "icon": "p_jars.png"
+  },
+  "world": {
+   "icon": "p_world.png"
+  },
+  "plants": {
+   "icon": "p_plants.png"
+  },
+  "animals": {
+   "icon": "p_animals.png"
+  },
+  "ghosts": {
+   "icon": "p_ghosts.png"
+  },
+  "beings": {
+   "icon": "p_beings.png"
+  },
+  "unknown": {
+   "icon": "p_unknown.png"
   }
  }
 }
