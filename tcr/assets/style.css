@@ -5,8 +5,8 @@ body{margin:0;color:var(--text);font:15.5px/1.65 "Segoe UI",system-ui,sans-serif
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#342f4d;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
 header{position:fixed;z-index:20;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;gap:20px;padding:0 20px;background:#100e18ee;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.brand{display:flex;align-items:baseline;gap:7px;width:calc(var(--side) - 40px);font-family:Georgia,"Times New Roman",serif;color:var(--text);white-space:nowrap}
-.brand:hover{text-decoration:none}.brand b{font-size:19px;letter-spacing:.02em}.brand em{font-style:normal;font-size:22px;color:#e6b85c}.brand small{color:var(--dim);font-family:"Segoe UI",sans-serif;font-size:12px}
+.brand{display:flex;align-items:baseline;gap:7px;flex:none;min-width:calc(var(--side) - 40px);font-family:Georgia,"Times New Roman",serif;color:var(--text);white-space:nowrap}
+.brand:hover{text-decoration:none}.brand b{font-size:19px;letter-spacing:.02em}.brand small{color:var(--dim);font-family:"Segoe UI",sans-serif;font-size:12px}
 #burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 10px;font-size:18px}
 .search{position:relative;flex:1;max-width:560px}
 #q{width:100%;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;outline:none}
@@ -61,7 +61,7 @@ h2{font-family:Georgia,serif;font-size:24px;margin:38px 0 14px}
 .card h3{margin:6px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#e6b85c}
 .card a{display:block;padding:6px 10px;border-radius:8px;color:var(--text)}.card a:hover{background:#231f35;text-decoration:none}.card b{display:block;font-weight:600}.card small{color:var(--dim)}
 @media (max-width:900px){
- #burger{display:block}.brand{width:auto}.brand b,.brand small{display:none}header{gap:12px;padding:0 12px}
+ #burger{display:block}.brand{min-width:0}.brand b,.brand small{display:none}header{gap:12px;padding:0 12px}
  nav{transform:translateX(-102%);transition:transform .2s;z-index:15;background:#110f1a;width:min(310px,85vw)}body.open nav{transform:none}
  main{margin-left:0}.pager{flex-direction:column}}
 @media print{header,nav,.pager{display:none}main{margin:0;padding:0}}
