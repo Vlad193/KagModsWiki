@@ -1,0 +1,2563 @@
+{
+ "masoncopter": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.0008)",
+   "B_TTL": "14",
+   "B_SPEED": "60",
+   "B_DAMAGE": "damage",
+   "MUZZLE_OFFSET": "Vec2f(-42,10)",
+   "G_RECOIL": "0"
+  },
+  "extra": {
+   "custom_explosion_sound": "\"bigbomb_explosion.ogg\"",
+   "map_damage_raycast": "true",
+   "duration": "0",
+   "lastTurn": "flip",
+   "music": "false",
+   "glide": "false",
+   "max_fuel": "5000",
+   "fuel_consumption_modifier": "1.00f",
+   "gunAngle": "clampedAngle",
+   "fireDelayGun": "getGameTime(",
+   "rocketAngle": "RocketClampedAngle",
+   "fireDelayRocket": "getGameTime(",
+   "fireDelayGunSprite": "getGameTime(",
+   "map_damage_radius": "48.0f",
+   "map_damage_ratio": "0.4f"
+  },
+  "file": "Entities/MasonHorrors/MasonCopter/Mason_Copter.cfg",
+  "inv": "Mason Copter"
+ },
+ "masoncopteralt": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.0008)",
+   "B_TTL": "14",
+   "B_SPEED": "60",
+   "B_DAMAGE": "damage",
+   "MUZZLE_OFFSET": "Vec2f(-42,10)",
+   "G_RECOIL": "0"
+  },
+  "extra": {
+   "custom_explosion_sound": "\"bigbomb_explosion.ogg\"",
+   "map_damage_raycast": "true",
+   "duration": "0",
+   "lastTurn": "flip",
+   "music": "false",
+   "glide": "false",
+   "max_fuel": "5000",
+   "fuel_consumption_modifier": "1.00f",
+   "gunAngle": "clampedAngle",
+   "fireDelayGun": "getGameTime(",
+   "rocketAngle": "RocketClampedAngle",
+   "fireDelayRocket": "getGameTime(",
+   "fireDelayGunSprite": "getGameTime(",
+   "map_damage_radius": "48.0f",
+   "map_damage_ratio": "0.4f"
+  },
+  "file": "Entities/MasonHorrors/MasonCopter/Mason_Copter_alt.cfg",
+  "inv": "Mason Copter"
+ },
+ "coilgun": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_TTL": "13",
+   "B_SPEED": "90",
+   "B_DAMAGE": "6.0f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "0",
+   "MUZZLE_OFFSET": "Vec2f(-40, -7)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_plasma.png\"",
+   "fireDelay": "0",
+   "justShot": "true",
+   "spinCooldown": "getGameTime(",
+   "shootCooldown": "getGameTime("
+  },
+  "file": "Entities/Sentries/Coilgun/Coilgun.cfg",
+  "inv": "Coilgun"
+ },
+ "gatlinggun": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.006)",
+   "B_TTL": "12",
+   "B_SPEED": "85",
+   "B_DAMAGE": "1.25f",
+   "MUZZLE_OFFSET": "Vec2f(-24, -1)"
+  },
+  "extra": {
+   "ammoIcon": "\"icon_gatlingammo\"",
+   "fireDelay": "getGameTime("
+  },
+  "file": "Entities/Sentries/GatlingGun/GatlingGun.cfg",
+  "inv": "Load"
+ },
+ "machinegun": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.006)",
+   "B_TTL": "20",
+   "B_SPEED": "70",
+   "B_DAMAGE": "2.5f",
+   "MUZZLE_OFFSET": "Vec2f(-21, -4)"
+  },
+  "extra": {
+   "ammoIcon": "\"icon_gatlingammo\"",
+   "fireDelay": "getGameTime(",
+   "gun_recoil_current": "3"
+  },
+  "file": "Entities/Sentries/MachineGun/MachineGun.cfg",
+  "inv": "Load"
+ },
+ "sentry": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.005)",
+   "B_TTL": "11",
+   "B_SPEED": "58",
+   "B_DAMAGE": "0.5f",
+   "MUZZLE_OFFSET": "Vec2f(-19, -5)"
+  },
+  "extra": {
+   "pickup_priority": "16.00f",
+   "security_state": "state",
+   "next_shoot": "getGameTime("
+  },
+  "file": "Entities/Sentries/SentryTurret/Sentry.cfg",
+  "inv": "Requires Gatling Ammunition"
+ },
+ "helichopper": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.008)",
+   "B_TTL": "14",
+   "B_SPEED": "60",
+   "B_DAMAGE": "2.0f",
+   "MUZZLE_OFFSET": "Vec2f(-33,9)",
+   "G_RECOIL": "0"
+  },
+  "extra": {
+   "custom_explosion_sound": "\"bigbomb_explosion.ogg\"",
+   "map_damage_raycast": "true",
+   "lastTurn": "flip",
+   "max_fuel": "5000",
+   "fuel_consumption_modifier": "6.0f",
+   "gunAngle": "clampedAngle",
+   "fireDelayGun": "getGameTime(",
+   "rocketAngle": "clampedAngle",
+   "fireDelayRocket": "getGameTime(",
+   "fireDelayGunSprite": "getGameTime(",
+   "map_damage_radius": "48.0f",
+   "map_damage_ratio": "0.4f"
+  },
+  "file": "Entities/Vehicles/Helichopper/Helichopper.cfg",
+  "inv": "Helichopper"
+ },
+ "minicopter": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.008)",
+   "B_TTL": "14",
+   "B_SPEED": "30",
+   "B_DAMAGE": "2.0f",
+   "MUZZLE_OFFSET": "Vec2f(-42,7)",
+   "G_RECOIL": "0"
+  },
+  "extra": {
+   "custom_explosion_sound": "\"bigbomb_explosion.ogg\"",
+   "map_damage_raycast": "true",
+   "lastTurn": "flip",
+   "max_fuel": "3000",
+   "fuel_consumption_modifier": "3.0f",
+   "gunAngle": "clampedAngle",
+   "fireDelayGun": "getGameTime(",
+   "fireDelayGunSprite": "getGameTime(",
+   "map_damage_radius": "48.0f",
+   "map_damage_ratio": "0.4f"
+  },
+  "file": "Entities/Vehicles/Minicopter/Minicopter.cfg",
+  "inv": "Minicopter"
+ },
+ "triplane": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.006)",
+   "B_TTL": "11",
+   "B_SPEED": "70",
+   "B_DAMAGE": "2.5f",
+   "G_RECOIL": "0",
+   "FIRE_SOUND": "\"GatlingGun-Shoot0.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-38, 8.5)"
+  },
+  "extra": {
+   "velocity": "Maths::Max(0, (this.get_f32(\"velocity\"",
+   "custom_explosion_sound": "\"bigbomb_explosion.ogg\"",
+   "map_damage_raycast": "true",
+   "max_fuel": "1500",
+   "fuel_consumption_modifier": "0.75f",
+   "lastDropTime": "getGameTime(",
+   "fireDelay": "getGameTime(",
+   "map_damage_radius": "(80.0f + random",
+   "map_damage_ratio": "0.50f"
+  },
+  "file": "Entities/Vehicles/Triplane/Triplane.cfg",
+  "inv": "Spotter Compartment"
+ },
+ "uav": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.008)",
+   "B_TTL": "14",
+   "B_SPEED": "60",
+   "B_DAMAGE": "0.75f",
+   "MUZZLE_OFFSET": "Vec2f(-2,13)",
+   "G_RECOIL": "0"
+  },
+  "extra": {
+   "CustomShootVolume": "1.0f",
+   "lastTurn": "flip",
+   "gunAngle": "clampedAngle",
+   "fireDelayGun": "getGameTime(",
+   "map_damage_radius": "48.0f",
+   "map_damage_ratio": "0.4f",
+   "fireDelayGunSprite": "getGameTime(",
+   "offblast": "true",
+   "no_explosion_timer": "getGameTime("
+  },
+  "file": "Entities/Vehicles/UAV/UAV.cfg",
+  "inv": "UAV"
+ },
+ "tiger": {
+  "st": {
+   "B_GRAV": "Vec2f(0, 0.0008)",
+   "B_TTL": "14",
+   "B_SPEED": "60",
+   "B_DAMAGE": "damage",
+   "MUZZLE_OFFSET": "Vec2f(-42,10)",
+   "G_RECOIL": "0"
+  },
+  "extra": {
+   "custom_explosion_sound": "\"bigbomb_explosion.ogg\"",
+   "map_damage_raycast": "true",
+   "duration": "0",
+   "lastTurn": "flip",
+   "music": "false",
+   "glide": "false",
+   "max_fuel": "5000",
+   "fuel_consumption_modifier": "2.00f",
+   "gunAngle": "clampedAngle",
+   "fireDelayGun": "getGameTime(",
+   "rocketAngle": "RocketClampedAngle",
+   "fireDelayRocket": "getGameTime(",
+   "fireDelayGunSprite": "getGameTime(",
+   "map_damage_radius": "48.0f",
+   "map_damage_ratio": "0.4f"
+  },
+  "file": "Entities/Vehicles/UHT/UHT.cfg",
+  "inv": "Unterstutzungshubschrauber Tiger"
+ },
+ "acidthrower": {
+  "st": {
+   "TOTAL": "100",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "120",
+   "AMMO_BLOB": "\"mat_acid\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "14",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"FlamethrowerFire.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomGunRecoil": "0",
+   "ProjBlob": "\"acidgas\""
+  },
+  "file": "Entities/Weapons/Special/Acidthrower/Acidthrower.cfg",
+  "inv": "Acidthrower"
+ },
+ "blazethrower": {
+  "st": {
+   "TOTAL": "50",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "90",
+   "AMMO_BLOB": "\"mat_fuel\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "12",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"FlamethrowerFire.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomGunRecoil": "0",
+   "ProjBlob": "\"firegas\""
+  },
+  "file": "Entities/Weapons/Special/Blazethrower/Blazethrower.cfg",
+  "inv": "Blazethrower"
+ },
+ "flamethrower": {
+  "st": {
+   "TOTAL": "50",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "90",
+   "AMMO_BLOB": "\"mat_oil\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "8",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"FlamethrowerFire.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomGunRecoil": "0",
+   "ProjBlob": "\"flame\""
+  },
+  "file": "Entities/Weapons/Special/Flamethrower/Flamethrower.cfg",
+  "inv": "Scorcher"
+ },
+ "gasthrower": {
+  "st": {
+   "TOTAL": "200",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "120",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "14",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"FlamethrowerFire.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -2)"
+  },
+  "extra": {
+   "ammoBlob": "carried.getName(",
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomGunRecoil": "0",
+   "ProjBlob": "\"methane\"",
+   "can_change_gas_type": "true"
+  },
+  "file": "Entities/Weapons/Special/GasThrower/GasThrower.cfg",
+  "inv": "Gas Spreader XS-65"
+ },
+ "mininukelauncher": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "40",
+   "RELOAD_TIME": "50",
+   "AMMO_BLOB": "\"mat_mininuke\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"BazookaFire.ogg\"",
+   "RELOAD_SOUND": "\"BazookaReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-26, 0)"
+  },
+  "extra": {
+   "CustomCycle": "\"BazookaCycle\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "1",
+   "CustomReloadPitch": "0.65f",
+   "ProjBlob": "\"mininuke\"",
+   "clip": "0"
+  },
+  "file": "Entities/Weapons/Special/MiniNukeLauncher/MiniNukeLauncher.cfg",
+  "inv": "L.O.L. Warhead Launcher"
+ },
+ "rendezook": {
+  "st": {
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "28",
+   "AMMO_BLOB": "\"mat_smallrocket\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"Rendezook_shoot.ogg\"",
+   "RELOAD_SOUND": "\"Rendezook_load.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, 0)"
+  },
+  "extra": {
+   "CustomFlash": "\"\"",
+   "CustomCase": "\"\"",
+   "ProjBlob": "\"blankrocket\""
+  },
+  "file": "Entities/Weapons/Special/Rendezook/Rendezook.cfg",
+  "inv": "Rendezook"
+ },
+ "rpc": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "40",
+   "RELOAD_TIME": "50",
+   "AMMO_BLOB": "\"mat_sawrocket\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"RPC_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"BazookaReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-22, -2)"
+  },
+  "extra": {
+   "CustomCycle": "\"BazookaCycle\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "1",
+   "CustomReloadPitch": "0.65f",
+   "ProjBlob": "\"rpcsaw\""
+  },
+  "file": "Entities/Weapons/Special/RPC/RPC.cfg",
+  "inv": "Rocket Propelled Chainsaw Launcher"
+ },
+ "banditboltrifle": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "35",
+   "AMMO_BLOB": "\"mat_banditammo\"",
+   "B_PER_SHOT": "1",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "100",
+   "B_TTL": "100",
+   "B_DAMAGE": "2.75f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-10",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"BanditPistolFire.ogg\"",
+   "RELOAD_SOUND": "\"BanditPistolReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-13, -2)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_bandit.png\"",
+   "CustomCase": "\"\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomPenetration": "1",
+   "scope_zoom": "0.050f"
+  },
+  "file": "Entities/Weapons/Tier1/BanditBoltRifle/BanditBoltRifle.cfg",
+  "inv": "Bandit Rifle"
+ },
+ "banditpistol": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "8",
+   "AMMO_BLOB": "\"mat_banditammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.008)",
+   "B_SPEED": "45",
+   "B_TTL": "10",
+   "B_DAMAGE": "1.75f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"BanditPistolFire.ogg\"",
+   "RELOAD_SOUND": "\"BanditPistolReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-13, -2)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_bandit.png\"",
+   "CustomCase": "\"\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomFlash": "\"\""
+  },
+  "file": "Entities/Weapons/Tier1/BanditPistol/BanditPistol.cfg",
+  "inv": "Lite Pistal"
+ },
+ "banditrifle": {
+  "st": {
+   "TOTAL": "4",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "4",
+   "AMMO_BLOB": "\"mat_banditammo\"",
+   "B_PER_SHOT": "4",
+   "B_SPREAD": "8",
+   "B_GRAV": "Vec2f(0, 0.008)",
+   "B_SPEED": "45",
+   "B_TTL": "7",
+   "B_DAMAGE": "0.5f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-8",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"BanditRifleFire.ogg\"",
+   "RELOAD_SOUND": "\"Thud.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -1)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomBullet": "\"item_bullet_bandit.png\"",
+   "CustomFlash": "\"\""
+  },
+  "file": "Entities/Weapons/Tier1/BanditRifle/BanditRifle.cfg",
+  "inv": "Timbr Grindr"
+ },
+ "truerevolver": {
+  "st": {
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "8",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "1",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "60",
+   "B_TTL": "20",
+   "B_DAMAGE": "4.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-40",
+   "G_RECOILT": "10",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"BigIron_Fire.ogg\"",
+   "RELOAD_SOUND": "\"BigIron_Load.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-17, -3)"
+  },
+  "extra": {
+   "CustomReloadingEnding": "\"BigIron_LoadEnding\""
+  },
+  "file": "Entities/Weapons/Tier1/BigIron/BigIron.cfg",
+  "inv": "Big Iron"
+ },
+ "boomstick": {
+  "st": {
+   "TOTAL": "2",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "20",
+   "AMMO_BLOB": "\"mat_shotgunammo\"",
+   "B_PER_SHOT": "5",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.01)",
+   "B_SPEED": "85",
+   "B_TTL": "5",
+   "B_DAMAGE": "0.75f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-18",
+   "G_RECOILT": "5",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"BoomstickFire.ogg\"",
+   "RELOAD_SOUND": "\"BoomstickReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -3)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/Tier1/Boomstick/Boomstick.cfg",
+  "inv": "Boomstick"
+ },
+ "crossbow": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "20",
+   "RELOAD_TIME": "20",
+   "AMMO_BLOB": "\"mat_bombarrows\"",
+   "B_PER_SHOT": "5",
+   "B_SPREAD": "4",
+   "B_SPEED": "25",
+   "B_DAMAGE": "2.0f",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"BowFire.ogg\"",
+   "RELOAD_SOUND": "\"BowPull.ogg\""
+  },
+  "extra": {
+   "CustomCycle": "\"\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "2",
+   "CustomFlash": "\"\"",
+   "CustomReloadPitch": "0.9f",
+   "ProjBlob": "\"arrow\"",
+   "clip": "0"
+  },
+  "file": "Entities/Weapons/Tier1/Crossbow/Crossbow.cfg",
+  "inv": "Crossbow (arrows)"
+ },
+ "leverrifle": {
+  "st": {
+   "CLIP": "8",
+   "TOTAL": "8",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "10",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "1",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "20",
+   "B_DAMAGE": "3.5f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"LeverRifle_Fire.ogg\"",
+   "RELOAD_SOUND": "\"LeverRifle_load.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -2)"
+  },
+  "extra": {
+   "CustomCycle": "\"LeverRifle_Cycle\"",
+   "CustomReloadingEnding": "\"LeverRifle_Cycle\""
+  },
+  "file": "Entities/Weapons/Tier1/LeverRifle/LeverRifle.cfg",
+  "inv": "Lever Action Rifle"
+ },
+ "puntgun": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "100",
+   "AMMO_BLOB": "\"mat_banditammo\"",
+   "B_PER_SHOT": "20",
+   "B_SPREAD": "8",
+   "B_GRAV": "Vec2f(0, 0.008)",
+   "B_SPEED": "45",
+   "B_TTL": "8",
+   "B_DAMAGE": "0.75f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-24",
+   "G_RECOILT": "7",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"PuntgunFire.ogg\"",
+   "RELOAD_SOUND": "\"ShotgunReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-32, -3)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_bandit.png\"",
+   "CustomFlash": "\"\"",
+   "CustomCycle": "\"PuntgunPump\"",
+   "CustomCase": "\"\""
+  },
+  "file": "Entities/Weapons/Tier1/PuntGun/Puntgun.cfg",
+  "inv": "Puntgun"
+ },
+ "revolver": {
+  "st": {
+   "CLIP": "6",
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "9",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.5f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-5",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"RevolverFire.ogg\"",
+   "RELOAD_SOUND": "\"LeverRifle_load.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-13, -3)"
+  },
+  "extra": {
+   "CustomReloadingEnding": "\"BigIron_LoadEnding\""
+  },
+  "file": "Entities/Weapons/Tier1/Revolver/Revolver.cfg",
+  "inv": "Revolver"
+ },
+ "rifle": {
+  "st": {
+   "CLIP": "5",
+   "TOTAL": "5",
+   "FIRE_INTERVAL": "40",
+   "RELOAD_TIME": "55",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "1",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "100",
+   "B_DAMAGE": "3.5f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"RifleFire.ogg\"",
+   "RELOAD_SOUND": "\"RifleReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -2)"
+  },
+  "extra": {
+   "scope_zoom": "0.050f",
+   "CustomCycle": "\"RifleCycle\"",
+   "CustomKnock": "10",
+   "CustomPenetration": "2"
+  },
+  "file": "Entities/Weapons/Tier1/Rifle/Rifle.cfg",
+  "inv": "Bolt Action Rifle"
+ },
+ "shotgun": {
+  "st": {
+   "CLIP": "4",
+   "TOTAL": "4",
+   "FIRE_INTERVAL": "35",
+   "RELOAD_TIME": "10",
+   "AMMO_BLOB": "\"mat_shotgunammo\"",
+   "B_PER_SHOT": "7",
+   "B_SPREAD": "5",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "4",
+   "B_DAMAGE": "0.75f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-16",
+   "G_RECOILT": "8",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"ShotgunFire.ogg\"",
+   "RELOAD_SOUND": "\"ShotgunReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -3)"
+  },
+  "extra": {
+   "CustomCycle": "\"ShotgunPump\""
+  },
+  "file": "Entities/Weapons/Tier1/Shotgun/Shotgun.cfg",
+  "inv": "Shotgun"
+ },
+ "smg": {
+  "st": {
+   "CLIP": "30",
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "70",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "6",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "0.5f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-10",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"SMGFire.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -2)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/Tier1/SMG/SMG.cfg",
+  "inv": "Bobby Gun"
+ },
+ "bazooka": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "25",
+   "RELOAD_TIME": "25",
+   "AMMO_BLOB": "\"mat_smallrocket\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "0",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"BazookaFire.ogg\"",
+   "RELOAD_SOUND": "\"BazookaReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, 0)"
+  },
+  "extra": {
+   "CustomCycle": "\"BazookaCycle\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "2",
+   "CustomReloadPitch": "0.65f",
+   "ProjBlob": "\"smallrocket\""
+  },
+  "file": "Entities/Weapons/Tier2/Bazooka/Bazooka.cfg",
+  "inv": "Bazooka"
+ },
+ "bnak": {
+  "st": {
+   "TOTAL": "20",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.007)",
+   "B_SPEED": "75",
+   "B_TTL": "20",
+   "B_DAMAGE": "1.25f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-8",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"BN_AK47Fire.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-21, -1.8)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/Tier2/BrandNewAK47/BN_AK47.cfg",
+  "inv": "AKM"
+ },
+ "svd": {
+  "st": {
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "35",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "2",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "65",
+   "B_TTL": "15",
+   "B_DAMAGE": "3.50f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-14",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"DragunovaFire.ogg\"",
+   "RELOAD_SOUND": "\"SniperReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-25, -1)"
+  },
+  "extra": {
+   "scope_zoom": "0.005f",
+   "CustomPenetration": "1",
+   "CustomKnock": "10"
+  },
+  "file": "Entities/Weapons/Tier2/Dragunova/SVD.cfg",
+  "inv": "SR Dragunova"
+ },
+ "gaussrifle": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_steelingot\"",
+   "B_PER_SHOT": "9",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "150",
+   "B_TTL": "20",
+   "B_DAMAGE": "0.8f",
+   "B_TYPE": "HittersTC::railgun_lance",
+   "G_RECOIL": "-75",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "7",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"GaussRifle_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"BazookaCycle.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-22, -3)"
+  },
+  "extra": {
+   "CustomFlash": "\"\"",
+   "CustomBullet": "\"item_bullet_gauss.png\"",
+   "CustomBulletLength": "100.0f",
+   "CustomPenetration": "1",
+   "CustomKnock": "15"
+  },
+  "file": "Entities/Weapons/Tier2/GaussRifle/GaussRifle.cfg",
+  "inv": "Gauss Rifle"
+ },
+ "ivanak47": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "55",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "20",
+   "B_DAMAGE": "1.5f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-14",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"IvanAK47_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -1.5)"
+  },
+  "extra": {
+   "CustomKnock": "8"
+  },
+  "file": "Entities/Weapons/Tier2/IvanAK47/IvanAK47.cfg",
+  "inv": "Ivan's AK-47"
+ },
+ "macrogun": {
+  "st": {
+   "TOTAL": "50",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "90",
+   "AMMO_BLOB": "\"mat_gatlingammo\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "6",
+   "B_GRAV": "Vec2f(0, 0.006)",
+   "B_SPEED": "65",
+   "B_TTL": "10",
+   "B_DAMAGE": "1.500f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-18",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"T-MAG_Fire.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-21, -1.5)"
+  },
+  "extra": {
+   "CustomCase": "\"GatlingCase.png\"",
+   "CustomShootVolume": "0.8f"
+  },
+  "file": "Entities/Weapons/Tier2/Macrogun/Macrogun.cfg",
+  "inv": "Macrogun"
+ },
+ "mosin": {
+  "st": {
+   "CLIP": "5",
+   "TOTAL": "5",
+   "FIRE_INTERVAL": "40",
+   "RELOAD_TIME": "70",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "2",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "120",
+   "B_TTL": "15",
+   "B_DAMAGE": "3.5f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-15",
+   "G_RECOILT": "8",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"MosinFire.ogg\"",
+   "RELOAD_SOUND": "\"MosinReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-23, -1)"
+  },
+  "extra": {
+   "scope_zoom": "0.30f",
+   "CustomKnock": "10",
+   "CustomPenetration": "2"
+  },
+  "file": "Entities/Weapons/Tier2/Mosin/Mosin.cfg",
+  "inv": "Mosin Nagant"
+ },
+ "nitro700": {
+  "st": {
+   "CLIP": "2",
+   "TOTAL": "2",
+   "FIRE_INTERVAL": "30",
+   "RELOAD_TIME": "50",
+   "AMMO_BLOB": "\"mat_shotgunammo\"",
+   "B_PER_SHOT": "7",
+   "B_SPREAD": "5",
+   "B_GRAV": "Vec2f(0, 0.01)",
+   "B_SPEED": "110",
+   "B_TTL": "10",
+   "B_DAMAGE": "1.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-30",
+   "G_RANDOMX": "true",
+   "G_RECOILT": "15",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"Nitro700Fire.ogg\"",
+   "RELOAD_SOUND": "\"BoomstickReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-23.5, -2)"
+  },
+  "extra": {
+   "CustomKnock": "6"
+  },
+  "file": "Entities/Weapons/Tier2/Nitro700/Nitro700.cfg",
+  "inv": "Nitro 700"
+ },
+ "ppsh": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "6",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.0f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-9",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"PPSH_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-17.5, -3.5)"
+  },
+  "extra": {
+   "CustomReloadPitch": "0.7"
+  },
+  "file": "Entities/Weapons/Tier2/PPSH/PPSH.cfg",
+  "inv": "PPSH"
+ },
+ "grenadelauncher": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "25",
+   "AMMO_BLOB": "\"mat_grenade\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "13",
+   "G_RECOIL": "-7",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"GrenadeLauncherFire.ogg\"",
+   "RELOAD_SOUND": "\"GrenadeLauncherCycle.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-11.5, 1)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "ProjBlob": "\"grenade\"",
+   "clickReload": "0"
+  },
+  "file": "Entities/Weapons/Tier2/PumpActionGrenadeLauncher/PumpActionGrenadeLauncher.cfg",
+  "inv": "Grenade Launcher"
+ },
+ "samrpg": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "50",
+   "AMMO_BLOB": "\"mat_sammissile\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"RPG_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"BazookaReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-23, 0)"
+  },
+  "extra": {
+   "CustomCycle": "\"BazookaCycle\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "2",
+   "CustomReloadPitch": "0.65f",
+   "ProjBlob": "\"samrpgrocket\""
+  },
+  "file": "Entities/Weapons/Tier2/SAM_RPG/SAMRPG.cfg",
+  "inv": "SAM RPG"
+ },
+ "asval": {
+  "st": {
+   "CLIP": "30",
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "65",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "2",
+   "B_GRAV": "Vec2f(0, 0.04)",
+   "B_SPEED": "50",
+   "B_TTL": "15",
+   "B_DAMAGE": "1.9f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-20",
+   "G_RANDOMX": "false",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "8",
+   "G_BACK_T": "8",
+   "FIRE_SOUND": "\"AsvalFire.ogg\"",
+   "RELOAD_SOUND": "\"AsvalReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -2)"
+  },
+  "extra": {
+   "CustomBullet": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomShootVolume": "5.0f"
+  },
+  "file": "Entities/Weapons/TierAdmin/Asval/Asval.cfg",
+  "inv": "As Val"
+ },
+ "barrettm82": {
+  "st": {
+   "TOTAL": "10",
+   "FIRE_INTERVAL": "20",
+   "RELOAD_TIME": "85",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "10",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "200",
+   "B_TTL": "15",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-150",
+   "G_RECOILT": "8",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"BarrettFire.ogg\"",
+   "RELOAD_SOUND": "\"BarrettReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-28, -2)"
+  },
+  "extra": {
+   "CustomShootVolume": "15.0f",
+   "scope_zoom": "0.3f",
+   "CustomPenetration": "1.0",
+   "CustomBulletLength": "150.0f"
+  },
+  "file": "Entities/Weapons/TierAdmin/BarrettM82/BarrettM82.cfg",
+  "inv": "Barrett M82"
+ },
+ "flaregun": {
+  "st": {
+   "CLIP": "1",
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_smallrocket\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "30",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"FlaregunFire.ogg\"",
+   "RELOAD_SOUND": "\"FlaregunReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomGunRecoil": "0",
+   "ProjBlob": "\"flare\""
+  },
+  "file": "Entities/Weapons/TierAdmin/Flaregun/Flaregun.cfg",
+  "inv": "Flaregun"
+ },
+ "g18": {
+  "st": {
+   "CLIP": "50",
+   "TOTAL": "50",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "6",
+   "B_GRAV": "Vec2f(0, 0.01)",
+   "B_SPEED": "60",
+   "B_TTL": "12",
+   "B_DAMAGE": "0.5f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-20",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Cock19_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-12.5, -3.5)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierAdmin/G18/G18.cfg",
+  "inv": "G18"
+ },
+ "spas12": {
+  "st": {
+   "CLIP": "8",
+   "TOTAL": "8",
+   "FIRE_INTERVAL": "30",
+   "RELOAD_TIME": "8",
+   "AMMO_BLOB": "\"mat_shotgunammo\"",
+   "B_PER_SHOT": "8",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "100",
+   "B_TTL": "4",
+   "B_DAMAGE": "1.0f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-40",
+   "G_RECOILT": "8",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"SpasFire.ogg\"",
+   "RELOAD_SOUND": "\"SpasReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -3)"
+  },
+  "extra": {
+   "CustomCycle": "\"ShotgunPump\""
+  },
+  "file": "Entities/Weapons/TierAdmin/SPAS-12/Spas12.cfg",
+  "inv": "SPAS-12"
+ },
+ "suszooka": {
+  "st": {
+   "TOTAL": "100",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "50",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"BazookaFire.ogg\"",
+   "RELOAD_SOUND": "\"BazookaReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -2)"
+  },
+  "extra": {
+   "CustomCycle": "\"BazookaCycle\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "2",
+   "CustomReloadPitch": "0.65f",
+   "ProjBlob": "\"mat_superstunbomb\""
+  },
+  "file": "Entities/Weapons/TierAdmin/SUSzooka/SUSzooka.cfg",
+  "inv": "SUSzooka"
+ },
+ "usps": {
+  "st": {
+   "CLIP": "12",
+   "TOTAL": "12",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "150",
+   "B_TTL": "15",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "false",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"UspsFire.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -3.5)"
+  },
+  "extra": {
+   "CustomShootVolume": "3.0f",
+   "CustomReloadPitch": "0.8f",
+   "CustomBullet": "\"\"",
+   "CustomFlash": "\"\""
+  },
+  "file": "Entities/Weapons/TierAdmin/usps/usps.cfg",
+  "inv": "USP-S"
+ },
+ "vector": {
+  "st": {
+   "CLIP": "26",
+   "TOTAL": "26",
+   "FIRE_INTERVAL": "0.99",
+   "RELOAD_TIME": "48",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "2",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "0.5f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-4",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"VectorFire.ogg\"",
+   "RELOAD_SOUND": "\"VectorReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -2)"
+  },
+  "extra": {
+   "CustomBullet": "\"\"",
+   "CustomFlash": "\"\""
+  },
+  "file": "Entities/Weapons/TierAdmin/Vector/Vector.cfg",
+  "inv": "Kriss Vector"
+ },
+ "yeet": {
+  "st": {
+   "TOTAL": "7",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "30",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.005)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "0.1f",
+   "B_TYPE": "HittersTC::electric",
+   "G_RECOIL": "-100",
+   "G_RANDOMX": "false",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"Bang.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-8, -1)"
+  },
+  "extra": {
+   "CustomShootVolume": "8.0f",
+   "CustomPenetration": "0"
+  },
+  "file": "Entities/Weapons/TierAdmin/Yeeter/Yeeter.cfg",
+  "inv": "UPF YEET-02"
+ },
+ "blaster": {
+  "st": {
+   "TOTAL": "10",
+   "FIRE_INTERVAL": "6",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "10",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-10",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"BlasterShoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -1)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_blaster.png\"",
+   "CustomFlash": "\"flash_blaster.png\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomKnock": "3",
+   "CustomPenetration": "1"
+  },
+  "file": "Entities/Weapons/TierAlien/Blaster/Blaster.cfg",
+  "inv": "Lazer Blazter"
+ },
+ "callahan": {
+  "st": {
+   "TOTAL": "12",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "1",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "65",
+   "B_TTL": "15",
+   "B_DAMAGE": "4.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Callahan_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"SniperReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-22, -1)"
+  },
+  "extra": {
+   "scope_zoom": "0.35f"
+  },
+  "file": "Entities/Weapons/TierAlien/Callahan/Callahan.cfg",
+  "inv": "Calllahan Full-Bore Auto Lock"
+ },
+ "chargeblaster": {
+  "st": {
+   "TOTAL": "20",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "15",
+   "B_DAMAGE": "2.5f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-19",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "7",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"ChargeRifle_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -2)"
+  },
+  "extra": {
+   "CustomKnock": "6",
+   "CustomBullet": "\"item_bullet_plasma.png\"",
+   "CustomSoundEmpty": "\"\""
+  },
+  "file": "Entities/Weapons/TierAlien/ChargeBlaster/ChargeBlaster.cfg",
+  "inv": "Charge Blaster"
+ },
+ "chargelance": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "80",
+   "AMMO_BLOB": "\"mat_lancerod\"",
+   "B_PER_SHOT": "25",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.0)",
+   "B_SPEED": "145",
+   "B_TTL": "20",
+   "B_DAMAGE": "50.0f",
+   "B_TYPE": "HittersTC::railgun_lance",
+   "G_RECOIL": "-25",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "8",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"ChargeLanceFire.ogg\"",
+   "RELOAD_SOUND": "\"ChargeLanceReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, 0)"
+  },
+  "extra": {
+   "CustomKnock": "6",
+   "CustomBulletLength": "100.0f",
+   "CustomPenetration": "2",
+   "CustomCycle": "\"ChargeLanceCycle.ogg\"",
+   "CustomBullet": "\"item_bullet_plasma.png\"",
+   "CustomFlash": "\"\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomSoundObject": "\"Sulphur_Explode.ogg\""
+  },
+  "file": "Entities/Weapons/TierAlien/ChargeLance/ChargeLance.cfg",
+  "inv": "Charge Lance"
+ },
+ "chargepistol": {
+  "st": {
+   "TOTAL": "5",
+   "FIRE_INTERVAL": "6",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "10",
+   "B_DAMAGE": "2.50f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"ChargePistol_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -2)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_plasma.png\"",
+   "CustomKnock": "1"
+  },
+  "file": "Entities/Weapons/TierAlien/ChargePistol/ChargePistol.cfg",
+  "inv": "Charge Pistol"
+ },
+ "chargerifle": {
+  "st": {
+   "TOTAL": "3",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_SPREAD": "2",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "15",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-14",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "7",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"ChargeRifle_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -2)"
+  },
+  "extra": {
+   "CustomKnock": "10",
+   "CustomPenetration": "3",
+   "CustomBullet": "\"item_bullet_plasma.png\"",
+   "CustomSoundEmpty": "\"\""
+  },
+  "file": "Entities/Weapons/TierAlien/ChargeRifle/ChargeRifle.cfg",
+  "inv": "Charge Rifle"
+ },
+ "cricket": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_PER_SHOT": "7",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "100",
+   "B_TTL": "10",
+   "B_DAMAGE": "3.0f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"BlasterShoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-12, -1.5)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_blaster.png\"",
+   "CustomFlash": "\"flash_blaster.png\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomKnock": "3"
+  },
+  "file": "Entities/Weapons/TierAlien/Cricket/Cricket.cfg",
+  "inv": "Cricket"
+ },
+ "drak": {
+  "st": {
+   "CLIP": "15",
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "3 - Maths::Round(2 * this.get_f32(\"heat\")/this.get_f32(\"max_heat\"))",
+   "RELOAD_TIME": "1",
+   "AMMO_BLOB": "\"\"",
+   "B_SPREAD": "2",
+   "B_GRAV": "Vec2f(0, 0)",
+   "B_SPEED": "25",
+   "B_TTL": "35",
+   "B_DAMAGE": "1.1f",
+   "B_TYPE": "= HittersTC::plasma || settings.B_TYPE == HittersTC::railgun_lance",
+   "G_RECOIL": "-3",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "2",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"DLoop.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-17.5, -0.5)",
+   "B_PER_SHOT": "= 1))\n\t\t\t\t\t{\r\n\t\t\t\t\t\tf32 spr = settings.B_SPREAD"
+  },
+  "extra": {
+   "CustomBulletLength": "14.0f",
+   "CustomBulletWidth": "1.0f",
+   "CustomReloadPitch": "1.7",
+   "CustomBullet": "\"item_bullet.png\"",
+   "CustomFlash": "\"flash_blaster.png\"",
+   "heat": "Maths::Max(0, this.get_f32(\"heat\"",
+   "heat_pershot": "35",
+   "max_heat": "1333",
+   "cooling": "15",
+   "cooling_overheat": "5",
+   "overheat": "500",
+   "heat_lock": "getGameTime(",
+   "a1time": "t",
+   "holdtime": "t",
+   "lastshot": "0",
+   "beginReload": "false",
+   "doReload": "false",
+   "actionInterval": "actionInterval",
+   "clickReload": "1",
+   "gun_recoil_current": "this.exists(\"CustomGunRecoil\"",
+   "clip": "15",
+   "disable_a1": "getGameTime(",
+   "justShot": "true"
+  },
+  "file": "Entities/Weapons/TierAlien/Drak25/Drak25.cfg",
+  "inv": "Drak-25 Plasma Carbine"
+ },
+ "infernocannon": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "30",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_mithrilenriched\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "16",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"InfernoCannon_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeLanceCycle.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "ProjBlob": "\"infernoprojectile\""
+  },
+  "file": "Entities/Weapons/TierAlien/InfernoCannon/InfernoCannon.cfg",
+  "inv": "Inferno Cannon"
+ },
+ "laserrifle": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "1.55f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-10",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "3",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"BlasterShoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -0.8)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_blaster.png\"",
+   "CustomFlash": "\"flash_blaster.png\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomKnock": "3"
+  },
+  "file": "Entities/Weapons/TierAlien/LaserRifle/LaserRifle.cfg",
+  "inv": "Laser Rifle"
+ },
+ "lasershotgun": {
+  "st": {
+   "TOTAL": "4",
+   "FIRE_INTERVAL": "7",
+   "RELOAD_TIME": "40",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_PER_SHOT": "4",
+   "B_SPREAD": "7",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "5",
+   "B_DAMAGE": "1.5f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-16",
+   "G_RECOILT": "8",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"BlasterShoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -1)"
+  },
+  "extra": {
+   "CustomBullet": "\"item_bullet_blaster.png\"",
+   "CustomFlash": "\"flash_blaster.png\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomKnock": "3"
+  },
+  "file": "Entities/Weapons/TierAlien/LaserShotgun/LaserShotgun.cfg",
+  "inv": "Laser Shotgun"
+ },
+ "lasersniper": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_PER_SHOT": "10",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "10",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::plasma",
+   "G_RECOIL": "-15",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"BlasterShoot.ogg\"",
+   "RELOAD_SOUND": "\"ChargeRifle_Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-24, -2)"
+  },
+  "extra": {
+   "scope_zoom": "0.35f",
+   "CustomBullet": "\"item_bullet_blaster.png\"",
+   "CustomFlash": "\"flash_blaster.png\"",
+   "CustomSoundEmpty": "\"\"",
+   "CustomKnock": "3"
+  },
+  "file": "Entities/Weapons/TierAlien/LaserSniperRifle/LaserSniperRifle.cfg",
+  "inv": "Laser Sniper Rifle"
+ },
+ "zatniktel": {
+  "st": {
+   "TOTAL": "3",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "5",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "10",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"Zatniktel_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"Zatniktel_Pickup.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-6, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "ProjBlob": "\"zatniktelprojectile\""
+  },
+  "file": "Entities/Weapons/TierAlien/Zatniktel/Zatniktel.cfg",
+  "inv": "Zat'nik'tel"
+ },
+ "zatniktelbig": {
+  "st": {
+   "TOTAL": "10",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "5",
+   "AMMO_BLOB": "\"mat_mithril\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"Zatniktel_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"Zatniktel_Pickup.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-6, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "ProjBlob": "\"zatniktelprojectile\""
+  },
+  "file": "Entities/Weapons/TierAlien/ZatniktelBig/ZatniktelBig.cfg",
+  "inv": "Zat'nik'tel MK-II"
+ },
+ "amr": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "90",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "20",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_SPEED": "100",
+   "B_TTL": "18",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-24",
+   "G_RECOILT": "7",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"AMR_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"SMGReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-28, -3)"
+  },
+  "extra": {
+   "CustomKnock": "20",
+   "scope_zoom": "0.40f"
+  },
+  "file": "Entities/Weapons/TierUPF/AMR/AMR.cfg",
+  "inv": "UPF AMR-127"
+ },
+ "bamr": {
+  "st": {
+   "TOTAL": "2",
+   "FIRE_INTERVAL": "10",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "10",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-14",
+   "G_RECOILT": "7",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"AMR13_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"LeverRifle_load\"",
+   "MUZZLE_OFFSET": "Vec2f(-29, -3)"
+  },
+  "extra": {
+   "CustomKnock": "20",
+   "CustomPenetration": "1",
+   "CustomBulletLength": "100.0f",
+   "scope_zoom": "0.40f",
+   "CustomReloadPitch": "0.6f",
+   "CustomCyclePitch": "1.7f",
+   "CustomReloadingEnding": "\"SMGReload\""
+  },
+  "file": "Entities/Weapons/TierUPF/AMR13/Amr13.cfg",
+  "inv": "UPF AMR-13"
+ },
+ "assaultrifle": {
+  "st": {
+   "TOTAL": "20",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "5",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "1.20f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-11",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "5",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"AssaultRifle_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -2)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/AssaultRifle/AssaultRifle.cfg",
+  "inv": "UPF Assault Rifle"
+ },
+ "autoshotgun": {
+  "st": {
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "9",
+   "RELOAD_TIME": "55",
+   "AMMO_BLOB": "\"mat_shotgunammo\"",
+   "B_PER_SHOT": "6",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.01)",
+   "B_SPEED": "90",
+   "B_TTL": "7",
+   "B_DAMAGE": "1.0f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-14",
+   "G_RECOILT": "7",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"AutoShotgun_Fire.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-19, -3)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/AutoShotgun/AutoShotgun.cfg",
+  "inv": "UPF Assault Shotgun"
+ },
+ "beagle": {
+  "st": {
+   "TOTAL": "7",
+   "FIRE_INTERVAL": "6",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "2.25f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"BeagleFire.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -3.5)"
+  },
+  "extra": {
+   "CustomShootVolume": "4.0f",
+   "CustomReloadPitch": "0.8f"
+  },
+  "file": "Entities/Weapons/TierUPF/Beagle/Beagle.cfg",
+  "inv": "UPF Beagle-20"
+ },
+ "carbine": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "30",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "23",
+   "B_DAMAGE": "1.25f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Carbine_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -1)"
+  },
+  "extra": {
+   "scope_zoom": "0.10f"
+  },
+  "file": "Entities/Weapons/TierUPF/Carbine/Carbine.cfg",
+  "inv": "UPF Carbine"
+ },
+ "cock": {
+  "st": {
+   "TOTAL": "12",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.5f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Cock19_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-12.5, -3.5)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/Cock/Cock19/Cock19.cfg",
+  "inv": "UPF Cock 19"
+ },
+ "cockl": {
+  "st": {
+   "TOTAL": "12",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.5f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Cock19_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-12.5, -3.5)"
+  },
+  "extra": {
+   "scope_zoom": "0.005f"
+  },
+  "file": "Entities/Weapons/TierUPF/Cock/Cock19M79/Cock19M79.cfg",
+  "inv": "UPF Cock 19 M79"
+ },
+ "fuger": {
+  "st": {
+   "TOTAL": "8",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.6f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"FugerFire.ogg\"",
+   "RELOAD_SOUND": "\"FugerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-13.5, -3)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/Fuger/Fuger.cfg",
+  "inv": "UPF Fuger"
+ },
+ "msgl": {
+  "st": {
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "8",
+   "AMMO_BLOB": "\"mat_grenade\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "12",
+   "G_RECOIL": "-7",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"GrenadeLauncherFire.ogg\"",
+   "RELOAD_SOUND": "\"GrenadeLauncherCycle.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-10, -0.5)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "ProjBlob": "\"grenade\""
+  },
+  "file": "Entities/Weapons/TierUPF/GrenadeLauncher/GrenadeLauncher.cfg",
+  "inv": "UPF MSGL AV-140"
+ },
+ "c96": {
+  "st": {
+   "TOTAL": "10",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "5",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_SPEED": "80",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.75f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "false",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"MauserPistolFire.ogg\"",
+   "RELOAD_SOUND": "\"C96Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -3.5)"
+  },
+  "extra": {
+   "scope_zoom": "0.050f",
+   "CustomShootVolume": "1.5f",
+   "CustomCase": "\"PistolCase.png\"",
+   "CustomReloadingEnding": "\"C96ReloadEnding\"",
+   "CustomPenetration": "1"
+  },
+  "file": "Entities/Weapons/TierUPF/MauserPistolen/C96/C96.cfg",
+  "inv": "Klauser C96"
+ },
+ "m712": {
+  "st": {
+   "TOTAL": "20",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "10",
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_SPEED": "80",
+   "B_TTL": "8",
+   "B_DAMAGE": "2.75f",
+   "B_TYPE": "HittersTC::shotgun",
+   "G_RECOIL": "-14",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "true",
+   "G_RECOILT": "3",
+   "G_BACK_T": "2",
+   "FIRE_SOUND": "\"MauserPistolFire.ogg\"",
+   "RELOAD_SOUND": "\"M712Reload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15.5, -4)"
+  },
+  "extra": {
+   "scope_zoom": "0.050f",
+   "CustomShootVolume": "1.5f",
+   "CustomCase": "\"PistolCase.png\""
+  },
+  "file": "Entities/Weapons/TierUPF/MauserPistolen/M712/M712.cfg",
+  "inv": "Klauser M712"
+ },
+ "minigun": {
+  "st": {
+   "TOTAL": "150",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "180",
+   "AMMO_BLOB": "\"mat_gatlingammo\"",
+   "B_PER_SHOT": "2",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "8",
+   "B_DAMAGE": "2.25f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-13",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Minigun_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-21, 0)"
+  },
+  "extra": {
+   "CustomCase": "\"GatlingCase.png\""
+  },
+  "file": "Entities/Weapons/TierUPF/Minigun/Minigun.cfg",
+  "inv": "UPF Megagun"
+ },
+ "mp40": {
+  "st": {
+   "TOTAL": "32",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "50",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "5",
+   "B_GRAV": "Vec2f(0, 0.0015f)",
+   "B_SPEED": "95",
+   "B_TTL": "14",
+   "B_DAMAGE": "0.65f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-6",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"mp40.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -4.25f)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/MP40/MP40.cfg",
+  "inv": "MP-40"
+ },
+ "napalmer": {
+  "st": {
+   "TOTAL": "50",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_fuel\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "15",
+   "G_RECOIL": "0",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"FlamethrowerFire.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomGunRecoil": "0",
+   "ProjBlob": "\"napalm\""
+  },
+  "file": "Entities/Weapons/TierUPF/Napalmer/Napalmer.cfg",
+  "inv": "Napalmer"
+ },
+ "pdw": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.15f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"PDW_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -1)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/PDW/PDW.cfg",
+  "inv": "UPF PDW"
+ },
+ "rekt": {
+  "st": {
+   "TOTAL": "200",
+   "FIRE_INTERVAL": "1",
+   "RELOAD_TIME": "210",
+   "AMMO_BLOB": "\"mat_gatlingammo\"",
+   "B_PER_SHOT": "3",
+   "B_SPREAD": "5",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "8",
+   "B_DAMAGE": "2.50f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-20",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "6",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"Rekt_Shoot_Loop.ogg\"",
+   "RELOAD_SOUND": "\"FlamethrowerReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-21, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"GatlingCase.png\"",
+   "CustomPenetration": "1"
+  },
+  "file": "Entities/Weapons/TierUPF/Rekt/Rekt.cfg",
+  "inv": "UPF R.E.K.T. 9000"
+ },
+ "rpg": {
+  "st": {
+   "TOTAL": "1",
+   "FIRE_INTERVAL": "15",
+   "RELOAD_TIME": "75",
+   "AMMO_BLOB": "\"mat_grenade\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "20",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"RPG_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"BazookaReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -2)"
+  },
+  "extra": {
+   "CustomCycle": "\"BazookaCycle\"",
+   "CustomCase": "\"\"",
+   "CustomGunRecoil": "2",
+   "CustomReloadPitch": "0.65f",
+   "ProjBlob": "\"rpggrenade\""
+  },
+  "file": "Entities/Weapons/TierUPF/RPG/RPG.cfg",
+  "inv": "RPG"
+ },
+ "ruhm": {
+  "st": {
+   "TOTAL": "20",
+   "FIRE_INTERVAL": "2.100",
+   "RELOAD_TIME": "40",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "2",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_SPEED": "150",
+   "B_TTL": "30",
+   "B_DAMAGE": "2.100f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "0",
+   "G_RECOILT": "1",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"RuhmFire.ogg\"",
+   "RELOAD_SOUND": "\"SniperReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-30.5, -1)"
+  },
+  "extra": {
+   "scope_zoom": "0.450f",
+   "CustomKnock": "3",
+   "CustomPenetration": "1"
+  },
+  "file": "Entities/Weapons/TierUPF/Ruhm/Ruhm.cfg",
+  "inv": "VC1 Ruhm"
+ },
+ "sar": {
+  "st": {
+   "TOTAL": "20",
+   "FIRE_INTERVAL": "3",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "2",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "30",
+   "B_DAMAGE": "1.75f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-10",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "6",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"SAR_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-18, -1.5)"
+  },
+  "extra": {
+   "CustomKnock": "2"
+  },
+  "file": "Entities/Weapons/TierUPF/SAR/SAR.cfg",
+  "inv": "UPF SAR-12"
+ },
+ "sgl": {
+  "st": {
+   "TOTAL": "6",
+   "FIRE_INTERVAL": "20",
+   "RELOAD_TIME": "8",
+   "AMMO_BLOB": "\"mat_grenade\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "12",
+   "G_RECOIL": "-7",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"SGL_Fire.ogg\"",
+   "RELOAD_SOUND": "\"GrenadeLauncherCycle.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-10, -2)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "ProjBlob": "\"sglgrenade\""
+  },
+  "file": "Entities/Weapons/TierUPF/SGL/SGL.cfg",
+  "inv": "UPF SGL-2"
+ },
+ "silencedak": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "2.5",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "70",
+   "B_TTL": "15",
+   "B_DAMAGE": "1.30f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-12",
+   "G_RANDOMX": "false",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"SilencedAK47Fire.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-23, -1.5)"
+  },
+  "extra": {
+   "scope_zoom": "0.05f",
+   "CustomBullet": "\"\"",
+   "CustomFlash": "\"\"",
+   "CustomSoundFlesh": "\"\"",
+   "CustomSoundObject": "\"\""
+  },
+  "file": "Entities/Weapons/TierUPF/SilencedAK47/SilencedAK47.cfg",
+  "inv": "UPF Suppressed AKM"
+ },
+ "silencedrifle": {
+  "st": {
+   "TOTAL": "10",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.003)",
+   "B_SPEED": "70",
+   "B_TTL": "15",
+   "B_DAMAGE": "2.5f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"SilencedRifle_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-24, -3)"
+  },
+  "extra": {
+   "scope_zoom": "0.20f",
+   "CustomBullet": "\"\"",
+   "CustomFlash": "\"\""
+  },
+  "file": "Entities/Weapons/TierUPF/SilencedRifle/SilencedRifle.cfg",
+  "inv": "UPF Suppressed Rifle"
+ },
+ "sniper": {
+  "st": {
+   "TOTAL": "4",
+   "FIRE_INTERVAL": "35",
+   "RELOAD_TIME": "40",
+   "AMMO_BLOB": "\"mat_sniperammo\"",
+   "B_PER_SHOT": "4",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "130",
+   "B_TTL": "15",
+   "B_DAMAGE": "2.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-20",
+   "G_RECOILT": "10",
+   "G_BACK_T": "0",
+   "FIRE_SOUND": "\"SniperFire.ogg\"",
+   "RELOAD_SOUND": "\"SniperReload.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-22, -2)"
+  },
+  "extra": {
+   "scope_zoom": "0.35f",
+   "CustomKnock": "7"
+  },
+  "file": "Entities/Weapons/TierUPF/Sniper/Sniper.cfg",
+  "inv": "UPF Sniper Rifle"
+ },
+ "tar": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "2.5",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.50f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"TAR21_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-17, -1.5)"
+  },
+  "extra": {
+   "CustomKnock": "1"
+  },
+  "file": "Entities/Weapons/TierUPF/TAR/TAR21/Tar21.cfg",
+  "inv": "UPF TAR-21"
+ },
+ "tarl": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "2.5",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_SPREAD": "4",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "12",
+   "B_DAMAGE": "1.50f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"TAR21_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-17, -1.5)"
+  },
+  "extra": {
+   "scope_zoom": "0.005f",
+   "CustomKnock": "1"
+  },
+  "file": "Entities/Weapons/TierUPF/TAR/TAR21M79/Tar21M79.cfg",
+  "inv": "UPF TAR-21 M79"
+ },
+ "uzi": {
+  "st": {
+   "TOTAL": "40",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "45",
+   "AMMO_BLOB": "\"mat_pistolammo\"",
+   "B_SPREAD": "3",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "13",
+   "B_DAMAGE": "0.9f",
+   "B_TYPE": "HittersTC::bullet_low_cal",
+   "G_RECOIL": "-7",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "4",
+   "G_BACK_T": "3",
+   "FIRE_SOUND": "\"Uzi_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-15, -2)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/Uzi/Uzi.cfg",
+  "inv": "UPF Submachine Gun"
+ },
+ "xm": {
+  "st": {
+   "TOTAL": "30",
+   "FIRE_INTERVAL": "2",
+   "RELOAD_TIME": "40",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "6",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "1.40f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-11",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "5",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"XM8_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -1.5)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/XM/XM8/Xm8.cfg",
+  "inv": "UPF XM8"
+ },
+ "xmas": {
+  "st": {
+   "TOTAL": "50",
+   "FIRE_INTERVAL": "4",
+   "RELOAD_TIME": "60",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "2",
+   "B_SPREAD": "2",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "90",
+   "B_TTL": "18",
+   "B_DAMAGE": "2.00f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-11",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "5",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"XM8_Shoot.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-20, -1.5)"
+  },
+  "extra": {},
+  "file": "Entities/Weapons/TierUPF/XM/XM8M36/Xm8M36.cfg",
+  "inv": "UPF XM8 M36"
+ },
+ "molothrower": {
+  "st": {
+   "TOTAL": "3",
+   "FIRE_INTERVAL": "30",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_molotov\"",
+   "B_PER_SHOT": "1",
+   "B_SPREAD": "0",
+   "B_SPEED": "40",
+   "G_RECOIL": "-10",
+   "G_RECOILT": "7",
+   "G_BACK_T": "6",
+   "FIRE_SOUND": "\"Molothrower_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"Thud.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-16, -4)"
+  },
+  "extra": {
+   "CustomCase": "\"\"",
+   "CustomFlash": "\"\"",
+   "ProjBlob": "\"molotov\""
+  },
+  "file": "Structures/Altars/Cocok/Molothrower/Molothrower.cfg",
+  "inv": "Molothrower!"
+ },
+ "mlg": {
+  "st": {
+   "TOTAL": "3",
+   "FIRE_INTERVAL": "5",
+   "RELOAD_TIME": "15",
+   "AMMO_BLOB": "\"mat_rifleammo\"",
+   "B_PER_SHOT": "4",
+   "B_SPREAD": "0",
+   "B_GRAV": "Vec2f(0, 0.001)",
+   "B_SPEED": "80",
+   "B_TTL": "15",
+   "B_DAMAGE": "3.0f",
+   "B_TYPE": "HittersTC::bullet_high_cal",
+   "G_RECOIL": "-17",
+   "G_RANDOMX": "true",
+   "G_RANDOMY": "false",
+   "G_RECOILT": "7",
+   "G_BACK_T": "1",
+   "FIRE_SOUND": "\"MLG_Shoot.ogg\"",
+   "RELOAD_SOUND": "\"LeverRifle_Load.ogg\"",
+   "MUZZLE_OFFSET": "Vec2f(-22, -2)"
+  },
+  "extra": {
+   "scope_zoom": "0.35f",
+   "map_damage_radius": "(16.0f + random",
+   "map_damage_ratio": "0.10f"
+  },
+  "file": "Structures/Altars/SwagLag/MLG/MLG.cfg",
+  "inv": "MLG-420"
+ }
+}

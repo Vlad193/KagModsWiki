@@ -6,14 +6,15 @@
 <div class="mods">
 <a class="school-card" style="--c:#e6b85c" data-mod="ros3" href="ros3/index.html"><img src="assets/img/ros3.png" alt=""><b>Realm of Secrets 3</b><small id="ros3">Тіло, магія, ремесло й таємниці світу.</small></a>
 <a class="school-card" style="--c:#6fd3a0" data-mod="kiwi" href="kiwi/index.html"><img src="assets/img/kiwi.png" alt=""><b>KIWI</b><small id="kiwi">Війна двох королівств: вогнепальна зброя, танки й захоплення таборів.</small></a>
+<a class="school-card" style="--c:#e2503f" data-mod="tcr" href="tcr/index.html"><img src="assets/img/tcr.png" alt=""><b>Territory Control: Reforged</b><small id="tcr">Війна фракцій: виробництво, зброя, техніка, препарати й боги.</small></a>
 </div>
 </main>
 <script>
 (()=>{
 const TEXT={
- ua:{code:'uk',tagline:"Вікі модів для King Arthur's Gold. Оберіть мод.",ros3:'Тіло, магія, ремесло й таємниці світу.',kiwi:'Війна двох королівств: вогнепальна зброя, танки й захоплення таборів.'},
- ru:{code:'ru',tagline:"Вики модов для King Arthur's Gold. Выберите мод.",ros3:'Тело, магия, ремесло и тайны мира.',kiwi:'Война двух королевств: огнестрельное оружие, танки и захват лагерей.'},
- en:{code:'en',tagline:"Wikis for King Arthur's Gold mods. Pick a mod.",ros3:'Body, magic, crafting and the secrets of the world.',kiwi:'Two kingdoms at war: firearms, tanks and camp capture.'}
+ ua:{code:'uk',tagline:"Вікі модів для King Arthur's Gold. Оберіть мод.",ros3:'Тіло, магія, ремесло й таємниці світу.',kiwi:'Війна двох королівств: вогнепальна зброя, танки й захоплення таборів.',tcr:'Війна фракцій: виробництво, зброя, техніка, препарати й боги.'},
+ ru:{code:'ru',tagline:"Вики модов для King Arthur's Gold. Выберите мод.",ros3:'Тело, магия, ремесло и тайны мира.',kiwi:'Война двух королевств: огнестрельное оружие, танки и захват лагерей.',tcr:'Война фракций: производство, оружие, техника, препараты и боги.'},
+ en:{code:'en',tagline:"Wikis for King Arthur's Gold mods. Pick a mod.",ros3:'Body, magic, crafting and the secrets of the world.',kiwi:'Two kingdoms at war: firearms, tanks and camp capture.',tcr:'A war of factions: industry, weapons, vehicles, drugs and gods.'}
 };
 const KEY='kagModsLang';
 const saved=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
@@ -21,7 +22,7 @@ function show(lang){
  if(!TEXT[lang])lang='ua';
  const t=TEXT[lang];
  document.documentElement.lang=t.code;
- for(const id of ['tagline','ros3','kiwi'])document.getElementById(id).textContent=t[id];
+ for(const id of ['tagline','ros3','kiwi','tcr'])document.getElementById(id).textContent=t[id];
  document.querySelectorAll('[data-mod]').forEach(a=>a.href=a.dataset.mod+(lang==='ua'?'':'/'+lang)+'/index.html');
  document.querySelectorAll('[data-set]').forEach(b=>b.classList.toggle('on',b.dataset.set===lang));
 }

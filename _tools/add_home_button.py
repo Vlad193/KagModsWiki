@@ -7,7 +7,7 @@ Safe to run repeatedly.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WIKIS = ('ros3', 'kiwi')
+WIKIS = ('ros3', 'kiwi', 'tcr')
 LABELS = {'uk': 'Всі моди', 'ru': 'Все моды', 'en': 'All mods'}
 
 

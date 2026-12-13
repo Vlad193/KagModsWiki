@@ -1,0 +1,455 @@
+{
+ "name": "Territory Control",
+ "badge": "Reforged",
+ "short": "TC: Reforged",
+ "tagline": {
+  "ua": "Вікі моду Territory Control: Reforged для King Arthur’s Gold: фракції, виробництво, зброя, техніка, препарати й боги.<br><br><img src=\"assets/img/c_builder.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_knight.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_engineer.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_royalguard.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_juggernaut.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_hazmat.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_ninja.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"assets/img/c_exosuit.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\">",
+  "ru": "Вики мода Territory Control: Reforged для King Arthur’s Gold: фракции, производство, оружие, техника, препараты и боги.<br><br><img src=\"../assets/img/c_builder.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_knight.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_engineer.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_royalguard.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_juggernaut.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_hazmat.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_ninja.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_exosuit.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\">",
+  "en": "Wiki of the Territory Control: Reforged mod for King Arthur’s Gold: factions, industry, weapons, vehicles, drugs and gods.<br><br><img src=\"../assets/img/c_builder.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_knight.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_engineer.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_royalguard.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_juggernaut.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_hazmat.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_ninja.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\"><img src=\"../assets/img/c_exosuit.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 6px\">"
+ },
+ "footer": {
+  "ua": "Складено з коду та конфігів мода Territory Control: Reforged (автор оригіналу — TFlippy та спільнота). У грі не перевірено. Спрайти належать мод­у та King Arthur’s Gold.",
+  "ru": "Составлено по коду и конфигам мода Territory Control: Reforged (автор оригинала — TFlippy и сообщество). В игре не проверено. Спрайты принадлежат моду и King Arthur’s Gold.",
+  "en": "Compiled from the code and configs of Territory Control: Reforged (originally by TFlippy and the community). Not tested in game. Sprites belong to the mod and King Arthur’s Gold."
+ },
+ "cta": [
+  {
+   "page": "start",
+   "label": {
+    "ua": "Почати грати",
+    "ru": "Начать играть",
+    "en": "Start playing"
+   }
+  },
+  {
+   "page": "firearms",
+   "label": {
+    "ua": "Зброя",
+    "ru": "Оружие",
+    "en": "Weapons"
+   }
+  }
+ ],
+ "featured": "classes",
+ "featured_title": {
+  "ua": "Класи",
+  "ru": "Классы",
+  "en": "Classes"
+ },
+ "groups": [
+  {
+   "id": "start",
+   "title": {
+    "ua": "Початок",
+    "ru": "Начало",
+    "en": "Getting started"
+   },
+   "pages": [
+    "about",
+    "start"
+   ]
+  },
+  {
+   "id": "factions",
+   "title": {
+    "ua": "Фракції та бази",
+    "ru": "Фракции и базы",
+    "en": "Factions and bases"
+   },
+   "pages": [
+    "factions",
+    "bases",
+    "spawn",
+    "coins"
+   ]
+  },
+  {
+   "id": "classes",
+   "title": {
+    "ua": "Класи",
+    "ru": "Классы",
+    "en": "Classes"
+   },
+   "pages": [
+    "peasant",
+    "builder",
+    "engineer",
+    "knight",
+    "archer",
+    "soldat",
+    "royalguard",
+    "grappleknight",
+    "bandit",
+    "slave",
+    "hazmat",
+    "ninja",
+    "juggernaut",
+    "exosuit",
+    "mound",
+    "amogus"
+   ]
+  },
+  {
+   "id": "industry",
+   "title": {
+    "ua": "Ресурси й виробництво",
+    "ru": "Ресурсы и производство",
+    "en": "Resources and industry"
+   },
+   "pages": [
+    "materials",
+    "mining",
+    "smelting",
+    "automation",
+    "druglab",
+    "nuclear"
+   ]
+  },
+  {
+   "id": "building",
+   "title": {
+    "ua": "Будівництво",
+    "ru": "Строительство",
+    "en": "Building"
+   },
+   "pages": [
+    "blocks",
+    "building"
+   ]
+  },
+  {
+   "id": "shops",
+   "title": {
+    "ua": "Майстерні",
+    "ru": "Мастерские",
+    "en": "Workshops"
+   },
+   "pages": [
+    "gunsmith",
+    "advancedws",
+    "upfshop",
+    "armory",
+    "tinkertable",
+    "bombshop",
+    "buildershop",
+    "construction",
+    "metalyard",
+    "wardrobe",
+    "library",
+    "nursery",
+    "hatshop",
+    "tavern",
+    "giftshop"
+   ]
+  },
+  {
+   "id": "trade",
+   "title": {
+    "ua": "Торгівля",
+    "ru": "Торговля",
+    "en": "Trade"
+   },
+   "pages": [
+    "merchants",
+    "wanderers",
+    "upfstore",
+    "ancient"
+   ]
+  },
+  {
+   "id": "weapons",
+   "title": {
+    "ua": "Зброя та захист",
+    "ru": "Оружие и защита",
+    "en": "Weapons and armour"
+   },
+   "pages": [
+    "firearms",
+    "upfguns",
+    "alien",
+    "special",
+    "ammo",
+    "melee",
+    "explosives",
+    "bombs",
+    "armor"
+   ]
+  },
+  {
+   "id": "vehicles",
+   "title": {
+    "ua": "Техніка й оборона",
+    "ru": "Техника и оборона",
+    "en": "Vehicles and defence"
+   },
+   "pages": [
+    "vehicles",
+    "sentries"
+   ]
+  },
+  {
+   "id": "life",
+   "title": {
+    "ua": "Препарати та їжа",
+    "ru": "Препараты и еда",
+    "en": "Drugs and food"
+   },
+   "pages": [
+    "drugs",
+    "food"
+   ]
+  },
+  {
+   "id": "world",
+   "title": {
+    "ua": "Світ",
+    "ru": "Мир",
+    "en": "The world"
+   },
+   "pages": [
+    "altars",
+    "upf",
+    "creatures",
+    "events",
+    "weather",
+    "maps"
+   ]
+  },
+  {
+   "id": "extra",
+   "title": {
+    "ua": "Додаток",
+    "ru": "Приложение",
+    "en": "Appendix"
+   },
+   "pages": [
+    "unknown"
+   ]
+  }
+ ],
+ "pages": {
+  "about": {
+   "icon": "b_banner.png"
+  },
+  "start": {
+   "icon": "ci_peasant.png"
+  },
+  "factions": {
+   "icon": "b_banner.png"
+  },
+  "bases": {
+   "icon": "b_camp.png"
+  },
+  "spawn": {
+   "icon": "b_bed.png"
+  },
+  "coins": {
+   "icon": "coin.png"
+  },
+  "peasant": {
+   "color": "#b7a58a",
+   "icon": "ci_peasant.png"
+  },
+  "builder": {
+   "color": "#e6b85c",
+   "icon": "ci_builder.png"
+  },
+  "engineer": {
+   "color": "#f0933a",
+   "icon": "ci_engineer.png"
+  },
+  "knight": {
+   "color": "#e06a6a",
+   "icon": "ci_knight.png"
+  },
+  "archer": {
+   "color": "#8fd06a",
+   "icon": "ci_archer.png"
+  },
+  "soldat": {
+   "color": "#6fb3e6",
+   "icon": "ci_soldat.png"
+  },
+  "royalguard": {
+   "color": "#c9a0ff",
+   "icon": "ci_royalguard.png"
+  },
+  "grappleknight": {
+   "color": "#55c8c0",
+   "icon": "ci_grappleknight.png"
+  },
+  "bandit": {
+   "color": "#c98a4b",
+   "icon": "ci_bandit.png"
+  },
+  "slave": {
+   "color": "#9a9aa8",
+   "icon": "ci_slave.png"
+  },
+  "hazmat": {
+   "color": "#e6d84a",
+   "icon": "ci_hazmat.png"
+  },
+  "ninja": {
+   "color": "#7a7ad0",
+   "icon": "ci_ninja.png"
+  },
+  "juggernaut": {
+   "color": "#e2503f",
+   "icon": "ci_juggernaut.png"
+  },
+  "exosuit": {
+   "color": "#7fd6ff",
+   "icon": "ci_exosuit.png"
+  },
+  "mound": {
+   "color": "#6fae5a",
+   "icon": "ci_mound.png"
+  },
+  "amogus": {
+   "color": "#ff6f91",
+   "icon": "ci_amogus.png"
+  },
+  "materials": {
+   "icon": "b_mat_ironingot.png"
+  },
+  "mining": {
+   "icon": "b_drill.png"
+  },
+  "smelting": {
+   "icon": "b_forge.png"
+  },
+  "automation": {
+   "icon": "b_storage.png"
+  },
+  "nuclear": {
+   "icon": "b_mat_mithrilenriched.png"
+  },
+  "druglab": {
+   "icon": "b_druglab.png"
+  },
+  "blocks": {
+   "icon": "b_iron_door.png"
+  },
+  "building": {
+   "icon": "b_buildershop.png"
+  },
+  "gunsmith": {
+   "icon": "b_revolver.png"
+  },
+  "advancedws": {
+   "icon": "b_bnak.png"
+  },
+  "upfshop": {
+   "icon": "b_assaultrifle.png"
+  },
+  "armory": {
+   "icon": "b_militaryhelmet.png"
+  },
+  "tinkertable": {
+   "icon": "b_wrench.png"
+  },
+  "bombshop": {
+   "icon": "b_mat_fraggrenade.png"
+  },
+  "buildershop": {
+   "icon": "b_chair.png"
+  },
+  "construction": {
+   "icon": "b_steamtank.png"
+  },
+  "metalyard": {
+   "icon": "b_jetfighter.png"
+  },
+  "hatshop": {
+   "icon": "b_tophat.png"
+  },
+  "library": {
+   "icon": "b_bp_chemistry.png"
+  },
+  "wardrobe": {
+   "icon": "b_classchange.png"
+  },
+  "nursery": {
+   "icon": "b_grain.png"
+  },
+  "tavern": {
+   "icon": "b_beer.png"
+  },
+  "giftshop": {
+   "icon": "b_crown.png"
+  },
+  "merchants": {
+   "icon": "b_merchant.png"
+  },
+  "wanderers": {
+   "icon": "b_hobo.png"
+  },
+  "upfstore": {
+   "icon": "b_phone.png"
+  },
+  "ancient": {
+   "icon": "b_ancientmanipulator.png"
+  },
+  "firearms": {
+   "icon": "b_rifle.png"
+  },
+  "upfguns": {
+   "icon": "b_carbine.png"
+  },
+  "alien": {
+   "icon": "b_chargerifle.png"
+  },
+  "special": {
+   "icon": "b_bazooka.png"
+  },
+  "ammo": {
+   "icon": "b_mat_rifleammo.png"
+  },
+  "melee": {
+   "icon": "b_katana.png"
+  },
+  "explosives": {
+   "icon": "b_mine.png"
+  },
+  "bombs": {
+   "icon": "b_mat_mininuke.png"
+  },
+  "armor": {
+   "icon": "b_bulletproofvest.png"
+  },
+  "vehicles": {
+   "icon": "b_bomber.png"
+  },
+  "sentries": {
+   "icon": "b_gatlinggun.png"
+  },
+  "drugs": {
+   "icon": "b_stim.png"
+  },
+  "food": {
+   "icon": "b_cake.png"
+  },
+  "altars": {
+   "icon": "b_altar.png"
+  },
+  "upf": {
+   "icon": "b_soldierchicken.png"
+  },
+  "creatures": {
+   "icon": "b_badger.png"
+  },
+  "events": {
+   "icon": "b_meteor.png"
+  },
+  "weather": {
+   "icon": "b_lantern.png"
+  },
+  "maps": {
+   "icon": "b_binoculars.png"
+  },
+  "unknown": {
+   "icon": "b_paper.png"
+  }
+ }
+}
