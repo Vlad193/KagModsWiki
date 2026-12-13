@@ -57,6 +57,8 @@ def build():
         if pid in p_classes.CLASS_COLORS:
             color, blob = p_classes.CLASS_COLORS[pid]
             meta[pid] = {'color': color, 'icon': 'ci_%s.png' % blob}
+        elif icon and gen.has('i_' + icon.replace('b_', '', 1) + '.png'):
+            meta[pid] = {'icon': 'i_' + icon.replace('b_', '', 1) + '.png'}
         elif icon and gen.has(icon + '.png'):
             meta[pid] = {'icon': icon + '.png'}
         else:

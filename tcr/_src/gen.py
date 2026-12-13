@@ -34,7 +34,7 @@ def img(name, alt=''):
 
 def pic(blob, token=''):
     tok = token.strip('$')
-    for f in ('s_%s.png' % tok, 'b_%s.png' % blob.replace('+', 'p')):
+    for f in ('k_%s.png' % blob, 's_%s.png' % tok, 'b_%s.png' % blob.replace('+', 'p')):
         if has(f):
             return img(f)
     if tok and has('b_%s.png' % tok.replace('icon_', '')):

@@ -229,22 +229,22 @@
  ],
  "pages": {
   "about": {
-   "icon": "b_banner.png"
+   "icon": "i_banner.png"
   },
   "start": {
    "icon": "ci_peasant.png"
   },
   "factions": {
-   "icon": "b_banner.png"
+   "icon": "i_banner.png"
   },
   "bases": {
-   "icon": "b_camp.png"
+   "icon": "i_camp.png"
   },
   "spawn": {
-   "icon": "b_bed.png"
+   "icon": "i_bed.png"
   },
   "coins": {
-   "icon": "coin.png"
+   "icon": "i_coin.png"
   },
   "peasant": {
    "color": "#b7a58a",
@@ -311,145 +311,145 @@
    "icon": "ci_amogus.png"
   },
   "materials": {
-   "icon": "b_mat_ironingot.png"
+   "icon": "i_mat_ironingot.png"
   },
   "mining": {
-   "icon": "b_drill.png"
+   "icon": "i_drill.png"
   },
   "smelting": {
-   "icon": "b_forge.png"
+   "icon": "i_forge.png"
   },
   "automation": {
-   "icon": "b_storage.png"
+   "icon": "i_storage.png"
   },
   "nuclear": {
-   "icon": "b_mat_mithrilenriched.png"
+   "icon": "i_mat_mithrilenriched.png"
   },
   "druglab": {
-   "icon": "b_druglab.png"
+   "icon": "i_druglab.png"
   },
   "blocks": {
-   "icon": "b_iron_door.png"
+   "icon": "i_iron_door.png"
   },
   "building": {
-   "icon": "b_buildershop.png"
+   "icon": "i_buildershop.png"
   },
   "gunsmith": {
-   "icon": "b_revolver.png"
+   "icon": "i_revolver.png"
   },
   "advancedws": {
-   "icon": "b_bnak.png"
+   "icon": "i_bnak.png"
   },
   "upfshop": {
-   "icon": "b_assaultrifle.png"
+   "icon": "i_assaultrifle.png"
   },
   "armory": {
-   "icon": "b_militaryhelmet.png"
+   "icon": "i_militaryhelmet.png"
   },
   "tinkertable": {
-   "icon": "b_wrench.png"
+   "icon": "i_wrench.png"
   },
   "bombshop": {
-   "icon": "b_mat_fraggrenade.png"
+   "icon": "i_mat_fraggrenade.png"
   },
   "buildershop": {
-   "icon": "b_chair.png"
+   "icon": "i_chair.png"
   },
   "construction": {
-   "icon": "b_steamtank.png"
+   "icon": "i_steamtank.png"
   },
   "metalyard": {
-   "icon": "b_jetfighter.png"
+   "icon": "i_jetfighter.png"
   },
   "hatshop": {
-   "icon": "b_tophat.png"
+   "icon": "i_tophat.png"
   },
   "library": {
-   "icon": "b_bp_chemistry.png"
+   "icon": "i_bp_chemistry.png"
   },
   "wardrobe": {
-   "icon": "b_classchange.png"
+   "icon": "i_classchange.png"
   },
   "nursery": {
-   "icon": "b_grain.png"
+   "icon": "i_grain.png"
   },
   "tavern": {
-   "icon": "b_beer.png"
+   "icon": "i_beer.png"
   },
   "giftshop": {
-   "icon": "b_crown.png"
+   "icon": "i_crown.png"
   },
   "merchants": {
-   "icon": "b_merchant.png"
+   "icon": "i_merchant.png"
   },
   "wanderers": {
-   "icon": "b_hobo.png"
+   "icon": "i_hobo.png"
   },
   "upfstore": {
-   "icon": "b_phone.png"
+   "icon": "i_phone.png"
   },
   "ancient": {
-   "icon": "b_ancientmanipulator.png"
+   "icon": "i_ancientmanipulator.png"
   },
   "firearms": {
-   "icon": "b_rifle.png"
+   "icon": "i_rifle.png"
   },
   "upfguns": {
-   "icon": "b_carbine.png"
+   "icon": "i_carbine.png"
   },
   "alien": {
-   "icon": "b_chargerifle.png"
+   "icon": "i_chargerifle.png"
   },
   "special": {
-   "icon": "b_bazooka.png"
+   "icon": "i_bazooka.png"
   },
   "ammo": {
-   "icon": "b_mat_rifleammo.png"
+   "icon": "i_mat_rifleammo.png"
   },
   "melee": {
-   "icon": "b_katana.png"
+   "icon": "i_katana.png"
   },
   "explosives": {
-   "icon": "b_mine.png"
+   "icon": "i_mine.png"
   },
   "bombs": {
-   "icon": "b_mat_mininuke.png"
+   "icon": "i_mat_mininuke.png"
   },
   "armor": {
-   "icon": "b_bulletproofvest.png"
+   "icon": "i_bulletproofvest.png"
   },
   "vehicles": {
-   "icon": "b_bomber.png"
+   "icon": "i_bomber.png"
   },
   "sentries": {
-   "icon": "b_gatlinggun.png"
+   "icon": "i_gatlinggun.png"
   },
   "drugs": {
-   "icon": "b_stim.png"
+   "icon": "i_stim.png"
   },
   "food": {
-   "icon": "b_cake.png"
+   "icon": "i_cake.png"
   },
   "altars": {
-   "icon": "b_altar.png"
+   "icon": "i_altar.png"
   },
   "upf": {
-   "icon": "b_soldierchicken.png"
+   "icon": "i_soldierchicken.png"
   },
   "creatures": {
-   "icon": "b_badger.png"
+   "icon": "i_badger.png"
   },
   "events": {
-   "icon": "b_meteor.png"
+   "icon": "i_meteor.png"
   },
   "weather": {
-   "icon": "b_lantern.png"
+   "icon": "i_lantern.png"
   },
   "maps": {
-   "icon": "b_binoculars.png"
+   "icon": "i_binoculars.png"
   },
   "unknown": {
-   "icon": "b_paper.png"
+   "icon": "i_paper.png"
   }
  }
 }
