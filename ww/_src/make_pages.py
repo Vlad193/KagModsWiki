@@ -7,6 +7,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from descriptions import D
+import make_book
 
 LANGS = ('ua', 'ru', 'en')
 SPELLS = json.load(open(os.path.join(HERE, 'spells.json'), encoding='utf-8'))
@@ -43,6 +44,7 @@ def img(name, style='vertical-align:middle'):
 
 def anim(sid):
     """The spell's projectile, animated by make_anims.py; spells with nothing to see have none."""
+    sid = sid.replace("'", '').replace(' ', '_')   # "nature's helpers" is not a safe file name
     path = os.path.join(HERE, 'img', 'a_%s.webp' % sid)
     if not os.path.exists(path):
         return ''
@@ -490,8 +492,12 @@ def unknown():
 
 page('unknown', ('Невідоме й недосяжне', 'Неизвестное и недостижимое', 'Unknown and unused'), ('чого не варто шукати', 'чего не стоит искать', 'what you will not find'), unknown)
 
+page('book', ('Книга гри', 'Книга игры', 'Game book'), ('ігрова довідка F1', 'игровая справка F1', 'the F1 help book'),
+     lambda: make_book.body(L))
+
 # ------------------------------------------------------------------ site
 GROUPS = [
+    ('book', ('Книга гри', 'Книга игры', 'Game book'), ['book']),
     ('start', ('Початок', 'Начало', 'Getting started'), ['about', 'start']),
     ('basics', ('Основи бою', 'Основы боя', 'Combat basics'), ['mana', 'effects', 'defense', 'common']),
     ('classes', ('Класи', 'Классы', 'Classes'), [c[0] for c in CLASSES] + ['knight', 'builder']),
@@ -510,7 +516,7 @@ intro = ('Вікі моду Wizard Wars для King Arthur’s Gold: класи,
          'Wiki of the Wizard Wars mod for King Arthur’s Gold: classes, spells, mana and combat.')
 colours = {c[0]: c[5] for c in CLASSES}
 colours.update(knight='#b8b8c8', builder='#c9a15a')
-icons = {'about': 'sp_40', 'start': 'sp_16', 'mana': 'p_obelisk', 'effects': 'sp_19', 'defense': 'sp_21', 'common': 'sp_20',
+icons = {'book': 'p_book', 'about': 'sp_40', 'start': 'sp_16', 'mana': 'p_obelisk', 'effects': 'sp_19', 'defense': 'sp_21', 'common': 'sp_20',
          'match': 'sp_15', 'objects': 'p_ruins', 'creatures': 'sp_2', 'maps': 'sp_40', 'unknown': 'sp_50'}
 site = {
     'name': 'Wizard Wars', 'short': 'Wizard Wars',

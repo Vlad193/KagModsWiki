@@ -770,6 +770,23 @@
     ]
    },
    {
+    "id": "nature's helpers",
+    "name": "Nature's Helpers",
+    "frame": 29,
+    "desc": "Fires a swarm of bees. Can heal friends or attack foes.",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "35",
+     "75",
+     "12",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::NATURES_HELPERS]"
+    ]
+   },
+   {
     "id": "spikeorb",
     "name": "Spike Nut",
     "frame": 30,
@@ -2483,6 +2500,74 @@
     ]
    },
    {
+    "id": "dmg_connection",
+    "name": "Aura: Tau",
+    "frame": 93,
+    "desc": "Links an ally's health to yours. Linked target receives 50% less damage but transfers 25% back to you when nearby and if your health is more than 25%.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "20",
+     "45",
+     "4",
+     "256.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::AURA_TAU]"
+    ]
+   },
+   {
+    "id": "manatohealth",
+    "name": "Aura: Sigma",
+    "frame": 94,
+    "desc": "Doubles heal taken. Disables replenishing mana at obelisks. Increases damage taken by 50%",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "0",
+     "15",
+     "3",
+     "0",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::AURA_SIGMA]"
+    ]
+   },
+   {
+    "id": "damagetomana",
+    "name": "Aura: Omega",
+    "frame": 95,
+    "desc": "Disables mana regeneration. Restores mana for 250% of received enemy damage and 125% of self damage. Returns 50% of taken damage split to enemies in radius.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "0",
+     "15",
+     "6",
+     "0",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::AURA_OMEGA]"
+    ]
+   },
+   {
+    "id": "hallowedbarrier",
+    "name": "Hallowed Protection",
+    "frame": 97,
+    "desc": "Applies several magic barriers that absorb 50% of next physical damage taken. Overcharge adds more barriers and increases effect time.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "20",
+     "45",
+     "10",
+     "0.0f",
+     "false",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::HALLOWED_PROTECTION]"
+    ]
+   },
+   {
     "id": "healblocker",
     "name": "Humility",
     "frame": 96,
@@ -2497,6 +2582,23 @@
      "true",
      "0",
      "PaladinSpellAttributesCollection[PaladinSpells::HUMILITY]"
+    ]
+   },
+   {
+    "id": "majestyglyph",
+    "name": "Glyph of Majesty",
+    "frame": 98,
+    "desc": "Decreases spell cooldown by 66%.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "10",
+     "30",
+     "8",
+     "96.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::GLYPH_OF_MAJESTY]"
     ]
    },
    {
@@ -2662,7 +2764,7 @@
      "1",
      "0",
      "0.0f",
-     "PaladinSpellAttributesCollection[PaladinSpells::EMPTY_SPELL_PALADIN3]"
+     "PaladinSpellAttributesCollection[PaladinSpells::EMPTY_SPELL_PALADIN2]"
     ]
    }
   ]

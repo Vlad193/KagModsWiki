@@ -646,8 +646,17 @@ for _sid, _frame, _trail in (('haste', 0, 'ally'), ('slow', 1, 'enemy'), ('heal'
                              ('mana_transfer', 4, 'ally'), ('airblast_shield', 5, 'ally'), ('fire_ward', 6, 'ally'),
                              ('unholy_resurrection', 7, 'ally'), ('regen', 8, 'ally'), ('manaburn', 9, 'purple'),
                              ('healblocker', 0, 'enemy'), ('sealofwisdom', 11, 'ally'), ('knight_revive', 3, 'ally'),
-                             ('silence', 13, 'purple'), ('fear', 12, 'purple'), ('demonicpact', 14, 'ally')):
+                             ('silence', 13, 'purple'), ('fear', 12, 'purple'), ('demonicpact', 14, 'ally'),
+                             ('dmg_connection', 3, 'ally'), ('majestyglyph', 10, 'ally')):
     effect_missile(_sid, _frame, _trail)
+
+
+# bee.as: eight of them leave in a fan, 3 degrees apart, at 5 px a tick
+@scene("nature's helpers", w=96, h=48, ticks=28, warm=0)
+def _(fx, t):
+    for i in range(8):
+        fly(fx, t, 5)
+        fx.sprite(F('bee.png', 8, 4, 0), rot((t * 5, 0), -10 + 3 * i), deg=-10 + 3 * i)
 
 
 # ====================================================================== wards and auras on a caster
@@ -1387,7 +1396,7 @@ def main():
         if sid.endswith('_dummy') or (wanted and sid not in wanted):
             continue
         try:
-            record(tex, os.path.join(IMG, 'a_%s.webp' % sid), fn, w, h, S, ticks, warm)
+            record(tex, os.path.join(IMG, 'a_%s.webp' % sid.replace("'", '').replace(' ', '_')), fn, w, h, S, ticks, warm)
             done += 1
         except Exception as e:
             failed.append('%s: %s: %s' % (sid, type(e).__name__, e))

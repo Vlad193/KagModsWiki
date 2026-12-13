@@ -37,6 +37,17 @@
  },
  "groups": [
   {
+   "id": "book",
+   "title": {
+    "ua": "Книга гри",
+    "ru": "Книга игры",
+    "en": "Game book"
+   },
+   "pages": [
+    "book"
+   ]
+  },
+  {
    "id": "start",
    "title": {
     "ua": "Початок",
@@ -111,6 +122,9 @@
   }
  ],
  "pages": {
+  "book": {
+   "icon": "p_book.png"
+  },
   "about": {
    "icon": "sp_40.png"
   },

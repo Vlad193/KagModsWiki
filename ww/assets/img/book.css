@@ -1,0 +1,83 @@
+/* The in-game help book; positions are set inline in the game's own 800x538 pixels. */
+@font-face{font-family:bk-dragon;src:url(bk_dragon.ttf)}
+@font-face{font-family:bk-petrock;src:url(bk_petrock.ttf)}
+@font-face{font-family:bk-wizardry;src:url(bk_wizardry.ttf)}
+.bk-scroll{overflow-x:auto;margin:16px 0}
+.bk-stage{position:relative;margin:0 auto;overflow:hidden}
+.bk{position:absolute;left:0;top:0;width:800px;height:760px;transform-origin:0 0;color:#5b2d12;font:14px/1.1 bk-petrock,Georgia,serif;user-select:none}
+.bk .a{position:absolute;box-sizing:border-box;margin:0;padding:0;background-repeat:no-repeat}
+/* the window sits 72px down: the class tabs reach that far above the book */
+.bk>.a,.bk>.pg{translate:0 72px}
+.bk .pg{position:absolute;left:0;top:0;width:0;height:0}
+.bk [hidden],[data-guidenote][hidden]{display:none!important}
+.bk img{margin:0;max-width:none;border:0;border-radius:0}
+.bk div.a,.bk img.a{pointer-events:none}
+.bk div.a[data-tip],.bk div.a[data-classtip]{pointer-events:auto}
+/* draw order: the order the game adds the window's children in */
+.bk .pg.z0{z-index:0}.bk .pg.z1{z-index:1}.bk .pg.z9{z-index:9}.bk .pg.z10{z-index:10}
+.bk .pg.z11{z-index:11}.bk .pg.z13{z-index:13}.bk .pg.z14{z-index:14}
+.bk button{border:0;background-color:transparent;color:inherit;font:inherit;cursor:pointer}
+.bk button:focus-visible{outline:2px solid #5b2d12;outline-offset:1px}
+.bk .tx{color:rgb(91,45,18);white-space:nowrap;line-height:1.1}
+.bk .tx.mid{translate:-50% -50%;text-align:center}
+.bk .tx.wrap{white-space:pre;line-height:1}
+.bk .dragon{font-family:bk-dragon,Georgia,serif}
+.bk .petrock{font-family:bk-petrock,Georgia,serif}
+.bk .hud{font-family:Georgia,serif;font-size:13px}
+.bk .black{color:#000}.bk .white{color:#fff;text-shadow:0 0 2px #000a}
+.bk .s12{font-size:11px}.bk .s15{font-size:15px}.bk .s18{font-size:16.5px}.bk .s22{font-size:20px}.bk .s24{font-size:22px}
+.bk .s32{font-size:29px}.bk .s40{font-size:36px}.bk .s56{font-size:50px}
+.bk .mark span{position:absolute;translate:-50% -50%;white-space:nowrap;color:rgba(255,255,255,.92);font:18px/1 bk-wizardry,Georgia,serif;opacity:0}
+.bk .mark:hover,.bk .mark:focus-visible{margin-top:var(--drop)}
+.bk .mark:hover span,.bk .mark:focus-visible span{opacity:1}
+.bk .mark>.a,.bk .cls>.a,.bk .tab>.a,.bk .paper>.a,.bk .slot>.a{pointer-events:none;z-index:auto!important}
+.bk .classicon{background-image:url(bk_ClassIconsLarge.png)}
+.bk.hud-icons .classicon{background-image:url(bk_ClassIconsLargeHud.png)!important}
+.bk .over{background:url(bk_PaperButton.png) 0 0/128px 64px;opacity:.39}
+.bk button:hover>.over,.bk button.on>.over{opacity:1}
+.bk .cls img{width:64px;height:64px}
+.bk .red{background:url(bk_BookButtons.png) 0 0/336px 124px;color:#fff;font:18px/1 bk-petrock,Georgia,serif}
+.bk .red span{position:absolute;left:56px;top:27px;white-space:nowrap;translate:-50% -50%}
+.bk .red span.long{font-size:14px}
+.bk .tx.wrap.flow{white-space:normal;line-height:1.15}
+.bk .red:hover{background-position:-112px 0}
+.bk .red:active{background-position:-224px 0}
+.bk .paper{background:url(bk_PaperButton.png) 0 0/80px 40px}
+.bk .paper:hover{background-position:-40px 0}
+.bk .icons{background-image:url(bk_SpellIcons.png);image-rendering:pixelated}
+.bk.hud-icons .icons{background-image:url(bk_SpellIconsHud.png)}
+/* KAG's framed pane and grey buttons */
+.bk .slot{background-color:#8a9284;box-shadow:inset 0 0 0 2px #38403a,inset 0 0 0 4px #b7bfa9}
+.bk .opt{background-color:#97a792;border:2px solid #2e3330;box-shadow:inset 2px 2px 0 #c3ccb6,inset -2px -2px 0 #6c776e;color:#fff;font:14px/1 Georgia,serif;text-shadow:1px 1px 0 #0008}
+.bk .opt:hover{background-color:#aab9a3}
+.bk .opt.ison{background-color:#6c776e;box-shadow:inset 2px 2px 0 #4c554e}
+.bk .rng{appearance:none;-webkit-appearance:none;margin:0;background:#6c776e;border:2px solid #2e3330;box-shadow:inset 2px 2px 0 #4c554e}
+.bk .rng::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:26px;background:#97a792;border:2px solid #2e3330;cursor:pointer}
+.bk .rng::-moz-range-thumb{width:6px;height:22px;background:#97a792;border:2px solid #2e3330;border-radius:0}
+.bk .attr{background-image:url(bk_SpellAttributeIcons.png)}
+.bk.hud-icons .attr{background-image:url(bk_SpellAttributeIconsHud.png)}
+.bk .classbtn{background-image:url(bk_ClassButtons.png)}
+.bk.hud-icons .classbtn{background-image:url(bk_ClassButtonsHud.png)!important}
+.bk .tab:hover,.bk .tab:focus-visible{margin-top:-8px}
+.bk .tip{height:auto;background:url(bk_Paper0.png) 0 0/100% 100%;text-align:left;min-height:300px;padding:40px 34px 44px}
+.bk .tip span{display:block;font:16.5px/1.05 bk-petrock,Georgia,serif;color:rgb(91,45,18);white-space:pre-wrap}
+.bk .sheet{object-fit:contain}
+.bk-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:flex-start;width:min(560px,calc(100vw - 32px));box-sizing:border-box;padding:12px 16px;border:1px solid var(--acc,#e6b85c);border-radius:10px;background:#1d1a2a;color:#eee;box-shadow:0 8px 30px #000a}
+.bk-toast[hidden],.bk-tip[hidden]{display:none}
+/* Import/Export: a tab of the site hanging under the book, and its window */
+.bk .bk-cfgtab{left:474px;top:520px;width:128px;height:32px;z-index:15;background:#15131f;border:1px solid #4a4468;border-top:0;border-radius:0 0 10px 10px;color:#e8e4da;font:600 12.5px/1 "Segoe UI",system-ui,sans-serif;box-shadow:0 6px 14px #0008}
+.bk .bk-cfgtab:hover{background:#1c1929;border-color:#e6b85c;color:#e6b85c}
+.bk-cfg{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 24px 70px #000c}
+.bk-cfg::backdrop{background:#07060bb8}
+.bk-cfg h3{margin:0 0 10px}
+.bk-cfg p,.bk-cfg ul{margin:0 0 10px;font-size:14px;line-height:1.55}
+.bk-cfg code{overflow-wrap:anywhere}
+.bk-cfg textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:12.5px/1.5 ui-monospace,Consolas,monospace}
+.bk-cfg .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bk-cfg .btn{padding:7px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:600 13.5px/1.3 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.bk-cfg .btn:hover{border-color:var(--acc)}
+.bk-cfg .btn.main{background:var(--acc);border-color:var(--acc);color:#1a1308}
+.bk-cfg .status{margin:10px 0 0;color:var(--acc);min-height:1.4em}
+.bk-toast span{flex:1}
+.bk-toast button{border:0;background:none;color:inherit;cursor:pointer;font-size:16px}
+.bk-tip{position:fixed;z-index:61;padding:4px 9px;border:2px solid #222;border-radius:4px;background:#6b7565;color:#fff;font-size:13px;pointer-events:none;max-width:260px}
