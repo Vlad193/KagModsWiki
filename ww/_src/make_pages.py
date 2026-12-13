@@ -41,6 +41,23 @@ def img(name, style='vertical-align:middle'):
     return '<img src="../assets/img/%s.png" alt="" style="image-rendering:pixelated;%s">' % (name, style)
 
 
+def anim(sid):
+    """The spell's projectile, animated by make_anims.py; spells with nothing to see have none."""
+    path = os.path.join(HERE, 'img', 'a_%s.webp' % sid)
+    if not os.path.exists(path):
+        return ''
+    data = open(path, 'rb').read(30)
+    width = 1 + int.from_bytes(data[24:27], 'little')
+    style = 'display:block;margin:0 0 6px;' + ('width:176px' if width > 176 else 'image-rendering:pixelated')
+    return '<img src="../assets/img/a_%s.webp" alt="" loading="lazy" style="%s">' % (sid, style)
+
+
+def anim_note():
+    return t('<p class="note">Анімації відмальовані з коду мода: спрайти, шари, промені й частинки. Це не запис гри: випадковість, фізика частинок і освітлення рушія передані приблизно, фон умовний, великі поля зменшені. Заклинання без анімації нічого окремого не створюють.</p>',
+             '<p class="note">Анимации отрисованы по коду мода: спрайты, слои, лучи и частицы. Это не запись игры: случайность, физика частиц и освещение движка переданы приближённо, фон условный, большие поля уменьшены. Заклинания без анимации ничего отдельного не создают.</p>',
+             '<p class="note">The animations are drawn from the mod’s code: sprites, layers, beams and particles. They are not game footage: randomness, particle physics and engine lighting are approximated, the backdrop is neutral and large fields are scaled down. Spells without one create nothing separate to look at.</p>')
+
+
 def table(head, rows):
     h = ''.join('<th>%s</th>' % c for c in head)
     b = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows)
@@ -81,7 +98,7 @@ def spell_rows(key):
         k = '%s.%s' % (key, s['id'])
         text = t(*(D[k] if k in D else D[s['id']]))
         rows.append([
-            img('sp_%d' % s['frame']) + ' <b>%s</b>' % s['name'],
+            anim(s['id']) + img('sp_%d' % s['frame']) + ' <b>%s</b>' % s['name'],
             ('<b>%s HP</b>' % mana) if health else mana,
             charge + ('' if full else '*'),
             ('%d' % cd) if cd else '—',
@@ -98,7 +115,7 @@ def spell_table(key):
     note = t('<p class="note">Зірочка: можна відпустити вже з третини заряду (слабший ефект). Решту треба зарядити повністю. Якщо тримати далі, настає перезаряд (утричі довше за звичайний заряд).</p>',
              '<p class="note">Звёздочка: можно отпустить уже с трети заряда (эффект слабее). Остальные надо зарядить полностью. Если держать дальше, наступает перезаряд (втрое дольше обычного заряда).</p>',
              '<p class="note">Asterisk: may be released from a third of the charge (weaker). The rest need a full charge. Keep holding for an overcharge (three times the normal charge).</p>')
-    return table(head, spell_rows(key)) + note
+    return anim_note() + table(head, spell_rows(key)) + note
 
 
 def page(pid, title, blurb, body, short=None):
@@ -348,7 +365,7 @@ def common():
     ids = [('teleport', 40), ('counter_spell', 16), ('haste', 20), ('slow', 19), ('revive', 15), ('heal', 14), ('chainlightning', 84), ('fire_ward', 57), ('manaburn', 73)]
     out = t('<p>Кілька заклинань є в багатьох класів. Ефект той самий, а ціна, заряд і відкат — різні.</p>',
             '<p>Несколько заклинаний есть у многих классов. Эффект один, а цена, заряд и откат разные.</p>',
-            '<p>Several spells belong to many classes. The effect is the same; cost, charge and cooldown differ.</p>')
+            '<p>Several spells belong to many classes. The effect is the same; cost, charge and cooldown differ.</p>') + anim_note()
     for sid, frame in ids:
         rows, name = [], sid
         for p, k, h, m, r, c in CLASSES:
@@ -358,7 +375,7 @@ def common():
                     name = s['name']
                     rows.append([img('c_' + p) + ' ' + link(p), num(a[2]), secs(a[3]), str(int(a[4]) or '—')])
         key = sid if sid in D else 'Wizard.' + sid
-        out += '<h3>%s %s</h3><p>%s</p>' % (img('sp_%d' % frame), name, t(*D[key]))
+        out += '<h3>%s %s</h3>%s<p>%s</p>' % (img('sp_%d' % frame), name, anim(sid), t(*D[key]))
         out += table([t('Клас', 'Класс', 'Class'), t('Мана', 'Мана', 'Mana'), t('Заряд, с', 'Заряд, с', 'Charge, s'), t('Відкат, с', 'Откат, с', 'Cooldown, s')], rows)
     return out
 
