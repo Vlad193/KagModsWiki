@@ -1,0 +1,196 @@
+{
+ "name": "Wizard Wars",
+ "short": "Wizard Wars",
+ "tagline": {
+  "ua": "Вікі моду Wizard Wars для King Arthur’s Gold: класи, заклинання, мана й бій.<br><br><img src=\"assets/img/c_wizard.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_necromancer.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_druid.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_swordcaster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_entropist.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_priest.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_shaman.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_paladin.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_jester.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"assets/img/c_warlock.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\">",
+  "ru": "Вики мода Wizard Wars для King Arthur’s Gold: классы, заклинания, мана и бой.<br><br><img src=\"../assets/img/c_wizard.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_necromancer.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_druid.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_swordcaster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_entropist.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_priest.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_shaman.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_paladin.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_jester.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_warlock.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\">",
+  "en": "Wiki of the Wizard Wars mod for King Arthur’s Gold: classes, spells, mana and combat.<br><br><img src=\"../assets/img/c_wizard.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_necromancer.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_druid.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_swordcaster.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_entropist.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_priest.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_shaman.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_paladin.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_jester.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\"><img src=\"../assets/img/c_warlock.png\" alt=\"\" style=\"image-rendering:pixelated;vertical-align:bottom;margin:0 4px\">"
+ },
+ "footer": {
+  "ua": "Складено з коду та конфігів мода Wizard Wars (неофіційна збірка). У грі не перевірено. Спрайти належать моду та King Arthur’s Gold.",
+  "ru": "Составлено по коду и конфигам мода Wizard Wars (неофициальная сборка). В игре не проверено. Спрайты принадлежат моду и King Arthur’s Gold.",
+  "en": "Compiled from the code and configs of the Wizard Wars mod (unofficial build). Not tested in game. Sprites belong to the mod and King Arthur’s Gold."
+ },
+ "cta": [
+  {
+   "page": "start",
+   "label": {
+    "ua": "Почати грати",
+    "ru": "Начать играть",
+    "en": "Start playing"
+   }
+  },
+  {
+   "page": "wizard",
+   "label": {
+    "ua": "Обрати клас",
+    "ru": "Выбрать класс",
+    "en": "Pick a class"
+   }
+  }
+ ],
+ "featured": "classes",
+ "featured_title": {
+  "ua": "Класи",
+  "ru": "Классы",
+  "en": "Classes"
+ },
+ "groups": [
+  {
+   "id": "start",
+   "title": {
+    "ua": "Початок",
+    "ru": "Начало",
+    "en": "Getting started"
+   },
+   "pages": [
+    "about",
+    "start"
+   ]
+  },
+  {
+   "id": "basics",
+   "title": {
+    "ua": "Основи бою",
+    "ru": "Основы боя",
+    "en": "Combat basics"
+   },
+   "pages": [
+    "mana",
+    "effects",
+    "defense",
+    "common"
+   ]
+  },
+  {
+   "id": "classes",
+   "title": {
+    "ua": "Класи",
+    "ru": "Классы",
+    "en": "Classes"
+   },
+   "pages": [
+    "wizard",
+    "necromancer",
+    "druid",
+    "swordcaster",
+    "entropist",
+    "priest",
+    "shaman",
+    "paladin",
+    "jester",
+    "warlock",
+    "knight",
+    "builder"
+   ]
+  },
+  {
+   "id": "world",
+   "title": {
+    "ua": "Матч і світ",
+    "ru": "Матч и мир",
+    "en": "Match and world"
+   },
+   "pages": [
+    "match",
+    "objects",
+    "creatures",
+    "maps"
+   ]
+  },
+  {
+   "id": "extra",
+   "title": {
+    "ua": "Додаток",
+    "ru": "Приложение",
+    "en": "Appendix"
+   },
+   "pages": [
+    "unknown"
+   ]
+  }
+ ],
+ "pages": {
+  "about": {
+   "icon": "sp_40.png"
+  },
+  "start": {
+   "icon": "sp_16.png"
+  },
+  "mana": {
+   "icon": "p_obelisk.png"
+  },
+  "effects": {
+   "icon": "sp_19.png"
+  },
+  "defense": {
+   "icon": "sp_21.png"
+  },
+  "common": {
+   "icon": "sp_20.png"
+  },
+  "wizard": {
+   "color": "#5aa9e6",
+   "icon": "ci_wizard.png"
+  },
+  "necromancer": {
+   "color": "#a678d6",
+   "icon": "ci_necromancer.png"
+  },
+  "druid": {
+   "color": "#7fc25a",
+   "icon": "ci_druid.png"
+  },
+  "swordcaster": {
+   "color": "#6fe0e6",
+   "icon": "ci_swordcaster.png"
+  },
+  "entropist": {
+   "color": "#e6e05a",
+   "icon": "ci_entropist.png"
+  },
+  "priest": {
+   "color": "#f0d9a0",
+   "icon": "ci_priest.png"
+  },
+  "shaman": {
+   "color": "#e6884a",
+   "icon": "ci_shaman.png"
+  },
+  "paladin": {
+   "color": "#e6b85c",
+   "icon": "ci_paladin.png"
+  },
+  "jester": {
+   "color": "#e66fa8",
+   "icon": "ci_jester.png"
+  },
+  "warlock": {
+   "color": "#d8503f",
+   "icon": "ci_warlock.png"
+  },
+  "knight": {
+   "color": "#b8b8c8",
+   "icon": "ci_knight.png"
+  },
+  "builder": {
+   "color": "#c9a15a",
+   "icon": "ci_builder.png"
+  },
+  "match": {
+   "icon": "sp_15.png"
+  },
+  "objects": {
+   "icon": "p_ruins.png"
+  },
+  "creatures": {
+   "icon": "sp_2.png"
+  },
+  "maps": {
+   "icon": "sp_40.png"
+  },
+  "unknown": {
+   "icon": "sp_50.png"
+  }
+ }
+}

@@ -1,0 +1,3373 @@
+{
+ "Wizard": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "500.0f",
+   "MAX_MANA": "150",
+   "MANA_REGEN": "3"
+  },
+  "spells": [
+   {
+    "id": "orb",
+    "name": "Orb",
+    "frame": 6,
+    "desc": "Fire a basic orb which ricochets off of most surfaces until impacting an enemy and exploding, dealing minor damage.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "2",
+     "35",
+     "0",
+     "360.0f",
+     "false",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::ORB]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "15",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::TELEPORT]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "10",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::COUNTER_SPELL]"
+    ]
+   },
+   {
+    "id": "frost_ball",
+    "name": "Ball of Frost",
+    "frame": 13,
+    "desc": "Send forth a slow travelling ball of pure cold essence to freeze your enemies in place and deal a small amount of damage. Freeze duration increases as your own health declines.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "15",
+     "30",
+     "3",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::FROST_BALL]"
+    ]
+   },
+   {
+    "id": "heal",
+    "name": "Lesser Heal",
+    "frame": 14,
+    "desc": "Salves the least of your allies' wounds to restore a moderate portion of their health. Fully charge in order to heal yourself with less efficiency.",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "18",
+     "35",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::HEAL]"
+    ]
+   },
+   {
+    "id": "firebomb",
+    "name": "Fireball",
+    "frame": 11,
+    "desc": "Throw a high velocity condensed ball of flames that explodes on contact with enemies, igniting them. Has a minimum engagement distance of about 4 blocks.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "40",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::FIREBOMB]"
+    ]
+   },
+   {
+    "id": "fire_sprite",
+    "name": "Nebula Shard",
+    "frame": 12,
+    "desc": "Creates a nebula shard to follow your cursor.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "35",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::FIRE_SPRITE]"
+    ]
+   },
+   {
+    "id": "meteor_strike",
+    "name": "Meteor Strike",
+    "frame": 9,
+    "desc": "Bring flaming meteors crashing down wherever you desire.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "40",
+     "45",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::METEOR_STRIKE]"
+    ]
+   },
+   {
+    "id": "revive",
+    "name": "Revive",
+    "frame": 15,
+    "desc": "Fully bring trusty allies back from the dead by aiming a reviving missile at their gravestone.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "75",
+     "40",
+     "15",
+     "256.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::REVIVE]"
+    ]
+   },
+   {
+    "id": "magic_barrier",
+    "name": "Magic Barrier",
+    "frame": 21,
+    "desc": "Create a wall of pure magical energy in front of you that blocks most small projectiles.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "12",
+     "7",
+     "0",
+     "32.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::MAGIC_BARRIER]"
+    ]
+   },
+   {
+    "id": "slow",
+    "name": "Slow",
+    "frame": 19,
+    "desc": "Deprive a player of his speed and ability to teleport for a few moments.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "15",
+     "10",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::SLOW]"
+    ]
+   },
+   {
+    "id": "haste",
+    "name": "Haste",
+    "frame": 20,
+    "desc": "Give your allies some added speed and maneuverability. Fully charge to hasten yourself.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "8",
+     "15",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::HASTE]"
+    ]
+   },
+   {
+    "id": "lightning",
+    "name": "Lightning",
+    "frame": 26,
+    "desc": "Call down the blazing wrath of heaven upon the heads of those who oppose you.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "30",
+     "0",
+     "180.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::LIGHTNING]"
+    ]
+   },
+   {
+    "id": "mana_drain_circle",
+    "name": "Circle of Disenchant",
+    "frame": 33,
+    "desc": "Those who stand inside this circle lose their mana and are slowed to a crawl",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "35",
+     "60",
+     "20",
+     "312",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::MANA_DRAIN_CIRCLE]"
+    ]
+   },
+   {
+    "id": "magicplatform",
+    "name": "Magic Platform",
+    "frame": 131,
+    "desc": "Create a steady platform mid-air.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "18",
+     "30",
+     "10",
+     "256.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::MAGICPLATFORM]"
+    ]
+   },
+   {
+    "id": "negatisphere",
+    "name": "Negation Spheres",
+    "frame": 50,
+    "desc": "Moving magic field that negates other counterable spells. Press SHIFT to launch them in the direction of your aim.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "20",
+     "45",
+     "1",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::NEGATISPHERE]"
+    ]
+   },
+   {
+    "id": "plasma_shot",
+    "name": "Plasma Shot",
+    "frame": 17,
+    "desc": "Fire a slowly moving plasma that explodes on impact or after reaching its destination.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "20",
+     "0",
+     "500.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::PLASMA_SHOT]"
+    ]
+   },
+   {
+    "id": "chainlightning",
+    "name": "Chain Lightning",
+    "frame": 84,
+    "desc": "Send a lightning at the enemy which might hit a close target after a successful hit. Overcharge increases damage and the max amount of targets.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "30",
+     "1",
+     "164.0f",
+     "false",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::CHAINLIGHTNING]"
+    ]
+   },
+   {
+    "id": "flamecircle",
+    "name": "Circle of Flames",
+    "frame": 124,
+    "desc": "A hellfire area that will incinerate any enemies inside.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "50",
+     "60",
+     "25",
+     "312.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::FLAMECIRCLE]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::EMPTY_SPELL]"
+    ]
+   }
+  ]
+ },
+ "Necromancer": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "360.0f",
+   "MAX_MANA": "100",
+   "MANA_REGEN": "4"
+  },
+  "spells": [
+   {
+    "id": "poisonarrow_rain",
+    "name": "Poison Arrows",
+    "frame": 128,
+    "desc": "Solidifies many drops of poison into sharp daggers to launch.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "4",
+     "25",
+     "0",
+     "256.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::POISON_ARROW_RAIN]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::TELEPORT_NECROMANCER]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "25",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::COUNTER_SPELL_NECROMANCER]"
+    ]
+   },
+   {
+    "id": "slow",
+    "name": "Slow",
+    "frame": 19,
+    "desc": "Deprive a player of his speed and ability to teleport for a few moments.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "12",
+     "30",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::SLOW_NECROMANCER]"
+    ]
+   },
+   {
+    "id": "zombie",
+    "name": "Summon a Zombie",
+    "frame": 2,
+    "desc": "Summon an undead minion to fight by your side.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::summoning",
+     "20",
+     "15",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::ZOMBIE]"
+    ]
+   },
+   {
+    "id": "black_hole",
+    "name": "Black Hole",
+    "frame": 18,
+    "desc": "Open a portal into outer space, pulling your enemies into the void. Drains the mana of enemies in the area.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "55",
+     "120",
+     "4",
+     "180.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::BLACK_HOLE]"
+    ]
+   },
+   {
+    "id": "zombieknight",
+    "name": "Summon a Zombie knight",
+    "frame": 5,
+    "desc": "Summon a very strong zombie to your side. Very effective for blocking in tight corridors.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::summoning",
+     "55",
+     "15",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::ZOMBIE_KNIGHT]"
+    ]
+   },
+   {
+    "id": "skeleton_rain",
+    "name": "Skeleton Rain",
+    "frame": 10,
+    "desc": "Summon a hailstorm of skeletons to swarm a nearby opponent.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "40",
+     "45",
+     "15",
+     "256.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::SKELETON_RAIN]"
+    ]
+   },
+   {
+    "id": "arrow_rain",
+    "name": "Arrow Rain",
+    "frame": 22,
+    "desc": "Cause a long volley of randomly assorted arrows to fall upon thy foe. Great for area denial, and possibly overpowered!",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "55",
+     "55",
+     "10",
+     "360.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::ARROW_RAIN]"
+    ]
+   },
+   {
+    "id": "recall_undead",
+    "name": "Recall Undead",
+    "frame": 23,
+    "desc": "Instantly bring all summoned minions, along with the unfortunate victims they may be carrying, to your location. ",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "5",
+     "10",
+     "10",
+     "8.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::RECALL_UNDEAD]"
+    ]
+   },
+   {
+    "id": "unholy_resurrection",
+    "name": "Unholy Resurrection",
+    "frame": 24,
+    "desc": "Inexpensively resurrect fallen allies... Though they may not find themselves completely restored to their former glory.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "20",
+     "30",
+     "5",
+     "256.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::UNHOLY_RESURRECTION]"
+    ]
+   },
+   {
+    "id": "leech_g",
+    "name": "Leech",
+    "frame": 130,
+    "desc": "Fire a short-ranged arc of dark energy which steals the life-force from foes and revitalizes you.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "38",
+     "3",
+     "180.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::LEECH]"
+    ]
+   },
+   {
+    "id": "force_of_nature",
+    "name": "Force of Nature",
+    "frame": 27,
+    "desc": "By invoking this spell, you call into being an orb of ghastly green light which destroys anything foolish enough to cross its path, including you!",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "30",
+     "3",
+     "360.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::FORCE_OF_NATURE]"
+    ]
+   },
+   {
+    "id": "arcane_circle",
+    "name": "Arcane Circle",
+    "frame": 32,
+    "desc": "Summon an unholy circle that will drain the life force of your foes",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "50",
+     "60",
+     "10",
+     "360",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::ARCANE_CIRCLE]"
+    ]
+   },
+   {
+    "id": "bunker_buster",
+    "name": "Bunker Buster",
+    "frame": 39,
+    "desc": "Anti-Barrier spell.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "15",
+     "40",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::BUNKER_BUSTER]"
+    ]
+   },
+   {
+    "id": "no_teleport_barrier",
+    "name": "Teleport Blocker",
+    "frame": 49,
+    "desc": "Prevents enemies from teleporting past this barrier.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "8",
+     "10",
+     "0",
+     "100.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::NO_TELEPORT_BARRIER]"
+    ]
+   },
+   {
+    "id": "manaburn",
+    "name": "Mana Burn",
+    "frame": 73,
+    "desc": "Slowly burns enemy mana and disables their mana regeneration.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "30",
+     "75",
+     "10",
+     "360.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::MANA_BURN_NECROMANCER]"
+    ]
+   },
+   {
+    "id": "tomepoison",
+    "name": "Tome of Poison",
+    "frame": 129,
+    "desc": "A swarm of poison arrows to summon beneath the position.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "16",
+     "40",
+     "3",
+     "256.0f",
+     "true",
+     "0",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::TOME_OF_POISON]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::EMPTY_SPELL_NECROMANCER1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "NecromancerSpellAttributesCollection[NecromancerSpells::EMPTY_SPELL_NECROMANCER2]"
+    ]
+   }
+  ]
+ },
+ "Druid": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "360.0f",
+   "MAX_MANA": "150",
+   "MANA_REGEN": "4"
+  },
+  "spells": [
+   {
+    "id": "sporeshot",
+    "name": "Spore Shot",
+    "frame": 31,
+    "desc": "A foul fungus that is painful to the touch, lighter than air",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "3",
+     "7",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::SPORE_SHOT]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::TELEPORT_DRUID]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::COUNTER_SPELL_DRUID]"
+    ]
+   },
+   {
+    "id": "revive",
+    "name": "Revive",
+    "frame": 15,
+    "desc": "Fully bring trusty allies back from the dead by aiming a reviving missile at their gravestone.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "90",
+     "60",
+     "15",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::REVIVE_DRUID]"
+    ]
+   },
+   {
+    "id": "spikeorb",
+    "name": "Spike Nut",
+    "frame": 30,
+    "desc": "The spike nut is natures punishment to those that tread her woods unwelcomed",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "2",
+     "6",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::SPIKE_NUT]"
+    ]
+   },
+   {
+    "id": "vinewaver",
+    "name": "Vine Waver",
+    "frame": 105,
+    "desc": "Creates a sharp homing vine.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "30",
+     "5",
+     "128.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::VINE_WAVER]"
+    ]
+   },
+   {
+    "id": "rock_wall",
+    "name": "Rock Wall",
+    "frame": 36,
+    "desc": "Create a wall of ordinary rock in front of you that blocks most things both ways. Its not exactly durable though.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "15",
+     "15",
+     "0",
+     "30.0f",
+     "false",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::ROCK_WALL]"
+    ]
+   },
+   {
+    "id": "healing_plant",
+    "name": "Nature's Remedy",
+    "frame": 37,
+    "desc": "This blessing from nature will seal your wounds. Despelling this may heal everyone inside, along with the enemy.",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "35",
+     "30",
+     "5",
+     "128.0f",
+     "true",
+     "1",
+     "DruidSpellAttributesCollection[DruidSpells::HEALING_PLANT]"
+    ]
+   },
+   {
+    "id": "mushroom",
+    "name": "Dancing Shroom",
+    "frame": 34,
+    "desc": "A happy mushroom that will create it's own cloud of spores for you.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "12",
+     "20",
+     "0",
+     "96.0f",
+     "true",
+     "1",
+     "DruidSpellAttributesCollection[DruidSpells::DANCING_SHROOM]"
+    ]
+   },
+   {
+    "id": "boulder_throw",
+    "name": "Rock Throw",
+    "frame": 35,
+    "desc": "Throws a heavy rock that is highly affected by gravity.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "35",
+     "1",
+     "16.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::ROCK_THROW]"
+    ]
+   },
+   {
+    "id": "slow",
+    "name": "Slow",
+    "frame": 19,
+    "desc": "Deprive a player of his speed and ability to teleport for a few moments.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "20",
+     "20",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::SLOW_DRUID]"
+    ]
+   },
+   {
+    "id": "haste",
+    "name": "Haste",
+    "frame": 20,
+    "desc": "Give your allies some added speed and maneuverability. Fully charge to hasten yourself.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "15",
+     "20",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::HASTE_DRUID]"
+    ]
+   },
+   {
+    "id": "stone_spikes",
+    "name": "Stone Spikes",
+    "frame": 38,
+    "desc": "Creates a line of dangerous sharp rocks.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "25",
+     "8",
+     "180.0f",
+     "true",
+     "1",
+     "DruidSpellAttributesCollection[DruidSpells::STONE_SPIKES]"
+    ]
+   },
+   {
+    "id": "airblast_shield",
+    "name": "Airblast Shield",
+    "frame": 56,
+    "desc": "Cover your ally or yourself in a volatile wind barrier that blasts away nearby enemies whenever you take damage.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "15",
+     "20",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::AIRBLAST_SHIELD]"
+    ]
+   },
+   {
+    "id": "fire_ward",
+    "name": "Fire Ward",
+    "frame": 57,
+    "desc": "Form a heat protection aura around your ally or yourself. Completely nullifies fire damage.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "20",
+     "25",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::FIRE_WARD]"
+    ]
+   },
+   {
+    "id": "vinetrap",
+    "name": "Vine Embrace",
+    "frame": 89,
+    "desc": "Plant sharp vines that will stop enemies passing through it.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "25",
+     "45",
+     "5",
+     "128.0f",
+     "false",
+     "1",
+     "DruidSpellAttributesCollection[DruidSpells::VINE_TRAP]"
+    ]
+   },
+   {
+    "id": "foresttunerain",
+    "name": "Forest Tune",
+    "frame": 143,
+    "desc": "Scatter and forward sharp foliage in the air towards the targets.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "48",
+     "6",
+     "180.0f",
+     "true",
+     "0",
+     "DruidSpellAttributesCollection[DruidSpells::FOREST_TUNE]"
+    ]
+   },
+   {
+    "id": "moss",
+    "name": "Mossy Veil",
+    "frame": 144,
+    "desc": "Grow spreading moss on the ground that decreases fall damage when you land on it. The flowers growing nearby will increase your speed and decrease for enemy. Spores might help the flowers to grow faster.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "24",
+     "60",
+     "14",
+     "180.0f",
+     "true",
+     "1",
+     "DruidSpellAttributesCollection[DruidSpells::MOSSY_VEIL]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "DruidSpellAttributesCollection[DruidSpells::EMPTY_SPELL_DRUID]"
+    ]
+   }
+  ]
+ },
+ "SwordCaster": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "400.0f",
+   "MAX_MANA": "100",
+   "MANA_REGEN": "3"
+  },
+  "spells": [
+   {
+    "id": "impaler",
+    "name": "Impaler",
+    "frame": 45,
+    "desc": "Sharpen your enemies and use them as a weapon against themselves.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "8",
+     "15",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::IMPALER]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "250.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::TELEPORT_SWORDCASTER]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "25",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::COUNTER_SPELL_SWORDCASTER]"
+    ]
+   },
+   {
+    "id": "executioner",
+    "name": "Executioner",
+    "frame": 43,
+    "desc": "The Executioner was a sword used, as the name implies, in execution by decapitation. Today, it serves another purpose. Press SHIFT to launch them in the direction of your mouse.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "45",
+     "3",
+     "360.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EXECUTIONER]"
+    ]
+   },
+   {
+    "id": "crusader",
+    "name": "Crusader",
+    "frame": 42,
+    "desc": "This spell materializes three big swords to block the enemy advancement.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "40",
+     "0",
+     "360.0f",
+     "true",
+     "1",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::CRUSADER]"
+    ]
+   },
+   {
+    "id": "sword_cast",
+    "name": "Expunger",
+    "frame": 41,
+    "desc": "Conjure your vast arsenal of magical daggers to attack the enemy.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "15",
+     "30",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EXPUNGER]"
+    ]
+   },
+   {
+    "id": "bladed_shell",
+    "name": "Bladed Shell",
+    "frame": 44,
+    "desc": "A circle of shear death... Or at least it would be if you used the edge. This spell makes you weak against some magic barriers.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "75",
+     "0",
+     "0.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::BLADED_SHELL]"
+    ]
+   },
+   {
+    "id": "hook",
+    "name": "Hook",
+    "frame": 86,
+    "desc": "Throws a sticky knife which pulls enemies or yourself to a wall. press [USE (E)] button to cut the rope off. Disables teleporting while active. Overcharge increases throw distance.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "8",
+     "12",
+     "0",
+     "256.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::HOOK]"
+    ]
+   },
+   {
+    "id": "parry",
+    "name": "Parry",
+    "frame": 46,
+    "desc": "Reflect enemy attacks.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "10",
+     "10",
+     "0",
+     "20.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::PARRY]"
+    ]
+   },
+   {
+    "id": "vectorial_dash",
+    "name": "Vectorial Dash",
+    "frame": 47,
+    "desc": "Cheap movement spell for specific situations. Has a long cooldown.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "0",
+     "5",
+     "8",
+     "180.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::VECTORIAL_DASH]"
+    ]
+   },
+   {
+    "id": "flame_slash",
+    "name": "Flame Slash",
+    "frame": 64,
+    "desc": "Forward slash that incinerates your enemies.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "10",
+     "25",
+     "1",
+     "70.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::FLAME_SLASH]"
+    ]
+   },
+   {
+    "id": "nemesis",
+    "name": "Nemesis",
+    "frame": 85,
+    "desc": "Summons a row of falling swords from the sky. Overcharge increases the amount of swords and decreases the delay between load and launch.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "30",
+     "3",
+     "384.0f",
+     "false",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::NEMESIS]"
+    ]
+   },
+   {
+    "id": "lynch",
+    "name": "Lynch",
+    "frame": 125,
+    "desc": "Pulls the enemy inside and casts a several execution swords with a delay. Teleporting outside will harm the trapped. Requires 2 dispells to break.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "45",
+     "55",
+     "12",
+     "156.0f",
+     "true",
+     "0",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::LYNCH]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER2]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER3]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER4]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER5]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER6]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "SwordCasterSpellAttributesCollection[SwordCasterSpells::EMPTY_SPELL_SWORDCASTER7]"
+    ]
+   }
+  ]
+ },
+ "Entropist": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "360.0f",
+   "MAX_MANA": "200",
+   "MANA_REGEN": "2"
+  },
+  "spells": [
+   {
+    "id": "orb",
+    "name": "Orb",
+    "frame": 6,
+    "desc": "Fire a basic orb which ricochets off of most surfaces until impacting an enemy and exploding, dealing minor damage.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "3",
+     "25",
+     "0",
+     "360.0f",
+     "false",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::ORB_ENTROPIST]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "12",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::TELEPORT_ENTROPIST]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "10",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::COUNTER_SPELL_ENTROPIST]"
+    ]
+   },
+   {
+    "id": "disruption_wave",
+    "name": "Disruption Wave",
+    "frame": 51,
+    "desc": "Unleash a destructive burst of warping energy, tearing apart anything in its path.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "30",
+     "2",
+     "128.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::DISRUPTION_WAVE]"
+    ]
+   },
+   {
+    "id": "haste",
+    "name": "Haste",
+    "frame": 20,
+    "desc": "Give your allies some added speed and maneuverability. Fully charge to hasten yourself.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "5",
+     "15",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::HASTE_ENTROPIST]"
+    ]
+   },
+   {
+    "id": "sidewind",
+    "name": "Sidewind",
+    "frame": 53,
+    "desc": "Temporarily accelerate your own time by transporting yourself to another dimension for a few moments. Harder to damage while in this dimension.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "5",
+     "1",
+     "3",
+     "1.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::SIDEWIND]"
+    ]
+   },
+   {
+    "id": "voltage_field",
+    "name": "Voltage Field",
+    "frame": 54,
+    "desc": "Releases a bubble of electricity that knocks away projectiles and enemies that collide with it. Cannot cast spells while active.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "45",
+     "6",
+     "1.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::VOLTAGE_FIELD]"
+    ]
+   },
+   {
+    "id": "nova",
+    "name": "Nova",
+    "frame": 55,
+    "desc": "Release a homing, short-living concentrated energy star. Explodes on contact.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "45",
+     "25",
+     "100.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::NOVA]"
+    ]
+   },
+   {
+    "id": "burn",
+    "name": "Burn",
+    "frame": 60,
+    "desc": "Ignite your mana reserves and fuel your magic with blinding heat. Reduces mana generation by 1.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "10",
+     "60",
+     "45",
+     "0.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::BURN]"
+    ]
+   },
+   {
+    "id": "negentropy",
+    "name": "Negentropy",
+    "frame": 59,
+    "desc": "Gain 1 extra mana generation.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "180",
+     "150",
+     "45",
+     "0.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::NEGENTROPY]"
+    ]
+   },
+   {
+    "id": "crystallize",
+    "name": "Crystallize",
+    "frame": 61,
+    "desc": "Create a mana draining shard.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "20",
+     "5",
+     "0",
+     "0.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::CRYSTALLIZE]"
+    ]
+   },
+   {
+    "id": "dematerialize",
+    "name": "Dematerialize",
+    "frame": 62,
+    "desc": "Convert a shard back into mana.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "0",
+     "5",
+     "0",
+     "0.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::DEMATERIALIZE]"
+    ]
+   },
+   {
+    "id": "polarity",
+    "name": "Shards Polarity",
+    "frame": 63,
+    "desc": "Switch between attack and defense mode.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "5",
+     "30",
+     "1",
+     "0.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::POLARITY]"
+    ]
+   },
+   {
+    "id": "dmine",
+    "name": "Disruption Mine",
+    "frame": 87,
+    "desc": "Place an invisible to enemies mine on the ground. They still can see it within 3 blocks radius. Overcharge increases duration.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "30",
+     "0",
+     "64.0f",
+     "true",
+     "1",
+     "EntropistSpellAttributesCollection[EntropistSpells::DISRUPTION_MINE]"
+    ]
+   },
+   {
+    "id": "magicarrows",
+    "name": "Magic Arrows",
+    "frame": 88,
+    "desc": "Launche magic arrows, which slightly home at closest enemy if the angle is not too step. Overcharge increases arrows amount and decreases launch delay.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "14",
+     "45",
+     "4",
+     "128.0f",
+     "false",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::MAGIC_ARROWS]"
+    ]
+   },
+   {
+    "id": "polarityfield",
+    "name": "Polarity Breaker",
+    "frame": 90,
+    "desc": "Summon a massive sphere that summons explosive projectiles to orbit around.\\nOvercharge changes rotation side for each second level.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "70",
+     "105",
+     "25",
+     "256.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::POLARITY_BREAKER]"
+    ]
+   },
+   {
+    "id": "stellarcollapse",
+    "name": "Stellar Collapse",
+    "frame": 149,
+    "desc": "Summon several celestial bodies to fall from the sky, dealing massive damage to enemies.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "60",
+     "60",
+     "18",
+     "312.0f",
+     "true",
+     "0",
+     "EntropistSpellAttributesCollection[EntropistSpells::STELLAR_COLLAPSE]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "EntropistSpellAttributesCollection[EntropistSpells::EMPTY_SPELL_ENTROPIST1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "EntropistSpellAttributesCollection[EntropistSpells::EMPTY_SPELL_ENTROPIST2]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "EntropistSpellAttributesCollection[EntropistSpells::EMPTY_SPELL_ENTROPIST3]"
+    ]
+   }
+  ]
+ },
+ "Priest": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "360.0f",
+   "MAX_MANA": "150",
+   "MANA_REGEN": "4"
+  },
+  "spells": [
+   {
+    "id": "epicorbmain",
+    "name": "Orbiting Orbs",
+    "frame": 74,
+    "desc": "Summons magic orbs rotating around its center. Amount of orbs scales with charge.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "8",
+     "25",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::ORBITING_ORBS]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::TELEPORT_PRIEST]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::COUNTER_SPELL_PRIEST]"
+    ]
+   },
+   {
+    "id": "haste",
+    "name": "Haste",
+    "frame": 20,
+    "desc": "Give your allies some added speed and maneuverability. Fully charge to hasten yourself.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "10",
+     "15",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::HASTE_PRIEST]"
+    ]
+   },
+   {
+    "id": "revive",
+    "name": "Revive",
+    "frame": 15,
+    "desc": "Fully bring trusty allies back from the dead by aiming a reviving missile at their gravestone.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "90",
+     "60",
+     "15",
+     "256.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::REVIVE_PRIEST]"
+    ]
+   },
+   {
+    "id": "slow",
+    "name": "Slow",
+    "frame": 19,
+    "desc": "Deprive a player of his speed and ability to teleport for a few moments.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "20",
+     "20",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::SLOW_PRIEST]"
+    ]
+   },
+   {
+    "id": "mana_transfer",
+    "name": "Mana Transfer",
+    "frame": 48,
+    "desc": "Transfers mana equivalent to the target's regen. Generates 1 extra mana if overcharged.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "7",
+     "15",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::MANA_TRANSFER]"
+    ]
+   },
+   {
+    "id": "regen",
+    "name": "Regeneration",
+    "frame": 70,
+    "desc": "Applies a slight healing, that lasts some time.",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "25",
+     "45",
+     "0",
+     "360.0f",
+     "false",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::REGENERATION]"
+    ]
+   },
+   {
+    "id": "holystrike",
+    "name": "Holy Strike",
+    "frame": 65,
+    "desc": "Summons a piercing shard, which shatters into smaller shards after time.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "60",
+     "6",
+     "270.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::HOLY_STRIKE]"
+    ]
+   },
+   {
+    "id": "divineshield",
+    "name": "Divine Shield",
+    "frame": 66,
+    "desc": "Covers a moderate area with reflecting and powerful barrier. Some spells can phase through it. Lifetime scales with charge.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "75",
+     "120",
+     "30",
+     "96.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::DIVINE_SHIELD]"
+    ]
+   },
+   {
+    "id": "beam",
+    "name": "Divine Beam",
+    "frame": 67,
+    "desc": "Continuously damages enemies or heals teammates in beam area. Hold LMB after casting to keep firing. Pushes enemies when overcharged. Merges into a bigger beam when second is cast.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "5",
+     "15",
+     "2",
+     "128.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::DIVINE_BEAM]"
+    ]
+   },
+   {
+    "id": "fireorbs",
+    "name": "Sacrilege Fire",
+    "frame": 68,
+    "desc": "Summons a smiting ball to spin around you. Press [SHIFT] to launch it at the aim position.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "30",
+     "0",
+     "32.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::SACRILEGE_FIRE]"
+    ]
+   },
+   {
+    "id": "singularity",
+    "name": "Singularity",
+    "frame": 69,
+    "desc": "Summons an essence of stars, which explodes with colossal power after some time. Takes less time to explode if overchaged. Can not be denied. Does not pierce blocks.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "60",
+     "45",
+     "15",
+     "360.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::SINGULARITY]"
+    ]
+   },
+   {
+    "id": "fiery_star",
+    "name": "Fiery Stars",
+    "frame": 58,
+    "desc": "Launch a several concetrated fire elements at your enemies. Overcharge to store them at aim position.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "35",
+     "1",
+     "256.0f",
+     "false",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::FIERY_STARS]"
+    ]
+   },
+   {
+    "id": "emergencyteleport",
+    "name": "Emergency Teleport",
+    "frame": 71,
+    "desc": "Teleports you to the most damaged teammate and heals both. Heal scales with target's lost HP.",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "40",
+     "60",
+     "25",
+     "16.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::EMERGENCY_TELEPORT]"
+    ]
+   },
+   {
+    "id": "damageaura",
+    "name": "Damage Aura",
+    "frame": 72,
+    "desc": "Improves spells of nearby allies, at cost of making you slower.\\nCast again to disable the spell.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "10",
+     "30",
+     "5",
+     "16.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::DAMAGE_AURA]"
+    ]
+   },
+   {
+    "id": "manaburn",
+    "name": "Mana Burn",
+    "frame": 73,
+    "desc": "Slowly burns enemy mana and disables their mana regeneration.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "30",
+     "65",
+     "10",
+     "360.0f",
+     "true",
+     "0",
+     "PriestSpellAttributesCollection[PriestSpells::MANA_BURN_PRIEST]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "PriestSpellAttributesCollection[PriestSpells::EMPTY_SPELL_PRIEST1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "PriestSpellAttributesCollection[PriestSpells::EMPTY_SPELL_PRIEST2]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "PriestSpellAttributesCollection[PriestSpells::EMPTY_SPELL_PRIEST3]"
+    ]
+   }
+  ]
+ },
+ "Shaman": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "360.0f",
+   "MAX_MANA": "125",
+   "MANA_REGEN": "4"
+  },
+  "spells": [
+   {
+    "id": "flameorb",
+    "name": "Flame Orb",
+    "frame": 75,
+    "desc": "Ignites enemies on impact.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "6",
+     "20",
+     "0",
+     "256.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::FLAME_ORB]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::TELEPORT_SHAMAN]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::COUNTER_SPELL_SHAMAN]"
+    ]
+   },
+   {
+    "id": "haste",
+    "name": "Haste",
+    "frame": 20,
+    "desc": "Give your allies some added speed and maneuverability. Fully charge to hasten yourself.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "10",
+     "20",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::HASTE_SHAMAN]"
+    ]
+   },
+   {
+    "id": "waterbolt",
+    "name": "Water Bolt",
+    "frame": 126,
+    "desc": "A dense sphere of water. Speeds up and costs 1 mana less if water is covering the caster.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "5",
+     "30",
+     "0",
+     "256.0f",
+     "false",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::WATER_BOLT]"
+    ]
+   },
+   {
+    "id": "fire_ward",
+    "name": "Fire Ward",
+    "frame": 57,
+    "desc": "Form a heat protection aura around yourself. Completely nullifies fire damage.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "15",
+     "30",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::FIRE_WARD_SHAMAN]"
+    ]
+   },
+   {
+    "id": "chainlightning",
+    "name": "Chain Lightning",
+    "frame": 84,
+    "desc": "Send a lightning at the enemy which may hit a close target after a successful hit. Overcharge increases damage and the max amount of targets.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "25",
+     "0",
+     "164.0f",
+     "false",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::CHAIN_LIGHTNING_SHAMAN]"
+    ]
+   },
+   {
+    "id": "firetotem",
+    "name": "Totem of Fire",
+    "frame": 76,
+    "desc": "Shoots flames at nearby enemies. Ignites everything in close range upon death. Overcharge increases lifetime and fire rate.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "30",
+     "50",
+     "2",
+     "156.0f",
+     "true",
+     "1",
+     "ShamanSpellAttributesCollection[ShamanSpells::TOTEM_OF_FIRE]"
+    ]
+   },
+   {
+    "id": "watertotem",
+    "name": "Totem of Water",
+    "frame": 77,
+    "desc": "Heals most damaged nearby ally. Only one totem can heal a target. Generates heal charges passively. Overchage increases durability and generation rate. Pushes everything away upon death.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "40",
+     "90",
+     "8",
+     "128.0f",
+     "true",
+     "1",
+     "ShamanSpellAttributesCollection[ShamanSpells::TOTEM_OF_WATER]"
+    ]
+   },
+   {
+    "id": "earthtotem",
+    "name": "Totem of Earth",
+    "frame": 78,
+    "desc": "Slows down enemies nearby. Overcharge increases effect distance and time. Releases different effects when removed.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "40",
+     "75",
+     "10",
+     "224.0f",
+     "true",
+     "1",
+     "ShamanSpellAttributesCollection[ShamanSpells::TOTEM_OF_EARTH]"
+    ]
+   },
+   {
+    "id": "massfreeze",
+    "name": "Mass Freeze",
+    "frame": 79,
+    "desc": "Freeze everyone nearby, including yourself. Overcharge slightly increases distance and duration for enemy and deacreases for yourself. The effect doesn't apply to a target if its burning.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "40",
+     "75",
+     "25",
+     "0.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::MASS_FREEZE]"
+    ]
+   },
+   {
+    "id": "lavashot",
+    "name": "Lava Shot",
+    "frame": 80,
+    "desc": "Throw a ball of lava. Periodically drops a bit of lava while moving. Overcharge increases the rate of dropping lava and amount from impact.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "40",
+     "50",
+     "3",
+     "256.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::LAVA_SHOT]"
+    ]
+   },
+   {
+    "id": "arclightning",
+    "name": "Arc Lightning",
+    "frame": 81,
+    "desc": "Send a lightning arc that links to other arcs nearby. Amount of lightnings is limited to 5.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "12",
+     "25",
+     "0",
+     "256.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::ARC_LIGHTNING]"
+    ]
+   },
+   {
+    "id": "iciclerain",
+    "name": "Magic Icicles",
+    "frame": 82,
+    "desc": "Materialize icicles to throw at the aim position. Overcharge fully to control aim position meanwhile icicles are being released.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "30",
+     "6",
+     "512.0f",
+     "false",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::MAGIC_ICICLES]"
+    ]
+   },
+   {
+    "id": "waterbarrier",
+    "name": "Water Barrier",
+    "frame": 83,
+    "desc": "Cover yourself in a bubble of water, slowing down the enemies and spells. You are unable to use fire spells and receive more damage from electricity and ice while under the effect.",
+    "args": [
+     "SpellCategory::defensive",
+     "SpellType::other",
+     "15",
+     "35",
+     "0",
+     "0.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::WATER_BARRIER]"
+    ]
+   },
+   {
+    "id": "frost_spirit",
+    "name": "Glacial Spirit",
+    "frame": 107,
+    "desc": "Summon a homing spirit of frost to freeze your foes.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "60",
+     "6",
+     "360.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::GLACIAL_SPIRIT]"
+    ]
+   },
+   {
+    "id": "meteor_rain",
+    "name": "Volcano",
+    "frame": 121,
+    "desc": "Force a nearby volcano to rain hot magma over the area.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "65",
+     "75",
+     "10",
+     "256.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::VOLCANO]"
+    ]
+   },
+   {
+    "id": "balllightning",
+    "name": "Lightning Ball",
+    "frame": 123,
+    "desc": "Creates an electrified and moving ball of pure lightning.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "40",
+     "4",
+     "128.0f",
+     "true",
+     "0",
+     "ShamanSpellAttributesCollection[ShamanSpells::LIGHTNING_BALL]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "ShamanSpellAttributesCollection[ShamanSpells::EMPTY_SPELL_SHAMAN1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "ShamanSpellAttributesCollection[ShamanSpells::EMPTY_SPELL_SHAMAN2]"
+    ]
+   }
+  ]
+ },
+ "Paladin": {
+  "consts": {
+   "aura_omega_radius": "64.0f",
+   "aura_omega_returned_damage_ratio": "0.5f",
+   "aura_sigma_damage_mod_self": "1.5f",
+   "health_per_regen": "1.0f",
+   "connection_dist": "256.0f",
+   "connection_dmg_reduction": "0.5f",
+   "connection_dmg_transfer": "0.25f",
+   "min_connection_health_ratio": "0.25f",
+   "barrier_dmg_decrease": "0.5f",
+   "mana_to_health_ratio": "0.0f",
+   "glyph_cooldown_reduction": "0.34f",
+   "min_hallowed_barrier_dmg": "0.2f",
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "360.0f",
+   "MAX_MANA": "250",
+   "MANA_REGEN": "3"
+  },
+  "spells": [
+   {
+    "id": "templarhammer",
+    "name": "Templar Hammer",
+    "frame": 92,
+    "desc": "Throws a magic hammer that is affected by gravity.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "4",
+     "25",
+     "0",
+     "120.0f",
+     "false",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::TEMPLAR_HAMMER]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::TELEPORT_PALADIN]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::COUNTER_SPELL_PALADIN]"
+    ]
+   },
+   {
+    "id": "celestialcrush",
+    "name": "Heavenly Crush",
+    "frame": 91,
+    "desc": "Summons a heavy hammer to smash nearby area with a delay. Launches everything upwards. Weaker near cliffs.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "8",
+     "40",
+     "1",
+     "256.0f",
+     "true",
+     "1",
+     "PaladinSpellAttributesCollection[PaladinSpells::HEAVENLY_CRUSH]"
+    ]
+   },
+   {
+    "id": "healblocker",
+    "name": "Humility",
+    "frame": 96,
+    "desc": "Nullifies target healing.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "10",
+     "20",
+     "0",
+     "256.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::HUMILITY]"
+    ]
+   },
+   {
+    "id": "sealofwisdom",
+    "name": "Seal of Wisdom",
+    "frame": 99,
+    "desc": "Applies an effect to wipe any other debuff.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "15",
+     "40",
+     "6",
+     "256.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::SEAL_OF_WISDOM]"
+    ]
+   },
+   {
+    "id": "noblelance",
+    "name": "Noble Lance",
+    "frame": 100,
+    "desc": "Casts a piercing lance to move at aim position. Goes back to caster position after reaching destination.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "45",
+     "0",
+     "298.0f",
+     "false",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::NOBLE_LANCE]"
+    ]
+   },
+   {
+    "id": "smite",
+    "name": "Smite",
+    "frame": 104,
+    "desc": "Summons hammers from the sky.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "45",
+     "6",
+     "198.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::SMITE]"
+    ]
+   },
+   {
+    "id": "faithglaive",
+    "name": "Faith Glaive",
+    "frame": 102,
+    "desc": "Releases a short-range glaive to slash in front of you. The spell disables teleport and awaits some time before attack.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "18",
+     "30",
+     "1",
+     "0.0f",
+     "false",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::FAITH_GLAIVE]"
+    ]
+   },
+   {
+    "id": "blesscircle",
+    "name": "Circle of Bless",
+    "frame": 103,
+    "desc": "Sets mana regeneration to maximum (+1) for everyone inside. Enemies also claim this effect. Doesnt stack. Can be dispelled by anyone.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "10",
+     "30",
+     "18",
+     "198.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::CIRCLE_OF_BLESS]"
+    ]
+   },
+   {
+    "id": "knight_revive",
+    "name": "Revive",
+    "frame": 106,
+    "desc": "Summon a noble warrior back from the dead with aiming a reviving missile at their gravestone.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "75",
+     "60",
+     "10",
+     "256.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::KNIGHT_REVIVE]"
+    ]
+   },
+   {
+    "id": "fury",
+    "name": "Holy Angel",
+    "frame": 101,
+    "desc": "Summon an Angel releasing blades at enemies nearby. Overcharge increases her damage and fire rate.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "75",
+     "75",
+     "16",
+     "64.0f",
+     "true",
+     "0",
+     "PaladinSpellAttributesCollection[PaladinSpells::HOLY_ANGEL]"
+    ]
+   },
+   {
+    "id": "heal",
+    "name": "Lesser Heal",
+    "frame": 14,
+    "desc": "Salves the least of your allies' wounds to restore a moderate portion of their health. Fully charge in order to heal yourself with less efficiency.",
+    "args": [
+     "SpellCategory::heal",
+     "SpellType::other",
+     "30",
+     "45",
+     "7",
+     "360.0f",
+     "true",
+     "0",
+     "WizardSpellAttributesCollection[WizardSpellAttributes::HEAL]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "PaladinSpellAttributesCollection[PaladinSpells::EMPTY_SPELL_PALADIN2]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "PaladinSpellAttributesCollection[PaladinSpells::EMPTY_SPELL_PALADIN3]"
+    ]
+   }
+  ]
+ },
+ "Jester": {
+  "consts": {
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "400.0f",
+   "MAX_MANA": "150",
+   "MANA_REGEN": "3"
+  },
+  "spells": [
+   {
+    "id": "jestergas",
+    "name": "Rejoicing Gas",
+    "frame": 108,
+    "desc": "In misty shroud, foes gasp and wheeze, as dense gas spreads with sinister ease.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "3",
+     "18",
+     "0",
+     "360.0f",
+     "false",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::REJOICING_GAS]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "A swift command, a gesture fair, to unseen realms, teleport with flair.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "6",
+     "0",
+     "250.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::TELEPORT_JESTER]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "With arcane might, spells break and tear, summoned beasts tremble, in fear they stare.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "20",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::COUNTER_SPELL_JESTER]"
+    ]
+   },
+   {
+    "id": "flowerpad",
+    "name": "Flower Pad",
+    "frame": 109,
+    "desc": "From earth's embrace, a bloom does rise, bouncing softly, under clear skies.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "5",
+     "30",
+     "0",
+     "128.0f",
+     "false",
+     "1",
+     "JesterSpellAttributesCollection[JesterSpells::FLOWER_PAD]"
+    ]
+   },
+   {
+    "id": "mitten",
+    "name": "Enchanted Mitten",
+    "frame": 110,
+    "desc": "A mitten alive, fingers strong and bold, casting bullet hell, its power untold.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "20",
+     "1",
+     "256.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::ENCHANTED_MITTEN]"
+    ]
+   },
+   {
+    "id": "bobomb",
+    "name": "BOB-omb",
+    "frame": 120,
+    "desc": "Bob, the walking bomb, with a heart so warm, explodes with love.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "35",
+     "45",
+     "8",
+     "128.0f",
+     "true",
+     "1",
+     "JesterSpellAttributesCollection[JesterSpells::BOB_OMB]"
+    ]
+   },
+   {
+    "id": "bouncybomb",
+    "name": "Gummy Bomb",
+    "frame": 113,
+    "desc": "This gum bomb bounces to and from, explodes on impact, a foe's woe.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "15",
+     "20",
+     "0",
+     "32.0f",
+     "false",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::GUMMY_BOMB]"
+    ]
+   },
+   {
+    "id": "carddeck",
+    "name": "Jester Deck",
+    "frame": 114,
+    "desc": "Six cards of magic in the air, overcharge sends them spinning near.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "20",
+     "30",
+     "10",
+     "180.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::JESTER_DECK]"
+    ]
+   },
+   {
+    "id": "airhorn",
+    "name": "Air Horn",
+    "frame": 115,
+    "desc": "A gusty blast, foes feel the strain, soon will none remain.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "10",
+     "25",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::AIR_HORN]"
+    ]
+   },
+   {
+    "id": "baseballbat",
+    "name": "Bat",
+    "frame": 116,
+    "desc": "Spinning bat of Jester's grace, erases foes without a trace.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "45",
+     "8",
+     "256.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::BAT]"
+    ]
+   },
+   {
+    "id": "tophat",
+    "name": "Possessed Tophat",
+    "frame": 117,
+    "desc": "Possessed tophat with mystic deals, dropping bombs and giving heals.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "65",
+     "60",
+     "20",
+     "312.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::POSSESSED_TOPHAT]"
+    ]
+   },
+   {
+    "id": "bashster",
+    "name": "Bashster",
+    "frame": 119,
+    "desc": "Knocking blast, a foe's overthrow, hold to charge, let it grow.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "30",
+     "45",
+     "6",
+     "256.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::BASHSTER]"
+    ]
+   },
+   {
+    "id": "haste",
+    "name": "Haste",
+    "frame": 20,
+    "desc": "Boost your friends with added speed, or overcharge for self, if you need.",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::other",
+     "12",
+     "20",
+     "0",
+     "360.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::HASTE_JESTER]"
+    ]
+   },
+   {
+    "id": "shapeshift",
+    "name": "Shape Shift",
+    "frame": 132,
+    "desc": "Once per game, your form shall shift, your health and mana, none shall drift. Cast with a boost - a fateful clash, and you and foe shall swap in flash.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "85",
+     "120",
+     "0",
+     "8.0f",
+     "true",
+     "0",
+     "JesterSpellAttributesCollection[JesterSpells::SHAPE_SHIFT]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "JesterSpellAttributesCollection[JesterSpells::EMPTY_SPELL_JESTER1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "JesterSpellAttributesCollection[JesterSpells::EMPTY_SPELL_JESTER2]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "JesterSpellAttributesCollection[JesterSpells::EMPTY_SPELL_JESTER3]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "JesterSpellAttributesCollection[JesterSpells::EMPTY_SPELL_JESTER4]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "JesterSpellAttributesCollection[JesterSpells::EMPTY_SPELL_JESTER5]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "JesterSpellAttributesCollection[JesterSpells::EMPTY_SPELL_JESTER6]"
+    ]
+   }
+  ]
+ },
+ "Warlock": {
+  "consts": {
+   "positions_save_time_in_seconds": "15",
+   "old_positions_save_threshold": "1",
+   "darkritual_lifesteal_mod": "1.0f",
+   "shoot_max_vel": "8.0f",
+   "MAX_ATTACK_DIST": "500.0f",
+   "MAX_MANA": "100",
+   "MANA_REGEN": "0",
+   "HEALTH_COST_PER_1_MANA": "0.02f",
+   "MANA_PER_1_DAMAGE": "3.5f"
+  },
+  "spells": [
+   {
+    "id": "bloodbolt_rain",
+    "name": "Blood Bolts",
+    "frame": 148,
+    "desc": "Embodies blood into accelerating bolts to launch.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::healthcost",
+     "0.5f",
+     "15",
+     "3",
+     "256.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::BLOOD_BOLTS]"
+    ]
+   },
+   {
+    "id": "teleport",
+    "name": "Teleport to Target",
+    "frame": 40,
+    "desc": "Point to any visible position and teleport there.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "15",
+     "6",
+     "0",
+     "270.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::TELEPORT_WARLOCK]"
+    ]
+   },
+   {
+    "id": "counter_spell",
+    "name": "Counter Spell",
+    "frame": 16,
+    "desc": "Destroy all spells around you. Also able to severely damage summoned creatures. You can not use health for this spell.",
+    "args": [
+     "SpellCategory::special",
+     "SpellType::other",
+     "10",
+     "10",
+     "0",
+     "64.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::COUNTER_SPELL_WARLOCK]"
+    ]
+   },
+   {
+    "id": "leech",
+    "name": "Leech",
+    "frame": 25,
+    "desc": "Fire a short-ranged arc of dark energy which steals the life-force from foes and revitalizes you.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "25",
+     "25",
+     "8",
+     "180.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::LEECH_WARLOCK]"
+    ]
+   },
+   {
+    "id": "tomeblood",
+    "name": "Tome of Blood",
+    "frame": 127,
+    "desc": "A swarm of blood arrows to summon beneath the position.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::healthcost",
+     "1",
+     "40",
+     "6",
+     "256.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::TOME_OF_BLOOD]"
+    ]
+   },
+   {
+    "id": "warp_field",
+    "name": "Sigil of Warp",
+    "frame": 140,
+    "desc": "Open a shroud on map that shrinks the reality in an area. Teleporting inside will open a portal at random location. Can be dispelled by anyone.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "40",
+     "50",
+     "15",
+     "256.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::SIGIL_OF_WARP]"
+    ]
+   },
+   {
+    "id": "chronomantic_teleport",
+    "name": "Chronomantic Teleport",
+    "frame": 141,
+    "desc": "Teleports you to a random location on the map. When overcharged, teleports you to where you were at 5 seconds ago.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::healthcost",
+     "3",
+     "20",
+     "10",
+     "16.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::CHRONOMANTIC_TELEPORT]"
+    ]
+   },
+   {
+    "id": "poisonsurge",
+    "name": "Toxic Bolt",
+    "frame": 137,
+    "desc": "Unleash a bolt of toxic sludge that splits into smaller, non-poisoned spheres after a short delay.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "35",
+     "40",
+     "8",
+     "256.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::TOXIC_BOLT]"
+    ]
+   },
+   {
+    "id": "corruptionshard",
+    "name": "Corruption Shard",
+    "frame": 135,
+    "desc": "Create a venomous shard releasing poison and fear aura periodically. After a short while, the shard will explode and restore some of your health and mana.",
+    "args": [
+     "SpellCategory::summoning",
+     "SpellType::other",
+     "10",
+     "40",
+     "8",
+     "128.0f",
+     "true",
+     "1",
+     "WarlockSpellAttributesCollection[WarlockSpells::CORRUPTION_SHARD]"
+    ]
+   },
+   {
+    "id": "plague",
+    "name": "Plague",
+    "frame": 139,
+    "desc": "Permanent poison. Poison damage period is twice longer. Enemies dealing you damage might get poisoned, as long as the Plague spirit exists. Cast again to disable the effect.",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "5",
+     "25",
+     "2",
+     "8.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::PLAGUE]"
+    ]
+   },
+   {
+    "id": "shadowburst",
+    "name": "Shadow Burst",
+    "frame": 142,
+    "desc": "Materialize several shadow orbs that shatter on impact. When colliding with an enemy, another projectile is created behind.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "15",
+     "20",
+     "6",
+     "180.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::SHADOW_BURST]"
+    ]
+   },
+   {
+    "id": "shadowspear",
+    "name": "Shadow Spear",
+    "frame": 147,
+    "desc": "Create several consecutive shadow spears that follow the target. Only one spear can deal damage and steal some of the enemy's mana in the form of an orb. Counterspelling the mana orb will restore mana to the caster. Anyone but the orb owner will receive twice more mana.",
+    "args": [
+     "SpellCategory::offensive",
+     "SpellType::other",
+     "15",
+     "35",
+     "12",
+     "256.0f",
+     "64.0f",
+     "true",
+     "2",
+     "WarlockSpellAttributesCollection[WarlockSpells::SHADOW_SPEAR]"
+    ]
+   },
+   {
+    "id": "carnage",
+    "name": "Carnage",
+    "frame": 136,
+    "desc": "Reset most of your spell cooldowns. Overcharge to make the next spell you cast have half the charge time and no cooldown.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::healthcost",
+     "2.5",
+     "20",
+     "12",
+     "8.0f",
+     "false",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::CARNAGE]"
+    ]
+   },
+   {
+    "id": "darkritual",
+    "name": "Dark Ritual",
+    "frame": 133,
+    "desc": "Your spells gain lifesteal for a few seconds. You take 10 damage in the end of the effect.",
+    "args": [
+     "SpellCategory::utility",
+     "SpellType::other",
+     "20",
+     "30",
+     "24",
+     "8.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::DARK_RITUAL]"
+    ]
+   },
+   {
+    "id": "demonicpact",
+    "name": "Demonic Pact",
+    "frame": 138,
+    "desc": "Seal the soul of your fallen ally into a demon. They will restore health to you when killed, although not when dispelled. Taking damage improves them!",
+    "args": [
+     "SpellCategory::support",
+     "SpellType::healthcost",
+     "10",
+     "40",
+     "16",
+     "256.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::DEMONIC_PACT]"
+    ]
+   },
+   {
+    "id": "fear",
+    "name": "Fear",
+    "frame": 145,
+    "desc": "Curse an enemy with fear, causing them to run stoplessly",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "5",
+     "8",
+     "4",
+     "360.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::FEAR]"
+    ]
+   },
+   {
+    "id": "silence",
+    "name": "Silence",
+    "frame": 146,
+    "desc": "Silence an enemy, preventing them from casting spells",
+    "args": [
+     "SpellCategory::debuff",
+     "SpellType::other",
+     "15",
+     "20",
+     "14",
+     "360.0f",
+     "true",
+     "0",
+     "WarlockSpellAttributesCollection[WarlockSpells::SILENCE]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "WarlockSpellAttributesCollection[WarlockSpells::EMPTY_SPELL_WARLOCK1]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "WarlockSpellAttributesCollection[WarlockSpells::EMPTY_SPELL_WARLOCK2]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "WarlockSpellAttributesCollection[WarlockSpells::EMPTY_SPELL_WARLOCK3]"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "frame": 0,
+    "desc": "Empty spell.",
+    "args": [
+     "SpellCategory::other",
+     "SpellType::other",
+     "1",
+     "1",
+     "0",
+     "0.0f",
+     "WarlockSpellAttributesCollection[WarlockSpells::EMPTY_SPELL_WARLOCK4]"
+    ]
+   }
+  ]
+ }
+}
