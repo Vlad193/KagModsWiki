@@ -63,6 +63,9 @@ def bodies(b):
          ('<b>Немає ока</b>: довге лікування світлом забирає очі по одному й натомість дає «світловий зір».',
           '<b>Нет глаза</b>: долгое лечение светом забирает глаза по одному и даёт взамен «световое зрение».',
           '<b>No eye</b>: long exposure to restorative light takes the eyes one by one and gives "light vision" instead.'))
+    b.note(('Око можна випалити навмисно: маючи натхнення Through Flame (@books), одягніть собі на слот голови запалений ліхтар.',
+            'Глаз можно выжечь намеренно: имея вдохновение Through Flame (@books), наденьте себе в слот головы зажжённый фонарь.',
+            'You can sear an eye on purpose: with the Through Flame inspiration (@books), put a lit lantern into your own head slot.'))
 
 
 @page('damage', ('Шкода, кров і смерть', 'Урон, кровь и смерть', 'Damage, blood and death'),
@@ -73,7 +76,7 @@ def damage(b):
     b.table((('Звідки удар', 'Откуда удар', 'Direction'), ('Що страждає', 'Что страдает', 'What is hit')),
             ((('Зверху', 'Сверху', 'From above'), ('голова (якщо її немає — тулуб)', 'голова (если её нет — туловище)', 'head (torso if there is none)')),
              (('Знизу', 'Снизу', 'From below'), ('ноги; колючий удар — одна випадкова', 'ноги; колющий удар — одна случайная', 'legs; a piercing hit takes one at random')),
-             (('Збоку, рублячий чи тупий', 'Сбоку, рубящий или тупой', 'From the side, slash or blunt'), ('рука з кращим захистом і тулуб (щит приймає все сам)', 'рука с лучшей защитой и туловище (щит принимает всё сам)', 'the better-protected arm plus the torso (a shield takes it alone)')),
+             (('Збоку, рублячий чи тупий', 'Сбоку, рубящий или тупой', 'From the side, slash or blunt'), ('рука з кращим захистом; якщо на тулубі є захист і в тій руці не щит, шкода ділиться з тулубом', 'рука с лучшей защитой; если на туловище есть защита и в той руке не щит, урон делится с туловищем', 'the better-protected arm; with torso armour and no shield in that hand the damage is split with the torso')),
              (('Збоку, колючий', 'Сбоку, колющий', 'From the side, pierce'), ('тулуб 50%, рука 50%', 'туловище 50%, рука 50%', 'torso 50%, an arm 50%')),
              (('Падіння', 'Падение', 'Fall'), ('ноги', 'ноги', 'legs')),
              (('Вибух', 'Взрыв', 'Explosion'), ('усе, крім голови', 'всё, кроме головы', 'everything but the head'))))
@@ -90,11 +93,11 @@ def damage(b):
          'Times are for the torso; the head doubles them and a limb halves them. Armour never removes a hit entirely: at least 0.125 gets through. '
          'Protection values are on @armour; every hit the armour really blocks wears it, and in the end it breaks.'))
     b.h(('Втрата кінцівки', 'Потеря конечности', 'Losing a limb'))
-    b.p(('На 0 здоров\'я кінцівка з живої плоті перестає слухатися. Щоб відірвати, треба вибити ще: людську руку 6, ногу 4, голову чи тулуб 8. '
+    b.p(('На 0 здоров\'я кінцівка з живої плоті перестає слухатися. Щоб відірвати, треба вибити ще: людську руку 3, ногу 2, голову 3, тулуб 4. '
          'Дерев\'яні, кам\'яні, металеві, золоті й примарні руки та ноги відлітають одразу на нулі. Добитий тулуб — тіло зникає, а з нього випадають цілі кінцівки.',
-         'На 0 здоровья конечность из живой плоти перестаёт слушаться. Чтобы оторвать, нужно выбить ещё: человеческую руку 6, ногу 4, голову или туловище 8. '
+         'На 0 здоровья конечность из живой плоти перестаёт слушаться. Чтобы оторвать, нужно выбить ещё: человеческую руку 3, ногу 2, голову 3, туловище 4. '
          'Деревянные, каменные, металлические, золотые и призрачные руки и ноги отлетают сразу на нуле. Добитое туловище — тело исчезает, из него выпадают целые конечности.',
-         'At 0 health a living limb stops obeying. To tear it off you must deal more: 6 for a human arm, 4 for a leg, 8 for head or torso. '
+         'At 0 health a living limb stops obeying. To tear it off you must deal more: 3 for a human arm, 2 for a leg, 3 for the head, 4 for the torso. '
          'Wooden, stone, metal, gold and wraith arms and legs come off right at zero. A finished torso destroys the body, dropping its intact limbs.'))
     b.h(('Кров і сік', 'Кровь и сок', 'Blood and sap'))
     b.ul(('Колючий удар по живій плоті дає кровотечу «шкода × 4», ріжучий — «× 2», відірвана кінцівка — ще 40.',
@@ -117,11 +120,11 @@ def damage(b):
           '<b>Оглушение.</b> Удар, снявший после брони меньше 1 здоровья, не оглушает; от 1 до 2 — оглушение вдвое короче указанного в таблице.',
           '<b>Stun.</b> A blow that takes less than 1 health after armour does not stun; from 1 to 2 the stun is half what the table says.'),
          ('<b>Температура</b> (голе тіло — 30): нижче 35 живі руки й ноги на 30% повільніші (і лук натягується довше), нижче 10 — удвічі, на 0 заморожені й невразливі, відтаєте по 1 за 5 секунд. '
-          '+10 сорочка, +10 шапка Санти, +10 з ліхтарем, +25 біля топки, +10 під ясним небом удень; −25 у воді, −20 під дощем, −10 під мрякою.',
+          '+10 сорочка (не лахміття), +10 шапка Beanie чи Санти, +10 з ліхтарем, +25 біля топки, +10 під ясним небом удень; −25 у воді, −20 під дощем, −10 під мрякою.',
           '<b>Температура</b> (голое тело — 30): ниже 35 живые руки и ноги на 30% медленнее (и лук натягивается дольше), ниже 10 — вдвое, на 0 заморожены и неуязвимы, оттаиваете по 1 за 5 секунд. '
-          '+10 рубашка, +10 шапка Санты, +10 с фонарём, +25 у топки, +10 под ясным небом днём; −25 в воде, −20 под дождём, −10 под моросью.',
+          '+10 рубашка (не лохмотья), +10 шапка Beanie или Санты, +10 с фонарём, +25 у топки, +10 под ясным небом днём; −25 в воде, −20 под дождём, −10 под моросью.',
           '<b>Temperature</b> (a bare body sits at 30): below 35 living arms and legs are 30% slower (and bows draw slower), below 10 half speed, at 0 you freeze solid and cannot be hurt, thawing 1 per 5 s. '
-          '+10 shirt, +10 Santa hat, +10 lantern, +25 by a hearth, +10 under a clear day sky; −25 in water, −20 in rain, −10 in drizzle.'))
+          '+10 shirt (not rags), +10 Beanie or Santa hat, +10 lantern, +25 by a hearth, +10 under a clear day sky; −25 in water, −20 in rain, −10 in drizzle.'))
     b.h(('Коли настає смерть', 'Когда наступает смерть', 'When death comes'))
     b.ul(('Голова перестала бути живою плоттю або не слухається.', 'Голова перестала быть живой плотью или не слушается.', 'The head stops being usable living flesh.'),
          ('Знищений тулуб.', 'Уничтожено туловище.', 'The torso is destroyed.'),
@@ -197,9 +200,7 @@ def food(b):
     b.ul(('М\'ясо від 80 — поволі гоїться найслабша частина тіла. Лежачи в ліжку з м\'ясом від 60, гоїтесь ще.',
           'Мясо от 80 — понемногу заживает самая слабая часть тела. Лёжа в кровати с мясом от 60, заживаете ещё.',
           'Meat of 80 or more slowly heals your weakest part. Lying in a bed with 60 or more heals more.'),
-         ('Коли м\'яса не менше, ніж крохмалю, воно відновлює кров (до 100); зелень так само відновлює сік дерев\'яним тілам.',
-          'Когда мяса не меньше, чем крахмала, оно восстанавливает кровь (до 100); зелень так же восстанавливает сок деревянным телам.',
-          'When meat is at least as high as starch it restores blood (up to 100); plant food restores sap in wooden bodies the same way.'),
+         ("М'ясо відновлює кров, коли її менше 100 і немає кровотечі (або просто тратиться, якщо його не менше, ніж крохмалю); зелень так само відновлює сік дерев'яним тілам. У холоді травлення швидше.", 'Мясо восстанавливает кровь, когда её меньше 100 и нет кровотечения (или просто тратится, если его не меньше крахмала); зелень так же восстанавливает сок деревянным телам. На холоде пищеварение быстрее.', 'Meat rebuilds blood while it is below 100 and you are not bleeding (and is spent anyway while it is at least as high as starch); greens rebuild sap in wooden bodies the same way. Cold speeds digestion up.'),
          ('Усі три запаси ≤ 20 — голод калічить тулуб і кінцівки.', 'Все три запаса ≤ 20 — голод калечит туловище и конечности.', 'All three at 20 or less: starvation damages torso and limbs.'))
     b.p(('Їсти: візьміть страву в руки й застосуйте закляття <b>Eat</b> {=EatIcon} (є в кожного; поставте на панель або натисніть у меню).',
          'Есть: возьмите блюдо в руки и примените заклинание <b>Eat</b> {=EatIcon} (есть у каждого; поставьте на панель или нажмите в меню).',
@@ -229,3 +230,4 @@ def food(b):
     b.note(('Банки теж годують і напоюють — @jars. Будь-хто може з\'їсти труп, який тримає, кнопкою Consume: це лікує всю плоть і веде до канібалізму.',
             'Банки тоже кормят и поят — @jars. Любой может съесть труп, который держит, кнопкой Consume: это лечит всю плоть и ведёт к каннибализму.',
             'Jars feed you too, see @jars. Anyone can eat a held corpse with "Consume": it heals every flesh part and leads to cannibalism.'))
+    b.note(('Herbs із квітів можна зробити й на столі.', 'Herbs из цветов можно сделать и на столе.', 'Herbs can also be made from flowers at a table.'))

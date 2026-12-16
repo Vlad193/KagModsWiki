@@ -59,7 +59,7 @@ DARK = ('темряви', 'тьмы', 'darkness')
 def soul(b):
     b.figs(('c_wisp', ('Вогник', 'Огонёк', 'Wisp')), ('i_wisp_jar', 'Wisp jar'), ('i_life_oil_jar', 'Life oil'), ('altar_life', ('Вівтар Life', 'Алтарь Life', 'Life altar')))
     b.h(('Як накопичити', 'Как накопить', 'Filling the store'))
-    b.ul(('Жива людина має 20 і сама відновлює по 1 кожні 30 с, але лише до 100 і лише поки ектоплазми не більше, ніж життя.',
+    b.ul(('Жива людина має 20 і сама відновлює по 1 кожні 10 с, але лише до 100 і лише поки ектоплазми не більше, ніж життя.',
           'У живого человека есть 20, и он сам восстанавливает по 1 каждые 30 с, но только до 100 и только пока эктоплазмы не больше, чем жизни.',
           'A living human has 20 and regains 1 every 30 s, only up to 100 and only while ectoplasm does not exceed life.'),
          ('Вище 100 — тільки ззовні: {i_wisp_jar} банка з вогником (+5, але ранить), {i_life_oil_jar} життєва олія (+10). Як зробити — @jars.',
@@ -85,7 +85,7 @@ def soul(b):
         spell('LifeParting', 'Unnerving Parting', need(LIFE, 500), life(40), H, 0, ('Дві великі кулі вгору; всі кулі діляться.', 'Два больших шара вверх; все шары делятся.', 'Two large orbs upward; all orbs split.')),
         spell('FormWisp', 'Form: Wisp', need(LIFE, 550), ('все життя', 'вся жизнь', 'all your life'), I, 1, ('Душа виходить із тіла вогником, яким ви керуєте.', 'Душа выходит из тела огоньком, которым вы управляете.', 'Your soul leaves as a wisp that you control.')),
         spell('LifeGlobe', 'Unnerving Globe', need(LIFE, 600), life(20), H, 0, ('Величезна куля життя.', 'Огромный шар жизни.', 'A huge orb of life.')),
-        spell('SoulInfuse', 'Infuse: Soul', need(LIFE, 650), ('все, крім 1', 'всё, кроме 1', 'all but 1'), V, 5, ('Переселитися в зв\'язане тіло без душі (ваше життя має бути не меншим за його).', 'Переселиться в связанное тело без души (ваша жизнь должна быть не меньше его).', 'Move into a linked soulless body (your life must be at least its own).')),
+        spell('SoulInfuse', 'Infuse: Soul', need(LIFE, 650), ('все, крім 1', 'всё, кроме 1', 'all but 1'), V, 5, ('Переселитися в зв\'язане тіло без душі (вашого життя має бути більше, ніж у нього).', 'Переселиться в связанное тело без души (вашей жизни должно быть больше, чем у него).', 'Move into a linked soulless body (you need more life than it has).')),
         spell('LifeCage', 'Unnerving Cage', need(LIFE, 700), life(100), H, 15, ('Дві великі кулі, які породжують менші.', 'Два больших шара, порождающих меньшие.', 'Two large orbs that keep spawning smaller ones.')),
     ))
     b.note(('Кулі б\'ють ворогів на 0.5 × сила × розмір (8, 16, 32 чи 64). Натиск без заряду не створює нових куль, а керує вже випущеними кулями вашої команди. Ціни взято з коду: описи в грі занижують їх.',
@@ -99,27 +99,28 @@ def soul(b):
 
 @page('spirit', ('Spirit — ектоплазма', 'Spirit — эктоплазма', 'Spirit — ectoplasm'), ('Смерть, привиди, коса', 'Смерть, призраки, коса', 'Death, ghosts, the scythe'))
 def spirit(b):
-    b.figs(('body_soul', ('Привид', 'Призрак', 'Ghost')), ('body_wraith', 'Wraith'), ('i_ectoplasma_jar', 'Ectoplasma'), ('b_memorial_lit', ('Меморіальний камінь', 'Мемориальный камень', 'Memorial stone')))
+    b.figs(('body_soul', ('Привид', 'Призрак', 'Ghost')), ('body_wraith', 'Wraith'), ('i_ectoplasma_jar', 'Ectoplasma'))
     b.h(('Як накопичити', 'Как накопить', 'Filling the store'))
     b.ul(('Смерть перетворює все життя на ектоплазму. Привидом ви вже можете вчити закляття, а потім повернутися в тіло.',
-          'Смерть превращает всю жизнь в эктоплазму. Призраком вы уже можете учить заклинания, а потом вернуться в тело.',
-          'Death turns all your life into ectoplasm. As a ghost you can already learn spells and then go back into a body.'),
-         ('{i_ectoplasma_jar} ectoplasma (+10): зберіть ектоплазму в банку й киньте банку в багаття.',
-          '{i_ectoplasma_jar} ectoplasma (+10): соберите эктоплазму в банку и бросьте банку в костёр.',
-          'Ectoplasma {i_ectoplasma_jar} (+10): bottle ectoplasm, then drop the jar into a campfire.'),
+          'Смерть превращает всю жизнь в эктоплазму. Уже призраком можно учить заклинания, а потом вернуться в тело.',
+          'Death turns all your life into ectoplasm. You can learn spells as a ghost and then return to a body.'),
+         ('{i_ectoplasma_jar} ectoplasma (+10): зберіть ектоплазму в банку й киньте банку в багаття (або переженіть в алхімії, @alchemy).',
+          '{i_ectoplasma_jar} ectoplasma (+10): соберите эктоплазму в банку и бросьте банку в костёр (или перегоните в алхимии, @alchemy).',
+          '{i_ectoplasma_jar} ectoplasma (+10): bottle ectoplasm and throw the jar into a campfire (or distil it, @alchemy).'),
          ('Краплі ектоплазми самі летять до привидів і тих, у кого вже ≥ 50 або є духовний зір. Їх дають лілії й вівтар Death.',
           'Капли эктоплазмы сами летят к призракам и тем, у кого уже ≥ 50 или есть духовное зрение. Их дают лилии и алтарь Death.',
-          'Ectoplasm drops fly to ghosts and to anyone who already has 50 or spirit sight. Lilies and the Death altar shed them.'),
-         ('Запас тане по 1 приблизно кожні 3–10 с лише в привида або тіла без життя; біля меморіального каменя на суші — не тане.',
-          'Запас тает по 1 примерно каждые 3–10 с только у призрака или тела без жизни; у мемориального камня на суше — не тает.',
-          'It drains, about 1 every 3–10 s, only for ghosts and lifeless bodies; near a memorial stone out of water it does not drain.'),
-         ('У живого з ектоплазмою на місці втрачених кінцівок виростають ефірні.', 'У живого с эктоплазмой на месте потерянных конечностей вырастают эфирные.',
-          'A living body holding ectoplasm grows ethereal limbs where its own are missing.'))
+          'Ectoplasm drops drift to ghosts and to anyone with 50+ or spirit sight. Lilies and Death altars make them.'),
+         ('Запас тане лише в привида (2 кожні 3 с) і з примарними кінцівками (1 за кожну, у воді 10). Темрява може покривати частину витрат привида. На нулі привид гине.',
+          'Запас тает только у призрака (2 каждые 3 с) и с призрачными конечностями (1 за каждую, в воде 10). Тьма может покрывать часть расхода призрака. На нуле призрак гибнет.',
+          'The store drains only for a ghost (2 every 3 s) and for wraith limbs (1 each, 10 in water). Darkness can pay part of a ghost\'s cost. At zero the ghost is gone.'),
+         ('У живого з ектоплазмою на місці втрачених кінцівок виростають ефірні.',
+          'У живого с эктоплазмой на месте потерянных конечностей вырастают эфирные.',
+          'A living body with ectoplasm grows ethereal limbs where limbs are missing.'))
     b.h(('Закляття', 'Заклинания', 'Spells'))
     b.table(HEAD, (
-        spell('PossessIcon', 'Ethereal Possession', need(ECTO, 50), '—', I, 1, ('Привид вселяється в тіло за 24 px; з тіла — виходить привидом.', 'Призрак вселяется в тело в 24 px; из тела — выходит призраком.', 'A ghost enters a body within 24 px; from a body you leave as a ghost.')),
+        spell('PossessIcon', 'Ethereal Possession', need(ECTO, 50), '—', I, 1, ('Вийти з тіла привидом (ектоплазма, темрява й природа лишаються з вами). Залишена душа тримає тіло для вас. Привидом — вселитися в нічийне тіло за 3 блоки.', 'Выйти из тела призраком (эктоплазма, тьма и природа остаются с вами). Оставленная душа держит тело для вас. Призраком — вселиться в ничьё тело в 3 блоках.', 'Leave your body as a ghost, keeping ectoplasm, darkness and nature; soul left behind keeps the body yours. As a ghost, enter a free body within 3 tiles.')),
         spell('EtherealSowing', 'Ethereal Sowing', need(ECTO, 100), ecto(10), I, 5, ('Насіння смерті чіпляється до живого й перетворює його життя на ектоплазму.', 'Семя смерти цепляется к живому и превращает его жизнь в эктоплазму.', 'A death seed clings to the living and turns life into ectoplasm.')),
-        spell('DeathlyManifestIcon', 'Ethereal Manifest', need(ECTO, 150), '—', I, 1, ('Ефірні кінцівки стають примарними (твердими); кожна їсть ектоплазму, у воді вдесятеро швидше.', 'Эфирные конечности становятся призрачными (твёрдыми); каждая ест эктоплазму, в воде вдесятеро быстрее.', 'Ethereal limbs turn solid wraith limbs; each drains ectoplasm, ten times faster in water.')),
+        spell('DeathlyManifestIcon', 'Ethereal Manifest', need(ECTO, 150), '—', I, 1, ('Ефірні кінцівки стають примарними (твердими); кожна їсть ектоплазму, у воді вдесятеро швидше. Зламана примарна кінцівка відростає; зламаний тулуб вимикає форму.', 'Эфирные конечности становятся призрачными (твёрдыми); каждая ест эктоплазму, в воде вдесятеро быстрее. Сломанная призрачная конечность отрастает; сломанное туловище отключает форму.', 'Ethereal limbs turn solid wraith limbs; each drains ectoplasm, ten times faster in water.')),
         spell('EtherealIllusion', 'Ethereal Illusion', need(ECTO, 200), ecto(10), I, 0.2, ('Двійник на 10 с; повторний каст міняє вас місцями.', 'Двойник на 10 с; повторный каст меняет вас местами.', 'A double for 10 s; cast again to swap places.')),
         spell('SummonSpirit', 'Summon: Spirit', need(ECTO, 250), ecto(50), V, 15, ('Дух-вартовий біля точки прицілу: дає огляд і висмоктує ектоплазму з чужих.', 'Дух-страж у точки прицела: даёт обзор и высасывает эктоплазму из чужих.', 'A guardian spirit at the aim point: it watches and drains intruders.')),
         spell('DeathlyInfusion', 'Infuse: Ectoplasm', need(ECTO, 300), ecto(50), V, 5, ('Предмет б\'є привидів і лишається з вами в ефірній формі.', 'Предмет бьёт призраков и остаётся с вами в эфирной форме.', 'The item hurts ghosts and stays with you in ghost form.')),
@@ -167,9 +168,9 @@ def blood_page(b):
 def nature_page(b):
     b.figs(('altar_nature', ('Вівтар Nature', 'Алтарь Nature', 'Nature altar')), ('body_wood', ('Дерево', 'Дерево', 'Wood')), ('c_ent', 'Ent'), ('c_slime', 'Slime'))
     b.h(('Ємність', 'Ёмкость', 'Capacity'))
-    b.p(('<code>50 + 50 × дерев\'яні кінцівки + 5 × сік</code>, максимум 1000. Зайве виливається есенцією.',
-         '<code>50 + 50 × деревянные конечности + 5 × сок</code>, максимум 1000. Лишнее выливается эссенцией.',
-         '<code>50 + 50 × wooden limbs + 5 × sap</code>, at most 1000. The excess spills out as essence.'))
+    b.p(('<code>50 + 100 × дерев\'яні кінцівки + 5 × сік</code>, максимум 1000. Зайве виливається есенцією.',
+         '<code>50 + 100 × деревянные конечности + 5 × сок</code>, максимум 1000. Лишнее выливается эссенцией.',
+         '<code>50 + 100 × wooden limbs + 5 × sap</code>, at most 1000. The excess spills out as essence.'))
     b.h(('Перші 10', 'Первые 10', 'The first 10'))
     b.ol(('Зробіть вівтар Nature (нотатка {i_tek_flora} Flora або {i_tek_wood} Wood).', 'Сделайте алтарь Nature (заметка {i_tek_flora} Flora или {i_tek_wood} Wood).', 'Make a Nature altar (with a Flora {i_tek_flora} or Wood {i_tek_wood} note).'),
          ('Посадіть рослини ланцюжком до вівтаря: кожна жива раз на якийсь час пускає есенцію, і вона тече по сусідах у вівтар.',
@@ -182,11 +183,11 @@ def nature_page(b):
             'Поглощение природы реагирует с металлом на вас: доспех изнашивается, снаряжение корродирует или пропадает, металлическая конечность повреждается.',
             'Absorbing nature reacts with metal on you: armour wears, equipment corrodes or vanishes, metal limbs take damage.'))
     b.h(('Сік', 'Сок', 'Sap'))
-    b.p(('Сік (0–100) підіймає ємність і може замінити кров. Дають: {i_flower_bundle} квіти чи {i_herb} трави (+5), {i_dye_jar} барвник (+5), Ent, слайми, Summon: Druid. '
+    b.p(('Сік (0–100) підіймає ємність і може замінити кров. Дають: {i_flower_bundle} квіти (+5), {i_dye_jar} барвник (+5), Ent, слайми, Summon: Druid. '
          'Без крові, з природою та дерев\'яною кінцівкою зелень зі шлунка сама стає соком.',
-         'Сок (0–100) повышает ёмкость и может заменить кровь. Дают: {i_flower_bundle} цветы или {i_herb} травы (+5), {i_dye_jar} краситель (+5), Ent, слаймы, Summon: Druid. '
+         'Сок (0–100) повышает ёмкость и может заменить кровь. Дают: {i_flower_bundle} цветы (+5), {i_dye_jar} краситель (+5), Ent, слаймы, Summon: Druid. '
          'Без крови, с природой и деревянной конечностью зелень из желудка сама становится соком.',
-         'Sap (0–100) raises capacity and can replace blood. Sources: flowers {i_flower_bundle} or herbs {i_herb} (+5), dye {i_dye_jar} (+5), Ents, slimes, Summon: Druid. '
+         'Sap (0–100) raises capacity and can replace blood. Sources: flowers {i_flower_bundle} (+5), dye {i_dye_jar} (+5), Ents, slimes, Summon: Druid. '
          'With no blood, some nature and a wooden limb, plant food in your stomach turns into sap by itself.'))
     b.warn(('Сік і кров отруюють одне одного: щосекунди −1 і −1, кожна п\'ята пара ранить тулуб.', 'Сок и кровь отравляют друг друга: каждую секунду −1 и −1, каждая пятая пара ранит туловище.',
             'Sap and blood poison each other: −1 of each every second, and every fifth pair hurts your torso.'))
@@ -234,9 +235,9 @@ def heat_page(b):
     b.p(('Тіло саме тягнеться до своєї «норми»: 30 + одяг, випалені очі, шрами від опіків, погода й оберіг Heat. Чим далі від норми, тим швидше змінюється температура.',
          'Тело само тянется к своей «норме»: 30 + одежда, выжженные глаза, следы ожогов, погода и оберег Heat. Чем дальше от нормы, тем быстрее меняется температура.',
          'A body drifts towards its own norm: 30 plus clothing, seared eyes, burn damage, weather and a Heat ward. The further off, the faster it moves.'))
-    b.warn(('У спеку (@nights) вдень +50 і ще +20 під сонцем: у сорочці це вже понад 100, і тіло горить. Сидіть під дахом або вдягніть Eastern Hat {i_eastern_hat} (−10 на сонці).',
-            'В жару (@nights) днём +50 и ещё +20 на солнце: в рубашке это уже больше 100, и тело горит. Сидите под крышей или наденьте Eastern Hat {i_eastern_hat} (−10 на солнце).',
-            'In a heat wave (@nights) days add +50 and another +20 in the sun: with a shirt that is over 100 and you burn. Stay under a roof or wear an Eastern Hat {i_eastern_hat} (−10 in the sun).'))
+    b.warn(('У спеку (@nights) вдень +50 і ще +20 під сонцем: у сорочці це 110, і тіло горить. Сидіть під дахом або вдягніть капелюх: Western Hat {i_western_hat} знімає 20 на сонці, Eastern Hat {i_eastern_hat} — 10.',
+            'В жару (@nights) днём +50 и ещё +20 на солнце: в рубашке это 110, и тело горит. Сидите под крышей или наденьте шляпу: Western Hat {i_western_hat} снимает 20 на солнце, Eastern Hat {i_eastern_hat} — 10.',
+            'In a heat wave (@nights) days add +50 and another +20 in the sun: with a shirt that is 110 and you burn. Stay under a roof or wear a hat: the Western Hat {i_western_hat} takes 20 off in the sun, the Eastern Hat {i_eastern_hat} 10.'))
 
 
 @page('light', ('Light — світло', 'Light — свет', 'Light — light'), ('Зцілення, маяки, золота істота', 'Исцеление, маяки, золотое существо', 'Healing, beacons, the golden being'))
@@ -246,8 +247,12 @@ def light_page(b):
     b.ol(('Зробіть вівтар Light: золотий злиток {i_gold_bar} або нотатка {i_tek_gold} Gold. Над ним з\'явиться куля.',
           'Сделайте алтарь Light: золотой слиток {i_gold_bar} или заметка {i_tek_gold} Gold. Над ним появится шар.',
           'Make a Light altar with a gold bar {i_gold_bar} or a Gold note {i_tek_gold}. An orb appears above it.'),
-         ('Куля набирає 2 одиниці світла за секунду вдень під відкритим небом.', 'Шар набирает 2 единицы света в секунду днём под открытым небом.', 'The orb gains 2 light a second in daytime under open sky.'),
-         ('Стійте поруч (48 px): отримуєте 1 за секунду. Понад 50 — з\'являється здатність до світла.', 'Стойте рядом (48 px): получаете 1 в секунду. Свыше 50 — появляется способность к свету.', 'Stand close (48 px) for 1 a second. Past 50 you gain the light ability.'))
+         ('Удень під відкритим небом куля набирає 2 світла за секунду без золота й до 10, коли наповнена золотом.',
+          'Днём под открытым небом шар набирает 2 света в секунду без золота и до 10, когда наполнен золотом.',
+          'By day under open sky the orb gains 2 light a second with no gold, up to 10 when full of gold.'),
+         ('Стійте поруч (48 px): отримуєте 1 за секунду (з золотом до 5). Понад 50 — з\'являється здатність до світла.',
+          'Стойте рядом (48 px): получаете 1 в секунду (с золотом до 5). Больше 50 — появляется способность к свету.',
+          'Stand close (48 px) to take 1 a second (up to 5 with gold). Above 50 you gain the light ability.'))
     b.note(('Доки не набрали 100, світло вивітрюється по 1 за 5 с. Світло саме витрачається, щоб вичищати з тіла темряву, зайву кров і ектоплазму.',
             'Пока не набрали 100, свет выветривается по 1 за 5 с. Свет сам тратится, вычищая из тела тьму, лишнюю кровь и эктоплазму.',
             'Below your first 100 the light seeps away, 1 every 5 s. Light also spends itself cleansing darkness, excess blood and ectoplasm from you.'))
@@ -256,7 +261,7 @@ def light_page(b):
         spell('LightBeam', 'Light Beam', ('> 50 і є Beacon', '> 50 и есть Beacon', '> 50 with Beacon'), light_(1), H, 0.3, ('Промінь уздовж прицілу: лікує; у кулю вівтаря — заряджає її.', 'Луч вдоль прицела: лечит; в шар алтаря — заряжает его.', 'A restoring beam; aimed at the altar orb it charges it.')),
         spell('LightHeal', 'Bright Restoration', need(LIG, 101), light_(50), H, 0, ('Зцілення 4 × сила; шкодить тим, у кого багато крові чи темряви.', 'Исцеление 4 × сила; вредит тем, у кого много крови или тьмы.', 'Restores 4 × power; harms those full of blood or darkness.')),
         spell('LightInfuse', 'Infuse: Light', need(LIG, 151), light_(100), V, 5, ('Золото злітає; зброя замість шкоди лікує.', 'Золото взлетает; оружие вместо урона лечит.', 'Gold floats; a weapon restores instead of harming.')),
-        spell('LightRecall', 'Heavensward', need(LIG, 201), light_(100), I, 1, ('Екстрений переліт до вівтаря чи золота.', 'Экстренный перелёт к алтарю или золоту.', 'Emergency recall to an altar or gold.')),
+        spell('LightRecall', 'Heavensward', need(LIG, 201), light_(100), I, 1, ('Переліт до найближчого вівтаря Light (золота істота — до кулі).', 'Перелёт к ближайшему алтарю Light (золотое существо — к шару).', 'Recall to the nearest Light altar (the golden being: to its orb).')),
         spell('LightWisp', 'Summon: Seeker', need(LIG, 251), light_(100), I, 60, ('Вогник світла летить на найближче зло.', 'Огонёк света летит на ближайшее зло.', 'A light wisp that hunts the nearest evil.')),
         spell('LightInvis', 'Plain Sight', need(LIG, 301), ('5 за с', '5 в с', '5 per s'), T, 10, ('Невидимість, доки є світло.', 'Невидимость, пока есть свет.', 'Invisibility for as long as the light lasts.')),
         spell('LightRedeem', 'Dim Redemption', need(LIG, 351), light_(100), H, 60, ('Ореол шукає привида або примарне тіло й відпускає дух; гравець без життів отримує одне.', 'Ореол ищет призрака или призрачное тело и отпускает дух; игрок без жизней получает одну.', 'A halo seeks a ghost or a spectral body and releases the spirit; a player with no lives gets one.')),
@@ -265,9 +270,9 @@ def light_page(b):
          'Только золотое существо (@beings) может <b>Summon: Golden Fish</b> {=LightFishy} (свыше 300 света, 100 за раз). Касание этой рыбки превращает всю плоть человека в золото.',
          'Only the golden being (@beings) can <b>Summon: Golden Fish</b> {=LightFishy} (over 300 light, 100 a cast). Its touch turns all of a human\'s flesh to gold.'))
     b.h(('Промінь проти нічних створінь', 'Луч против ночных созданий', 'The beam against night creatures'))
-    b.p(('Light Beam {=LightBeam} шкодить кажанам {c_bat}, темному стовпу {c_dark_pillar} і злим привидам {c_evil_ghost} — привидів інакше не вбити. Так само діє промінь золотої істоти.',
-         'Light Beam {=LightBeam} ранит летучих мышей {c_bat}, тёмный столб {c_dark_pillar} и злых призраков {c_evil_ghost} — призраков иначе не убить. Так же действует луч золотого существа.',
-         'Light Beam {=LightBeam} hurts bats {c_bat}, the dark pillar {c_dark_pillar} and evil ghosts {c_evil_ghost}, which nothing else can kill. The golden being\'s beam does the same.'))
+    b.p(('Light Beam {=LightBeam} шкодить кажанам {c_bat}, темному стовпу {c_dark_pillar} і злим привидам {c_evil_ghost} — привидів інакше не вбити. Промінь також потроху палить тіньові кінцівки людей, а тіньову голову після двох хвилин без світла оглушує на 7 с. Так само діє промінь золотої істоти.',
+         'Light Beam {=LightBeam} ранит летучих мышей {c_bat}, тёмный столб {c_dark_pillar} и злых призраков {c_evil_ghost} — призраков иначе не убить. Луч также понемногу жжёт теневые конечности людей, а теневую голову после двух минут без света оглушает на 7 с. Так же действует луч золотого существа.',
+         'Light Beam {=LightBeam} hurts bats {c_bat}, the dark pillar {c_dark_pillar} and evil ghosts {c_evil_ghost}, which nothing else can kill. It also slowly burns shadow limbs and stuns a shadow head for 7 s if it has not seen such light for two minutes. The golden being\'s beam does the same.'))
     b.p(('Gold Staff {i_gold_staff} кастує промінь без вивчення, а вдень під небом (чи без задньої стіни) — безкоштовно.',
          'Gold Staff {i_gold_staff} колдует луч без изучения, а днём под небом (или без задней стены) — бесплатно.',
          'A Gold Staff {i_gold_staff} casts the beam without learning it, and for free by day under open sky (or with no back wall).'))

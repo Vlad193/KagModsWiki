@@ -2,21 +2,18 @@
       ('Карти й час', 'Карты и время', 'Maps and time'))
 def world(b):
     b.h(('Ротація', 'Ротация', 'Rotation'))
-    b.table((('Карта', 'Карта', 'Map'), ('Руїни', 'Руины', 'Ruins'), ('Меморіальні камені', 'Мемориальные камни', 'Memorial stones')), (
-        (('Згенерована (600×150, печери й руїни стін)', 'Сгенерированная (600×150, пещеры и остатки стен)', 'Generated (600×150, caves and wall ruins)'), 0, 0),
-        ('Clambering Isles', 3, 1), ('Ancient Secrets', 11, 1), ('Old Tower', 5, 1), ('New World', 3, 3), ('TFlippy Barrens', 1, 1),
-    ))
-    b.p(('Згенерована карта трапляється через раз. Після кінця раунду 30 с триває голосування за одну з трьох карт.',
-         'Сгенерированная карта выпадает через раз. После конца раунда 30 с идёт голосование за одну из трёх карт.',
-         'The generated map comes up every other time. When a round ends there is a 30 s vote between three maps.'))
-    b.note(('Перемоги в режимі немає: раунд закінчують голосуванням «Next Map» (не частіше ніж раз на 30 хвилин) або адмін.',
-            'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 30 минут) или админ.',
-            'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 30 minutes) or by an admin.'))
+    b.p(('Карта щоразу нова: згенерована 600×150 з печерами, залишками стін, лісами, водою й грибними печерами. Готових карт у ротації немає.',
+         'Карта каждый раз новая: сгенерированная 600×150 с пещерами, остатками стен, лесами, водой и грибными пещерами. Готовых карт в ротации нет.',
+         'The map is new every time: a generated 600×150 world with caves, wall ruins, forests, water and mushroom caverns. There are no hand-made maps in the rotation.'))
+    b.p(('Гравці з\'являються на випадковій безпечній землі.', 'Игроки появляются на случайной безопасной земле.', 'Players spawn on random safe ground.'))
+    b.note(('Перемоги в режимі немає: раунд закінчують голосуванням «Next Map» (не частіше ніж раз на 30 хвилин; генерується нова карта) або адмін.',
+            'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 30 минут; генерируется новая карта) или админ.',
+            'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 30 minutes; a new map is generated) or by an admin.'))
     b.h(('Доба', 'Сутки', 'Day cycle'))
-    b.ul(('Доба триває 12 хвилин: ігрова година — пів хвилини. Старт раунду — полудень, годинник у кутку.',
-          'Сутки длятся 12 минут: игровой час — полминуты. Старт раунда — полдень, часы в углу.',
-          'A day lasts 12 minutes, half a minute per game hour. Rounds start at noon; the clock is in the corner.'),
-         ('Ніч 21:00–05:00 (4 хвилини), щоразу з подією (@nights). Світло Light-вівтаря набирається лише вдень.', 'Ночь 21:00–05:00 (4 минуты), каждый раз с событием (@nights). Свет Light-алтаря копится только днём.', 'Night runs 21:00–05:00 (4 minutes) and always brings an event (@nights). The Light altar only charges by day.'))
+    b.ul(('Доба триває 15 хвилин: ігрова година — 37.5 с. Старт раунду — світанок (05:00), годинник у кутку.',
+          'Сутки длятся 15 минут: игровой час — 37.5 с. Старт раунда — рассвет (05:00), часы в углу.',
+          'A day lasts 15 minutes, 37.5 s per game hour. Rounds start at dawn (05:00); the clock is in the corner.'),
+         ('Ніч 21:00–05:00 (5 хвилин), щоразу з подією (@nights). Світло Light-вівтаря набирається лише вдень.', 'Ночь 21:00–05:00 (5 минут), каждый раз с событием (@nights). Свет Light-алтаря копится только днём.', 'Night runs 21:00–05:00 (5 minutes) and always brings an event (@nights). The Light altar only charges by day.'))
     b.h(('Погода й природа', 'Погода и природа', 'Weather and nature'))
     b.p(('Щоранку гра кидає погоду (якщо не триває погода нічної події):', 'Каждое утро игра бросает погоду (если не идёт погода ночного события):', 'Each dawn the weather is rolled, unless a night event\'s weather is still running:'))
     b.table((('Погода', 'Погода', 'Weather'), ('Шанс', 'Шанс', 'Chance'), ('Тепло під небом', 'Тепло под небом', 'Warmth under open sky'), ('Заростання', 'Зарастание', 'Plant growth')), (
@@ -31,17 +28,20 @@ def world(b):
     b.ul(('Біля води земля заростає травою, кущами, деревами й квітами; без води — пересихає.', 'У воды земля зарастает травой, кустами, деревьями и цветами; без воды — пересыхает.',
           'Land near water overgrows with grass, bushes, trees and flowers; without water it dries out.'),
          ('Кури та бізон з\'являються знову, коли їх мало.', 'Куры и бизон появляются снова, когда их мало.', 'Chickens and a bison respawn when they run low.'))
+    b.note(('Раз на 15 хвилин гра прибирає речі, що лежать покинуті понад 30 хвилин. Цінне складайте в скрині й на полиці.',
+            'Раз в 15 минут игра убирает вещи, брошенные больше 30 минут назад. Ценное складывайте в сундуки и на полки.',
+            'Every 15 minutes the game removes items left lying for over 30 minutes. Keep valuables in chests and on shelves.'))
 
 
-@page('nights', ('Нічні події', 'Ночные события', 'Night events'), ('Шість напастей і як їх пережити', 'Шесть напастей и как их пережить', 'Six disasters and how to survive them'),
+@page('nights', ('Нічні події', 'Ночные события', 'Night events'), ('Сім напастей і як їх пережити', 'Семь напастей и как их пережить', 'Seven disasters and how to survive them'),
       ('Ночі', 'Ночи', 'Nights'))
 def nights(b):
-    b.p(('О 21:00 гра обирає одну з шести подій (усі рівноймовірні) і пише про неї в чат. Першої ночі раунду — лише кажани або орда. «День» нижче — номер доби від старту раунду (нова кожні 12 хвилин, опівдні).',
-         'В 21:00 игра выбирает одно из шести событий (все равновероятны) и пишет о нём в чат. В первую ночь раунда — только летучие мыши или орда. «День» ниже — номер суток от старта раунда (новые каждые 12 минут, в полдень).',
-         'At 21:00 one of six events is picked (equal odds) and announced in chat. The first night of a round brings only bats or the horde. "Day" below is the day number of the round (a new one every 12 minutes, at noon).'))
+    b.p(('О 21:00 гра обирає одну з семи подій (рівні шанси) і пише про неї в чат. Першої ночі раунду — лише кажани або орда. «День» нижче — номер доби від старту раунду (нова кожні 15 хвилин, на світанку).',
+         'В 21:00 игра выбирает одно из семи событий (равные шансы) и пишет о нём в чат. В первую ночь раунда — только летучие мыши или орда. «День» ниже — номер суток от старта раунда (новые каждые 15 минут, на рассвете).',
+         'At 21:00 one of seven events is picked (equal odds) and announced in chat. The first night of a round brings only bats or the horde. "Day" below is the day number of the round (a new one every 15 minutes, at dawn).'))
     b.table((('Повідомлення в чаті', 'Сообщение в чате', 'Chat message'), ('Подія', 'Событие', 'Event'), ('Що відбувається', 'Что происходит', 'What happens'), ('Як пережити', 'Как пережить', 'How to cope')), (
         ('<i>Tis a terrible day for rain...</i>', ('{c_bat} Кривавий дощ', '{c_bat} Кровавый дождь', '{c_bat} Blood rain'),
-         ('Дощ до наступної ночі. Одразу «гравці × день» кажанів, далі по одному щосекунди до ранку.', 'Дождь до следующей ночи. Сразу «игроки × день» мышей, затем по одной каждую секунду до утра.', 'Rain until the next nightfall. "Players × day" bats at once, then one a second until morning.'),
+         ('Дощ до наступної ночі. Одразу «гравці × день» кажанів, далі по одному кожні 5 с до ранку.', 'Дождь до следующей ночи. Сразу «игроки × день» мышей, затем по одной каждые 5 с до утра.', 'Rain until the next nightfall. "Players × day" bats at once, then one every 5 s until morning.'),
          ('Дах над головою; бити, поки зграя мала.', 'Крыша над головой; бить, пока стая мала.', 'Get a roof; kill them while the flock is small.')),
         ('<i>Those are terribly big storm clouds...</i>', ('Повінь', 'Потоп', 'Flood'),
          ('Шторм до наступної ночі: низини поступово заливає, вітер притискає вниз усіх під небом. Вода сходить на світанку після шторму.', 'Шторм до следующей ночи: низины постепенно заливает, ветер прижимает вниз всех под небом. Вода уходит на рассвете после шторма.', 'A storm until the next nightfall: lowlands slowly flood and the wind drags down anyone under the sky. The water drains at the dawn after the storm.'),
@@ -50,25 +50,30 @@ def nights(b):
          ('«Спокійна ніч» — пастка: на світанку біля гравців встають кам\'яні велетні.', '«Спокойная ночь» — ловушка: на рассвете рядом с игроками встают каменные великаны.', 'The "calm night" is a trap: at dawn stone giants rise near the players.'),
          ('Зустрічайте разом і бийте голову й ядро.', 'Встречайте вместе и бейте голову и ядро.', 'Stand together and break the head and core.')),
         ('<i>The undead are restless...</i>', ('{body_zombie} Орда', '{body_zombie} Орда', '{body_zombie} Horde'),
-         ('1 орда + ще по одній на кожних 5 гравців (неповна п\'ятірка теж). У кожній 3 зомбі першого дня, 6 — другого, далі 9.', '1 орда + ещё по одной на каждых 5 игроков (неполная пятёрка тоже). В каждой 3 зомби в первый день, 6 — во второй, дальше 9.', 'One horde plus one per started group of 5 players. Each has 3 zombies on day 1, 6 on day 2, then 9.'),
+         ('1 орда + ще по одній на кожних 5 гравців (неповна п\'ятірка теж). У кожній 3 зомбі першого дня, 6 — другого й так далі, до 30.', '1 орда + ещё по одной на каждых 5 игроков (неполная пятёрка тоже). В каждой 3 зомби в первый день, 6 — во второй и так далее, до 30.', 'One horde plus one per started group of 5 players. Each has 3 zombies on day 1, 6 on day 2, and so on up to 30.'),
          ('Стіни й двері; тримайтесь далі від кущів і дерев, звідки вони лізуть.', 'Стены и двери; держитесь подальше от кустов и деревьев, откуда они лезут.', 'Walls and doors; keep away from the bushes and trees they rise from.')),
         ('<i>This night seems to be unusually dark...</i>', ('{p_dark} Темрява', '{p_dark} Тьма', '{p_dark} Darkness'),
          ('Приблизно половина запалених ліхтарів гасне; подалі від гравців з-під землі встає темний стовп.', 'Примерно половина горящих фонарей гаснет; подальше от игроков из-под земли встаёт тёмный столб.', 'About half of the lit lanterns go out and a dark pillar erupts far from the players.'),
          ('Знайдіть і зруйнуйте стовп.', 'Найдите и разрушьте столб.', 'Find the pillar and destroy it.')),
+        ('<i>The crown needs more gold for the Project.</i>', ('{c_air_castle} Корона', '{c_air_castle} Корона', '{c_air_castle} The Crown'),
+         ('Уночі — «It\'s a calm night...», а на світанку прилітає повітряний замок по ваше золото.', 'Ночью — «It\'s a calm night...», а на рассвете прилетает воздушный замок за вашим золотом.', 'The night says "It\'s a calm night...", and at dawn an air castle arrives for your gold.'),
+         ('Віддайте золото або готуйтесь до бою: @crown.', 'Отдайте золото или готовьтесь к бою: @crown.', 'Give up the gold or be ready to fight: @crown.')),
         ('<i>Tonight feels uncomfortably hot...</i>', ('{b_stickfire} Спека', '{b_stickfire} Жара', '{b_stickfire} Heat wave'),
          ('Дві доби спеки: вдень сонце підпалює дерев\'яні блоки під небом і перегріває тіла.', 'Двое суток жары: днём солнце поджигает деревянные блоки под небом и перегревает тела.', 'Two days of heat: by day the sun sets exposed wooden blocks alight and overheats bodies.'),
          ('Кам\'яний дах; @heat.', 'Каменная крыша; @heat.', 'A stone roof; see @heat.')),
     ))
-    b.note(('Якщо ще триває погода попередньої події, нова подія її не змінює.', 'Если ещё идёт погода прошлого события, новое событие её не меняет.', 'While an earlier event\'s weather is still running, a new event does not change it.'))
+    b.note(('Поки триває погода попередньої події (дощ, шторм, спека), нова подія обирається лише з тих, що погоду не міняють: елементалі, орда, темрява, Корона.',
+            'Пока идёт погода прошлого события (дождь, шторм, жара), новое выбирается только из не меняющих погоду: элементали, орда, тьма, Корона.',
+            'While an earlier event\'s weather lasts (rain, storm, heat), only events that leave the weather alone can happen: elementals, horde, darkness, the Crown.'))
 
     b.h(('Криваві кажани', 'Кровавые летучие мыши', 'Blood bats'))
     b.figs(('c_bat', ('Кажан', 'Летучая мышь', 'Bat')))
     b.ul(('2 здоров\'я. Укус — 1 ріжучої шкоди (кровотеча).', '2 здоровья. Укус — 1 режущего урона (кровотечение).', '2 health. A bite does 1 slashing damage and draws blood.'),
          ('Полюють на людей із плоттю чи кров\'ю, курей і бізона.', 'Охотятся на людей с плотью или кровью, кур и бизона.', 'They hunt people with flesh or blood, chickens and the bison.'),
-         ('Вночі кидаються в атаку, коли поруч зібралося «10 × день» кажанів, і відступають, коли лишилася п\'ята частина зграї. Удень атакують завжди.',
-          'Ночью бросаются в атаку, когда рядом собралось «10 × день» мышей, и отступают, когда осталась пятая часть стаи. Днём атакуют всегда.',
-          'At night they attack once "10 × day" bats have gathered and give up when a fifth of the flock is left. By day they always attack.'),
-         ('Вдаряючись об блоки, поволі їх прогризають (не частіше ніж раз на 5 с кожен).', 'Ударяясь о блоки, понемногу их разрушают (не чаще раза в 5 с каждая).', 'Bumping into blocks, they slowly break them (at most once every 5 s each).'),
+         ('Вночі кидаються в атаку, коли поруч зібралося кажанів не менше за номер дня (мінімум 5), і відступають, коли лишилася п\'ята частина зграї. Удень атакують завжди.',
+          'Ночью бросаются в атаку, когда рядом собралось мышей не меньше номера дня (минимум 5), и отступают, когда осталась пятая часть стаи. Днём атакуют всегда.',
+          'At night they attack once at least as many bats as the day number (minimum 5) have gathered and give up when a fifth of the flock is left. By day they always attack.'),
+         ('Вдаряючись об блоки, поволі їх прогризають (не частіше ніж раз на 15 с кожен).', 'Ударяясь о блоки, понемногу их разрушают (не чаще раза в 15 с каждая).', 'Bumping into blocks, they slowly break them (at most once every 15 s each).'),
          ('На денному світлі гинуть приблизно за 4 хвилини. Швидше — меч чи Light Beam.', 'На дневном свету гибнут примерно за 4 минуты. Быстрее — меч или Light Beam.', 'Daylight kills them in about 4 minutes; a sword or Light Beam is quicker.'))
 
     b.h(('Кам\'яний елементаль', 'Каменный элементаль', 'Stone elemental'))
@@ -95,6 +100,9 @@ def nights(b):
          ('Відсталі під природним ґрунтом «прокопуються» й виринають біля орди.', 'Отставшие под природным грунтом «прокапываются» и выныривают у орды.', 'Stragglers under natural ground dig through and surface with the horde.'),
          ('Удар зомбі вночі — 2, удень — 0.5. Тримаючи атаку вночі, вони лізуть по задній стіні.', 'Удар зомби ночью — 2, днём — 0.5. Удерживая атаку ночью, они лезут по задней стене.', 'A zombie hit does 2 at night, 0.5 by day. While attacking at night they can climb back walls.'),
          ('Орда загризає бізона й акул, повз яких проходить.', 'Орда загрызает бизона и акул, мимо которых идёт.', 'The horde also tears apart bison and sharks it passes.'))
+    b.note(('Зомбі орди першими днями гнилі: кінцівки ледь тримаються, інколи без руки. З 10-го дня виходять цілими.',
+            'Зомби орды в первые дни гнилые: конечности еле держатся, иногда без руки. С 10-го дня выходят целыми.',
+            'Early horde zombies are rotten: limbs barely hang on and an arm may be missing. From day 10 they rise whole.'))
 
     b.h(('Темний стовп', 'Тёмный столб', 'Dark pillar'))
     b.figs(('c_dark_pillar', ('Стовп', 'Столб', 'Pillar')), ('body_shadow', ('Мисливець', 'Охотник', 'Hunter')), ('i_dark_sword', 'Dark Sword'))
@@ -108,6 +116,33 @@ def nights(b):
           'Every 3 minutes it sends a party (up to the day number) after random players. Hunters pass through walls.'),
          ('Вдарите по стовпу — усі мисливці за 40 блоків кинуться на вас.', 'Ударите по столбу — все охотники в 40 блоках бросятся на вас.', 'Strike the pillar and every hunter within 40 tiles comes for you.'),
          ('Загиблий мисливець кидає <b>Dark Sword</b> {i_dark_sword} — готовий темний меч.', 'Погибший охотник роняет <b>Dark Sword</b> {i_dark_sword} — готовый тёмный меч.', 'A slain hunter drops a ready <b>Dark Sword</b> {i_dark_sword}.'))
+@page('crown', ('Повітряний замок Корони', 'Воздушный замок Короны', 'The Crown\'s air castle'), ('Збирачі золота з неба: як відкупитися чи перемогти', 'Сборщики золота с неба: как откупиться или победить', 'Gold collectors from the sky: pay them or beat them'),
+      ('Корона', 'Корона', 'The Crown'))
+def crown(b):
+    b.figs(('c_air_castle', ('Замок', 'Замок', 'Air castle')), ('i_gold_warhammer', ('Паладин', 'Паладин', 'Paladin')), ('i_gold_staff', ('Жрець', 'Жрец', 'Priest')), ('i_bow', ('Лучник', 'Лучник', 'Archer')))
+    b.p(('Подія «The crown needs more gold for the Project» (@nights). На світанку замок з\'являється біля лівого краю карти, летить праворуч і зупиняється над спорудами.',
+         'Событие «The crown needs more gold for the Project» (@nights). На рассвете замок появляется у левого края карты, летит вправо и останавливается над постройками.',
+         'The "The crown needs more gold for the Project" event (@nights). At dawn the castle appears at the left edge, flies right and stops above buildings.'))
+    b.table((('Екіпаж', 'Экипаж', 'Crew'), ('Скільки', 'Сколько', 'Count'), ('Спорядження', 'Снаряжение', 'Gear')), (
+        (('Лучники', 'Лучники', 'Archers'), '4', '{i_bow} {i_gold_armour} + 30 {i_mat_arrows}'),
+        (('Жерці', 'Жрецы', 'Priests'), '2', '{i_gold_staff} {i_cloth_shirt} {i_eastern_hat}'),
+        (('Паладини', 'Паладины', 'Paladins'), '3', '{i_gold_warhammer} {i_gold_armour} {i_metal_hat}'),
+    ))
+    b.p(('Усі володіють світлом: лікують і палять променем, а бар\'єром гасять перший удар і ще 2 с шкоди.',
+         'Все владеют светом: лечат и жгут лучом, а барьером гасят первый удар и ещё 2 с урона.',
+         'All of them wield light: they heal and sear with the beam, and a barrier swallows the first hit and 2 s more.'))
+    b.h(('Як відбувається побір', 'Как проходит сбор', 'How the collection goes'))
+    b.ol(('Паладин спускається й каже «Bring me your gold, all of it.» У вас 60 секунд.', 'Паладин спускается и говорит «Bring me your gold, all of it.» У вас 60 секунд.', 'A paladin lands and says "Bring me your gold, all of it." You have 60 seconds.'),
+         ('Золото (злитки, руду, шматки) покладіть поряд: він забирає його сам у межах 20 блоків від зупинки.', 'Золото (слитки, руду, куски) положите рядом: он забирает его сам в пределах 20 блоков от остановки.', 'Leave gold (bars, ore, chunks) out: within 20 tiles of the stop the collector takes it.'),
+         ('Коли час вийшов, він шукає золото сам, а з тим, хто несе його при собі, б\'ється («I warned you.»).', 'Когда время вышло, он ищет золото сам, а с тем, кто несёт его при себе, дерётся («I warned you.»).', 'When time runs out he goes looking, and attacks whoever carries gold ("I warned you.").'),
+         ('Замок летить до наступної споруди, а біля правого краю карти зникає разом із зібраним.', 'Замок летит к следующей постройке, а у правого края карты исчезает вместе с собранным.', 'The castle moves on, and at the right edge of the map it leaves with everything.'))
+    b.h(('Якщо воювати', 'Если воевать', 'If you fight'))
+    b.ul(('Напад на екіпаж — вони б\'ються у відповідь; удар по замку піднімає тривогу на всіх поруч.', 'Нападение на экипаж — они отвечают; удар по замку поднимает тревогу на всех рядом.', 'Attack a crew member and they fight back; hit the castle and everyone nearby is a target.'),
+         ('Убили когось із них — ви поза законом: наступні замки самі полюватимуть на вас.', 'Убили кого-то из них — вы вне закона: следующие замки будут сами охотиться на вас.', 'Kill one of them and you are an outlaw: later castles hunt you on sight.'),
+         ('Замок має 120 здоров\'я. Якщо його збити, жерці зникають, а решта лишається на землі; з полеглих випадають спорядження, стріли й зібране золото.', 'У замка 120 здоровья. Если его сбить, жрецы исчезают, а остальные остаются на земле; с павших выпадают снаряжение, стрелы и собранное золото.', 'The castle has 120 health. Shoot it down and the priests vanish while the rest are stranded; the fallen drop their gear, arrows and collected gold.'),
+         ('Без лучників і паладинів замок відлітає.', 'Без лучников и паладинов замок улетает.', 'With no archers or paladins left the castle flies off.'))
+
+
 @page('plants', ('Рослини та дерева', 'Растения и деревья', 'Plants and trees'), ('Що росте і навіщо', 'Что растёт и зачем', 'What grows and why'),
       ('Рослини', 'Растения', 'Plants'))
 def plants(b):
@@ -121,9 +156,15 @@ def plants(b):
         (('Ягідна лоза', 'Ягодная лоза', 'Berry vine'), '{i_berry} Berry'),
         (('Гриби Denshy, Joomsh, Fizshrum', 'Грибы Denshy, Joomsh, Fizshrum', 'Denshy, Joomsh and Fizshrum mushrooms'), ('{i_denshy} {i_joomsh} їжа; ростуть у печерах, до 30 на карті', '{i_denshy} {i_joomsh} еда; растут в пещерах, до 30 на карте', 'food {i_denshy} {i_joomsh}; grow in caves, up to 30 per map')),
     ))
+    b.warn(('Дерево життя одне на карту. Воно прив\'язує людей у межах 96 px і тягне з них по 1 життя за секунду, доки не набере 500. Life Flow дозволяє тягнути назад (@soul).',
+            'Дерево жизни одно на карту. Оно привязывает людей в пределах 96 px и тянет из них по 1 жизни в секунду, пока не наберёт 500. Life Flow позволяет тянуть обратно (@soul).',
+            'There is one Life Tree per map. It binds people within 96 px and drains 1 life a second from them until it holds 500. Life Flow lets you pull it back (@soul).'))
     b.p(('Живі рослини час від часу пускають <b>есенцію природи</b> — її видно лише з природним зором. Вона тече по ланцюжку рослин у вівтар Nature (@nature).',
          'Живые растения время от времени выпускают <b>эссенцию природы</b> — её видно лишь природным зрением. Она течёт по цепочке растений в алтарь Nature (@nature).',
          'Living plants release <b>nature essence</b> now and then, visible only with nature sight. It flows along a chain of plants into a Nature altar (@nature).'))
+    b.p(('Насіння падає з дерев. Насіння колосся, квітів і кущів та спори грибів робить кухонний модуль Seedmaker (@build).',
+         'Семена падают с деревьев. Семена колосьев, цветов и кустов и споры грибов делает кухонный модуль Seedmaker (@build).',
+         'Trees drop seeds. Seeds of grain, flowers and bushes, and mushroom spores, come from the kitchen Seedmaker (@build).'))
 
 
 @page('animals', ('Тварини', 'Животные', 'Animals'), ('Здобич, верхова їзда, прикликані', 'Добыча, верховая езда, призванные', 'Prey, mounts and summons'))
@@ -136,6 +177,7 @@ def animals(b):
         (('{c_shark} Акула', '{c_shark} Акула', '{c_shark} Shark'), '—', ('лише у воді згенерованої карти', 'только в воде сгенерированной карты', 'in the generated map\'s water')),
         (('{c_bison} Бізон', '{c_bison} Бизон', '{c_bison} Bison'), ('стейки {i_steak} і 4 шкіри {i_bison_leather}', 'стейки {i_steak} и 4 шкуры {i_bison_leather}', 'steaks {i_steak} and 4 hides {i_bison_leather}'), ('можна їздити верхи', 'можно ездить верхом', 'can be ridden')),
         (('{c_bat} Кривавий кажан', '{c_bat} Кровавая мышь', '{c_bat} Blood bat'), '—', ('прилітає з кривавим дощем і нападає зграями: @nights', 'прилетает с кровавым дождём и нападает стаями: @nights', 'arrives with blood rain and attacks in flocks: @nights')),
+        (('{c_landfish} LandFish', '{c_landfish} LandFish', '{c_landfish} LandFish'), ('{i_weak_gem} кожні 5 хв і після смерті', '{i_weak_gem} каждые 5 мин и после смерти', '{i_weak_gem} every 5 min and on death'), ('створюється в алхімії (@alchemy); можна їздити', 'создаётся в алхимии (@alchemy); можно ездить', 'made by alchemy (@alchemy); rideable')),
         ('{c_slime} Slime', ('сік при дотику', 'сок при касании', 'sap on touch'), ('зливаються до розміру 8 й діляться від ударів', 'сливаются до размера 8 и делятся от ударов', 'merge up to size 8 and split when hurt')),
         ('{c_ent} Ent', ('+10 соку тим, хто поруч', '+10 сока тем, кто рядом', '+10 sap to those nearby'), ('кусає чужих; здоров\'я від кількості дерева', 'кусает чужих; здоровье от количества дерева', 'bites strangers; health depends on the wood used')),
     ))
@@ -144,14 +186,14 @@ def animals(b):
 @page('ghosts', ('Привиди та духи', 'Призраки и духи', 'Ghosts and spirits'), ('Що відбувається після смерті', 'Что происходит после смерти', 'What happens after death'),
       ('Привиди', 'Призраки', 'Ghosts'))
 def ghosts(b):
-    b.figs(('body_soul', ('Привид', 'Призрак', 'Ghost')), ('c_ghost_shard', ('Уламок', 'Осколок', 'Shard')), ('b_memorial_lit', ('Меморіал', 'Мемориал', 'Memorial')))
+    b.figs(('body_soul', ('Привид', 'Призрак', 'Ghost')), ('c_ghost_shard', ('Уламок', 'Осколок', 'Shard')), ('i_torch', ('Смолоскип', 'Факел', 'Torch')))
     b.h(('Ви — привид', 'Вы — призрак', 'You as a ghost'))
     b.ul(('Летите крізь стіни, невразливі для зброї; звичайні гравці вас не бачать.', 'Летаете сквозь стены, неуязвимы для оружия; обычные игроки вас не видят.', 'You fly through walls, weapons cannot hurt you, ordinary players do not see you.'),
          ('Не тиснете кнопок і тримаєте лише речі з ектоплазмовим насиченням.', 'Не жмёте кнопки и держите только вещи с эктоплазмовым насыщением.', 'You press no world buttons and can only hold ectoplasm-infused things.'),
          ('Говорите «по-ектоплазмовому»: чують лише привиди та ті, хто має духовний зір (він же пише привидам повідомленням, що починається з «s »).',
           'Говорите «по-эктоплазменному»: слышат лишь призраки и обладающие духовным зрением (они отвечают сообщением, начинающимся с «s »).',
           'Your chat is spectral: only ghosts and those with spirit sight hear it (they can answer by starting a message with "s ").'),
-         ('Ектоплазма тане по 1 приблизно кожні 10 с. Скінчиться — з\'явитеся заново.', 'Эктоплазма тает по 1 примерно каждые 10 с. Кончится — появитесь заново.', 'Ectoplasm drains about 1 every 10 s. When it is gone you respawn.'))
+         ('Ектоплазма тане по 2 кожні 3 с. Скінчиться — з\'явитеся заново.', 'Эктоплазма тает по 2 каждые 3 с. Кончится — появитесь заново.', 'Ectoplasm drains 2 every 3 s. When it is gone you respawn.'))
     b.h(('Як повернутися', 'Как вернуться', 'Coming back'))
     b.ol(('При 50 ектоплазми відкриється Ethereal Possession (@spirit).', 'При 50 эктоплазмы откроется Ethereal Possession (@spirit).', 'At 50 ectoplasm you learn Ethereal Possession (@spirit).'),
          ('Підлетіть до тіла без господаря з цілим тулубом (хоч і до власного) й застосуйте.', 'Подлетите к телу без хозяина с целым туловищем (хоть и к своему) и примените.', 'Fly to an ownerless body with a sound torso, even your own, and use it.'),
@@ -168,9 +210,9 @@ def ghosts(b):
          ('Полюють на гравців у межах 40 блоків, які стоять у темряві. Дотик: оглушення на 1 с і 1 шкоди <b>кожній</b> частині тіла; сам привид зникає.',
           'Охотятся на игроков в пределах 40 блоков, стоящих в темноте. Касание: оглушение на 1 с и 1 урона <b>каждой</b> части тела; сам призрак исчезает.',
           'They hunt players within 40 tiles who stand in the dark. A touch stuns for 1 s and deals 1 damage to <b>every</b> body part, then the ghost is gone.'),
-         ('Бояться світла: ліхтар — радіус 4 блоки, багаття — до 12 (що більше дров, то ширше), Bright Beacon — 8. Топка не рахується.',
-          'Боятся света: фонарь — радиус 4 блока, костёр — до 12 (чем больше дров, тем шире), Bright Beacon — 8. Топка не считается.',
-          'They avoid light: a lantern covers 4 tiles, a campfire up to 12 (more wood, wider), a Bright Beacon 8. A hearth does not count.'),
+         ('Бояться світла (радіус у блоках): ліхтар чи смолоскип — 4; багаття й топка — від 3 до 16 (що більше дров і жару, то ширше); Bright Beacon — 8; Дерево життя — 20; куля вівтаря Light.',
+          'Боятся света (радиус в блоках): фонарь или факел — 4; костёр и топка — от 3 до 16 (чем больше дров и жара, тем шире); Bright Beacon — 8; Дерево жизни — 20; шар алтаря Light.',
+          'They avoid light (radius in tiles): lantern or torch 4; campfire and hearth 3 to 16 (more fuel and heat, wider); Bright Beacon 8; Life Tree 20; a Light altar orb.'),
          ('Примарний чи ефірний тулуб їм нецікавий. Вбиває їх лише Light Beam (@light), на світанку вони відлітають.',
           'Призрачное или эфирное туловище им неинтересно. Убивает их только Light Beam (@light), на рассвете они улетают.',
           'A spectral or ethereal torso does not interest them. Only Light Beam (@light) kills them; at dawn they fly away.'))
@@ -224,12 +266,14 @@ def unknown(b):
         ('{=CorruptOrb} Persistant Orb, {=CorruptTendril} Tendrils of Pain, {i_dark_staff} Greater Dark Staff', ('нікому не видаються', 'никому не выдаются', 'granted to nobody')),
         (('Закляття Flow', 'Заклинания Flow', 'Flow spells'), ('їх немає; вівтар Flow нічого не робить', 'их нет; алтарь Flow ничего не делает', 'there are none; the Flow altar does nothing')),
         ('{body_fairy} {body_goblin} {body_gnome}', ('тіла без джерела', 'тела без источника', 'bodies with no source')),
-        ('{i_mat_bullet} {i_lecit_bar} {i_duram_bar}', ('виплавляються, але нікуди не йдуть (лецит — лише на оберіг із крапель, яких горно не дає)', 'выплавляются, но никуда не идут', 'can be smelted but nothing uses them')),
-        ('Volatiles, Ekonomy, Lecit, Duram, Mechanics, Minting', ('технології без застосування або без рецепта', 'технологии без применения или рецепта', 'tech with no use or no recipe')),
-        ('{i_mat_arrows} {i_grapple} {i_drill} {i_pirate_hat}, Bucket', ('не крафтяться й не продаються, на картах ротації їх не знайдено', 'не крафтятся и не продаются, на картах ротации не найдены', 'neither crafted nor sold, and not found on rotation maps')),
+        ('{i_mat_bullet}', ('виливаються, але стріляти ними нічим', 'отливаются, но стрелять ими нечем', 'can be cast but nothing fires them')),
+        ('Volatiles, Ekonomy, Mechanics, Minting', ('технології без застосування або без рецепта', 'технологии без применения или рецепта', 'tech with no use or no recipe')),
+        ('{i_grapple} {i_drill} {i_pirate_hat}', ('не крафтяться й не продаються', 'не крафтятся и не продаются', 'neither crafted nor sold')),
+        (('Меморіальний камінь {b_memorial}', 'Мемориальный камень {b_memorial}', 'Memorial stone {b_memorial}'), ('буває лише на готових картах, яких немає в ротації', 'бывает только на готовых картах, которых нет в ротации', 'only hand-made maps have it, and none is in the rotation')),
+        (('Бар\'єр', 'Барьер', 'Barrier'), ('закляття лише екіпажу Корони', 'заклинание только экипажа Короны', 'a spell only the Crown crew has')),
         (('Метеорити', 'Метеориты', 'Meteors'), ('їхню появу вимкнено в коді погоди', 'их появление выключено в коде погоды', 'their spawning is commented out in the weather script')),
-        (('Торговий пост, монети', 'Торговый пост, монеты', 'Trading post, coins'), ('на картах ротації посту немає', 'на картах ротации поста нет', 'no rotation map has a post')),
-        (('Мана-жили та кристали', 'Мана-жилы и кристаллы', 'Mana deposits and crystals'), ('лише піксель карти, якого немає в ротації', 'только пиксель карты, которого нет в ротации', 'a map pixel no rotation map uses')),
+        (('Торговий пост, монети', 'Торговый пост, монеты', 'Trading post, coins'), ('згенерована карта не має посту', 'на сгенерированной карте поста нет', 'the generated map has no post')),
+        (('Мана-жили та кристали', 'Мана-жилы и кристаллы', 'Mana deposits and crystals'), ('бувають лише на готових картах, яких немає', 'бывают только на готовых картах, которых нет', 'only hand-made maps have them, and there are none')),
         (('Конвеєр, підйомник, дроппер, авто-пила', 'Конвейер, подъёмник, дроппер, авто-пила', 'Conveyor, climber, dropper, auto-saw'), ('блоби є, меню будівництва їх не пропонує', 'блобы есть, меню стройки их не предлагает', 'the blobs exist but no menu builds them')),
         (('Класи будівельника, лицаря, лучника', 'Классы строителя, рыцаря, лучника', 'Builder, knight and archer classes'), ('залишки ванілі: усі гравці — «людина»', 'остатки ванили: все игроки — «человек»', 'vanilla leftovers: every player is a "humanoid"')),
     ))

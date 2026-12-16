@@ -28,9 +28,9 @@ def about(b):
          ('<b>Смерть — не одразу кінець.</b> Душа стає привидом, тіло можна оживити, а труп із часом встає зомбі. @ghosts',
           '<b>Смерть — не сразу конец.</b> Душа становится призраком, тело можно оживить, а труп со временем встаёт зомби. @ghosts',
           '<b>Death is not the end at once.</b> The soul turns into a ghost, the body can be revived, and a corpse may rise as a zombie. @ghosts'))
-    b.ul(('<b>Кожна ніч — подія.</b> Кажани, повінь, кам\'яні велетні, орда зомбі, темний стовп або спека. @nights',
-          '<b>Каждая ночь — событие.</b> Летучие мыши, потоп, каменные великаны, орда зомби, тёмный столб или жара. @nights',
-          '<b>Every night brings an event.</b> Bats, a flood, stone giants, a zombie horde, a dark pillar or a heat wave. @nights'))
+    b.ul(('<b>Кожна ніч — подія.</b> Кажани, повінь, кам\'яні велетні, орда зомбі, темний стовп, спека або повітряний замок Корони. @nights',
+          '<b>Каждая ночь — событие.</b> Летучие мыши, потоп, каменные великаны, орда зомби, тёмный столб, жара или воздушный замок Короны. @nights',
+          '<b>Every night brings an event.</b> Bats, a flood, stone giants, a zombie horde, a dark pillar, a heat wave or the Crown\'s air castle. @nights'))
     b.h(('Команди та стосунки', 'Команды и отношения', 'Teams and relations'))
     b.p(('Кожен гравець з\'являється у власній нейтральній «команді». Дружбу оголошують самі: відкрийте інвентар поруч '
          'з іншим гравцем (до 128 px) і в меню <b>Alliances</b> оберіть Enemy, Neutral чи Ally. Діє найгірша з двох оцінок: '
@@ -55,13 +55,11 @@ def about(b):
       ('Перші кроки нового гравця', 'Первые шаги нового игрока', 'First steps for a new player'))
 def start(b):
     b.h(('З чим ви з\'являєтесь', 'С чем вы появляетесь', 'What you spawn with'))
-    b.figs(('i_mallet', 'Mallet'), ('i_hachet', 'Hatchet'), ('i_rag_shirt', 'Rag shirt'), ('i_lantern', ('Ліхтар (уночі)', 'Фонарь (ночью)', 'Lantern (at night)')))
-    b.ul(('Молоток у головній руці, кам\'яна сокира в другій, лахміття на тілі (захисту не дає).',
-          'Киянка в главной руке, каменный топор во второй, лохмотья на теле (защиты не дают).',
-          'A mallet in the main hand, a hatchet in the off hand, rags on the torso (no protection).'),
-         ('Поява — біля випадкових руїн {b_ruins}; на згенерованій карті руїн немає, тож з\'являєтесь на поверхні в довільному місці.',
-          'Появление — у случайных руин {b_ruins}; на сгенерированной карте руин нет, поэтому вы появляетесь на поверхности в случайном месте.',
-          'You appear at random ruins {b_ruins}; the generated map has none, so there you land on the surface anywhere.'),
+    b.figs(('i_mallet', 'Mallet'), ('i_hachet', 'Hatchet'), ('i_rag_shirt', 'Rag shirt'), ('i_torch', ('Смолоскип (уночі)', 'Факел (ночью)', 'Torch (at night)')))
+    b.ul(('Удень: киянка в головній руці, сокирка в другій, лахміття на тілі (не гріє й не захищає). Уночі замість киянки в руці смолоскип.',
+          'Днём: киянка в главной руке, топорик во второй, лохмотья на теле (не греют и не защищают). Ночью вместо киянки в руке факел.',
+          'By day: a mallet in the main hand, a hatchet in the off hand, rags on the torso (no warmth, no protection). At night a torch replaces the mallet in your hand.'),
+         ('Ви з\'являєтесь на поверхні у випадковому безпечному місці.', 'Вы появляетесь на поверхности в случайном безопасном месте.', 'You appear on the surface at a random safe spot.'),
          ('<b>Життя.</b> На старті 4, поява забирає одне. Раз на 10 хвилин повертається одне, поки їх менше трьох. Без життів треба чекати.',
           '<b>Жизни.</b> На старте 4, появление забирает одну. Раз в 10 минут возвращается одна, пока их меньше трёх. Без жизней придётся ждать.',
           '<b>Lives.</b> You start with 4 and each spawn costs one. One comes back every 10 minutes while you have fewer than three. With none you wait.'),
@@ -103,12 +101,12 @@ def start(b):
          ('<b>Ніч.</b> З 21:00 до 05:00 щоразу стається випадкова подія (@nights), зомбі сильніші, а злі привиди шукають тих, хто в темряві.',
           '<b>Ночь.</b> С 21:00 до 05:00 каждый раз случается событие (@nights), зомби сильнее, а злые призраки ищут тех, кто в темноте.',
           '<b>Night.</b> From 21:00 to 05:00 a random event strikes (@nights), zombies are stronger and evil ghosts hunt those in the dark.'),
-         ('<b>Стартові речі тимчасові.</b> Викинуті чи зняті киянка, сокирка й сорочка зникають за хвилину; нічний ліхтар теж живе близько хвилини.',
-          '<b>Стартовые вещи временные.</b> Выброшенные или снятые киянка, топорик и рубашка исчезают за минуту; ночной фонарь тоже живёт около минуты.',
-          '<b>Starter gear is temporary.</b> A dropped or removed mallet, hatchet or shirt vanishes after a minute; the night lantern lasts about a minute too.'),
-         ('<b>Сорочка гріє.</b> Без неї тіло мерзне (30 замість 40) і рухається повільніше. @damage',
-          '<b>Рубашка греет.</b> Без неё тело мёрзнет (30 вместо 40) и двигается медленнее. @damage',
-          '<b>A shirt keeps you warm.</b> Without one your body is cold (30 instead of 40) and slower. @damage'))
+         ('<b>Стартові речі тимчасові.</b> Викинуті чи зняті киянка, смолоскип, сокирка й лахміття зникають за хвилину. Уночі ви з\'являєтесь зі смолоскипом у руці, а киянка лежить в інвентарі.',
+          '<b>Стартовые вещи временные.</b> Выброшенные или снятые киянка, факел, топорик и лохмотья исчезают за минуту. Ночью вы появляетесь с факелом в руке, а киянка лежит в инвентаре.',
+          '<b>Starter gear is temporary.</b> A dropped or removed mallet, torch, hatchet or rag shirt vanishes after a minute. A night spawn holds a torch and keeps the mallet in the pack.'),
+         ('<b>Лахміття не гріє.</b> Голе тіло (30) мерзне й рухається повільніше, поки не вдягнете справжню сорочку чи шапку Beanie або не станете біля вогню. @damage',
+          '<b>Лохмотья не греют.</b> Голое тело (30) мёрзнет и двигается медленнее, пока не наденете настоящую рубашку или шапку Beanie либо не встанете у огня. @damage',
+          '<b>Rags give no warmth.</b> A bare body (30) is cold and slow until you wear a real shirt or a Beanie, or stand by a fire. @damage'))
 
 
 @page('controls', ('Керування та інвентар', 'Управление и инвентарь', 'Controls and inventory'),

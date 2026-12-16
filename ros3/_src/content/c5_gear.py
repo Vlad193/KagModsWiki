@@ -14,17 +14,18 @@ def weapons(b):
     sword = ('короткий клік — укол за половину; заряд — удар, довший заряд — подвійний; перетримаєте — оглушите себе', 'короткий клик — укол за половину; заряд — удар, долгий заряд — двойной; передержите — оглушите себя', 'a tap stabs for half; charge to slash, longer for a double; hold too long and you stun yourself')
     b.table(head, (
         ('{i_metal_sword} Metal Sword', 2, sword, anvil),
-        ('{i_gold_sword} Gold Sword', 2.5, ('вдвічі повільніший', 'вдвое медленнее', 'half as fast'), anvil),
-        ('{i_dark_sword} Dark Sword', 2, ('темна зброя', 'тёмное оружие', 'a dark weapon'), ('@dark: Shadow Blade; ковадло з Black Bar; мисливці темного стовпа (@nights)', '@dark: Shadow Blade; наковальня из Black Bar; охотники тёмного столба (@nights)', '@dark: Shadow Blade; an anvil with a Black Bar; dark pillar hunters (@nights)')),
+        ('{i_gold_sword} Gold Sword', 3, ('вдвічі повільніший', 'вдвое медленнее', 'half as fast'), anvil),
+        ('{i_dark_sword} Dark Sword', 2, ('темна зброя', 'тёмное оружие', 'a dark weapon'), ('@dark: істота темряви; ковадло: Sword із перлини {i_dark_pearl}; мисливці темного стовпа (@nights)', '@dark: существо тьмы; наковальня: Sword из жемчужины {i_dark_pearl}; охотники тёмного столба (@nights)', '@dark: the dark being; anvil: Sword from a dark pearl {i_dark_pearl}; dark pillar hunters (@nights)')),
         ('{i_metal_blade} Metal Blade', 3, ('дві руки; удар із ривком уперед', 'две руки; удар с рывком вперёд', 'two hands; the swing lunges forward'), anvil),
-        ('{i_gold_blade} Gold Blade', 4, ('ривок сильніший, удар повільний', 'рывок сильнее, удар медленный', 'longer lunge, slow'), anvil),
+        ('{i_gold_blade} Gold Blade', 4.5, ('ривок сильніший, удар повільний', 'рывок сильнее, удар медленный', 'longer lunge, slow'), anvil),
         ('{i_shadow_blade} Shadow Blade', 3, ('тримайте ПКМ і летіть, доки є темрява', 'держите ПКМ и летите, пока есть тьма', 'hold right click to fly while you have darkness'), ('лише істота темряви', 'только существо тьмы', 'the dark being only')),
-        ('{i_halberd} Halberd', 1.5, ('швидка, довга; укол і рубка', 'быстрая, длинная; укол и рубка', 'fast and long; stab and hack'), ('ковадло з великого злитка', 'наковальня из большого слитка', 'anvil, large bar')),
+        ('{i_halberd} Halberd', 2, ('швидка, довга; укол і рубка', 'быстрая, длинная; укол и рубка', 'fast and long; stab and hack'), ('ковадло з великого злитка', 'наковальня из большого слитка', 'anvil, large bar')),
     ))
     b.h(('Древкова зброя, щит, лук', 'Древковое оружие, щит, лук', 'Polearms, shield, bow'))
     b.table(head, (
         ('{i_stick} Stick', 0.25, ('відштовхує вас від місця удару (стрибки з палицею); довбає камінь', 'отталкивает вас от места удара; долбит камень', 'pogo-jumps you off whatever you hit; breaks rock'), ('з дерев', 'с деревьев', 'from trees')),
         ('{i_spade} Spade', 0.5, ('копає камінь і ґрунт (ґрунт удвічі), добуває пісок', 'копает камень и грунт (грунт вдвое), добывает песок', 'digs rock and soil (soil twice as hard), collects sand'), ('стіл + Grand Masonry', 'стол + Grand Masonry', 'table + Grand Masonry')),
+        ('{i_wood_spade} Wooden Spade', 0.5, ('дерев\'яна лопата', 'деревянная лопата', 'a wooden spade'), ('з палиці {i_stick}', 'из палки {i_stick}', 'from a stick {i_stick}')),
         ('{i_metal_spade} Metal Spade', 0.75, ('краща лопата', 'лучшая лопата', 'the better spade'), ('ковадло: Pick з великого злитка', 'наковальня: Pick из большого слитка', 'anvil: Pick from a large bar')),
         ('{i_spear} Spear', 0.5, ('колючий удар здалеку', 'колющий удар издалека', 'long pierce'), wood),
         ('{i_pike} Pike', 1, ('найдовший укол', 'самый длинный укол', 'the longest stab'), anvil),
@@ -32,19 +33,30 @@ def weapons(b):
         ('{i_bow} Bow', 1, ('стріли звичайні, водяні, вогняні, бомбові; довгий заряд — три постріли поспіль; недотягнута стріла — 0.5', 'стрелы обычные, водяные, огненные, бомбовые; долгий заряд — три выстрела подряд; недотянутая стрела — 0.5', 'normal, water, fire and bomb arrows; a long charge gives a triple shot; a weak arrow does 0.5'), table_),
         ('{i_grapple} Grapple', '—', ('гак-кішка на ПКМ-слот', 'крюк-кошка', 'grappling hook'), ('лише з меню класів, якого в режимі немає', 'только из меню классов, которого в режиме нет', 'only from the class menu, which this mode lacks')),
     ))
-    b.warn(('Стріл {i_mat_arrows} не крафтять і не продають: джерела не знайдено. Встромлені стріли можна підбирати.',
-            'Стрелы {i_mat_arrows} не крафтят и не продают: источник не найден. Воткнувшиеся стрелы можно подбирать.',
-            'Arrows {i_mat_arrows} cannot be crafted or bought: no source was found. Stuck arrows can be picked up again.'))
+    b.warn(('Стріл {i_mat_arrows} не крафтять і не продають. Їх носять лучники Корони (по 30, @crown); встромлені стріли можна підбирати.',
+            'Стрелы {i_mat_arrows} не крафтят и не продают. Их носят лучники Короны (по 30, @crown); воткнувшиеся стрелы можно подбирать.',
+            'Arrows {i_mat_arrows} are neither crafted nor sold. Crown archers carry 30 each (@crown); stuck arrows can be picked up again.'))
+    b.h(('Бойові молоти', 'Боевые молоты', 'Warhammers'))
+    b.p(('Дві руки. Удар іде знизу вгору й підкидає ціль, ламає блоки, споруди, двері, шипи, драбини й скрині — зокрема й свої. Кують на ковадлі (@anvil).',
+         'Две руки. Удар идёт снизу вверх и подбрасывает цель, ломает блоки, постройки, двери, шипы, лестницы и сундуки — в том числе свои. Куют на наковальне (@anvil).',
+         'Two hands. The upswing throws the target upwards and wrecks blocks, buildings, doors, spikes, ladders and chests, your own included. Forged on an anvil (@anvil).'))
+    b.table((('Молот', 'Молот', 'Warhammer'), ('Шкода', 'Урон', 'Damage'), ('Особливість', 'Особенность', 'Notes'), ('З чого кують', 'Из чего куют', 'Forged from')), (
+        ('{i_wooden_warhammer} Wooden Warhammer', 2, ('не бере металеві двері', 'не берёт металлические двери', 'cannot break metal doors'), '{i_log}'),
+        ('{i_metal_warhammer} Metal Warhammer', 5, ('повільніший замах', 'замах медленнее', 'slower swing'), '{i_metal_bar}'),
+        ('{i_duram_warhammer} Duram Warhammer', 6, ('повільніший замах', 'замах медленнее', 'slower swing'), '{i_duram_bar}'),
+        ('{i_gold_warhammer} Gold Warhammer', 8, ('удвічі повільніший', 'вдвое медленнее', 'half as fast'), '{i_gold_bar}'),
+    ))
     b.h(('Інструменти й легка зброя', 'Инструменты и лёгкое оружие', 'Tools and light weapons'))
     b.table(head, (
         (('Кулак', 'Кулак', 'Fist'), 0.25, ('порожня рука без чаклування', 'пустая рука без колдовства', 'an empty hand with casting off'), '—'),
         ('{i_stone_knife} Stone Knife', 1, ('гострий; тримати — часті уколи по 0.5', 'острый; держать — частые уколы по 0.5', 'sharp; holding it stabs repeatedly for 0.5'), table_),
         ('{i_metal_knife} Metal Knife', 1.5, ('гострий', 'острый', 'sharp'), anvil),
         ('{i_dirty_knife} Dirty Knife', 1.5, ('удвічі швидший', 'вдвое быстрее', 'twice as fast'), ('ковадло зі шлаку {i_metal_drop_dirty}', 'наковальня из шлака {i_metal_drop_dirty}', 'anvil with slag {i_metal_drop_dirty}')),
-        ('{i_hachet} Hatchet', 1, ('рубає дерево; не годиться для операцій', 'рубит дерево; не годится для операций', 'chops wood; no good for surgery'), wood),
-        ('{i_metal_axe} Metal Axe', 1.5, ('гостра', 'острый', 'sharp'), anvil),
-        ('{i_gold_axe} Gold Axe', 2, ('гостра, повільна', 'острый, медленный', 'sharp, slow'), anvil),
+        ('{i_hachet} Hatchet', 2, ('рубає дерево; не годиться для операцій', 'рубит дерево; не годится для операций', 'chops wood; no good for surgery'), wood),
+        ('{i_metal_axe} Metal Axe', 3, ('гостра', 'острый', 'sharp'), anvil),
+        ('{i_gold_axe} Gold Axe', 4, ('гостра, повільна', 'острый, медленный', 'sharp, slow'), anvil),
         ('{i_mallet} Mallet', 0.5, ('швидкий; будує дерев\'яне', 'быстрый; строит деревянное', 'fast; builds wood'), wood),
+        ('{i_torch} Torch', 0.5, ('б\'є вогнем, світить і відганяє злих привидів', 'бьёт огнём, светит и отгоняет злых призраков', 'hits with fire, gives light and wards off evil ghosts'), ('з палиці {i_stick}', 'из палки {i_stick}', 'from a stick {i_stick}')),
         ('{i_stone_hammer} Stone Hammer', 1, ('будує дерев\'яне й кам\'яне', 'строит деревянное и каменное', 'builds wood and stone'), ('стіл + Grand Masonry', 'стол + Grand Masonry', 'table + Grand Masonry')),
         ('{i_metal_hammer} Metal Hammer', 1.5, ('будує все, зокрема метал і скло', 'строит всё, включая металл и стекло', 'builds everything, metal and glass too'), anvil),
         ('{i_gold_hammer} Golden Hammer', 2, ('будує все, повільний удар', 'строит всё, медленный удар', 'builds everything, slow swing'), anvil),
@@ -90,9 +102,12 @@ def armour(b):
             'Щит добавляет 0.5 защиты руке, что его держит, и целиком останавливает удар со стороны прицела.',
             'A shield adds 0.5 defence to the arm holding it and stops a hit from the aimed side completely.'))
     b.h(('Тепло', 'Тепло', 'Warmth'))
-    b.p(('Будь-яка сорочка чи шкіряна куртка дає +10 тепла, шапка Санти ще +10. Нагрудники (Blood, Metal, Gold) не гріють. Eastern Hat на сонці знімає 10. Холод сповільнює: @damage.',
-         'Любая рубашка или кожаная куртка даёт +10 тепла, шапка Санты ещё +10. Нагрудники (Blood, Metal, Gold) не греют. Eastern Hat на солнце снимает 10. Холод замедляет: @damage.',
-         'Any shirt or leather jacket gives +10 warmth, the Santa hat +10 more. Breastplates (Blood, Metal, Gold) give none. The Eastern Hat takes 10 off in the sun. Cold slows you: @damage.'))
+    b.p(('Сорочка чи шкіряна куртка дає +10 тепла (стартове лахміття — ні), шапки Beanie й Santa Hat ще +10. Нагрудники (Blood, Metal, Gold) не гріють. На сонці Western Hat знімає 20, Eastern Hat — 10. Холод сповільнює: @damage.',
+         'Рубашка или кожаная куртка даёт +10 тепла (стартовые лохмотья — нет), шапки Beanie и Santa Hat ещё +10. Нагрудники (Blood, Metal, Gold) не греют. На солнце Western Hat снимает 20, Eastern Hat — 10. Холод замедляет: @damage.',
+         'A shirt or leather jacket gives +10 warmth (starting rags give none), a Beanie or Santa Hat +10 more. Breastplates (Blood, Metal, Gold) give none. In the sun the Western Hat takes 20 off, the Eastern Hat 10. Cold slows you: @damage.'))
+    b.note(('Золоті й металеві обладунки, шоломи, посохи та молоти можна також зняти з полеглих слуг Корони (@crown).',
+            'Золотые и металлические доспехи, шлемы, посохи и молоты можно также снять с павших слуг Короны (@crown).',
+            'Gold and metal armour, helmets, staffs and warhammers can also be taken from fallen Crown servants (@crown).'))
 
 
 @page('staffs', ('Посохи', 'Посохи', 'Staffs'), ('15 посохів, їх зливання та бонуси', '15 посохов, их слияние и бонусы', 'Fifteen staffs, how to combine them, their bonuses'))
@@ -148,8 +163,8 @@ def ward(b):
     b.table((('Руна', 'Руна', 'Rune'), ('Що треба для Infuse', 'Что нужно для Infuse', 'To infuse'), ('Дія', 'Действие', 'Effect'), ('Заряджається в руках, коли', 'Заряжается на носителе, когда', 'Recharges while carried if')),
             (('{ward_flow} Flow', ('стояти у воді', 'стоять в воде', 'stand in water'), ('повітря під водою; повільне падіння й висхідний потік', 'воздух под водой; медленное падение и восходящий поток', 'air under water; slow fall and updraft'), ('стоїте на суші', 'стоите на суше', 'you stand on dry ground')),
              ('{ward_heat} Heat', ('ліхтар при собі чи вогонь поруч', 'фонарь при себе или огонь рядом', 'a lantern on you or fire nearby'), ('гріє, гасить вас, не дає горіти', 'греет, тушит вас, не даёт гореть', 'warms, puts you out, keeps you from burning'), ('маєте ліхтар', 'есть фонарь', 'you carry a lantern')),
-             ('{ward_nature} Nature', ('насіння, волокно чи рослини поруч', 'семя, волокно или растения рядом', 'seed, fibre or plants nearby'), ('лікує дерев\'яні кінцівки (й відрощує за дерев\'яного тулуба), ранить плоть', 'лечит деревянные конечности (и отращивает при деревянном туловище), ранит плоть', 'mends wooden limbs (regrows them on a wooden torso), hurts flesh'), ('ви у воді', 'вы в воде', 'you are in water')),
-             ('{ward_blood} Blood', ('1 серце {i_heart}', '1 сердце {i_heart}', 'a heart {i_heart}'), ('лікує плоть, відрощує рожеві кінцівки, виліковує зомбі', 'лечит плоть, отращивает розовые конечности, исцеляет зомби', 'heals flesh, regrows pink limbs, cures rot'), ('є кінцівка з плоті на половині здоров\'я', 'есть конечность из плоти на половине здоровья', 'a flesh limb is at half health')),
+             ('{ward_nature} Nature', ('насіння, волокно чи рослини поруч', 'семя, волокно или растения рядом', 'seed, fibre or plants nearby'), ('лікує дерев\'яні й живі кінцівки (за дерев\'яного тулуба відрощує втрачені); нестабільний дає зачарування Nature, перетворює плоть на дерево й ранить її', 'лечит деревянные и живые конечности (при деревянном туловище отращивает потерянные); нестабильный даёт зачарование Nature, превращает плоть в дерево и ранит её', 'heals wooden and living limbs (with a wooden torso it regrows lost ones); unstable, it gives the Nature enchant, turns flesh to wood and hurts it'), ('ви у воді', 'вы в воде', 'you are in water')),
+             ('{ward_blood} Blood', ('1 серце {i_heart}', '1 сердце {i_heart}', 'a heart {i_heart}'), ('лікує плоть, відрощує рожеві кінцівки, виліковує зомбі; нестабільний ранить гравців і з цієї шкоди вирощує ворожих плотників', 'лечит плоть, отращивает розовые конечности, исцеляет зомби; нестабильный ранит игроков и из этого урона выращивает враждебных плотьлингов', 'heals flesh, regrows pink limbs, cures rot; unstable, it wounds players and grows hostile fleshlings out of the damage'), ('є кінцівка з плоті на половині здоров\'я', 'есть конечность из плоти на половине здоровья', 'a flesh limb is at half health')),
              ('{ward_soul} Soul', ('вогник поруч (зникне)', 'огонёк рядом (исчезнет)', 'a wisp nearby (used up)'), ('не дає померти тим, хто поруч', 'не даёт умереть тем, кто рядом', 'keeps those nearby from dying'), ('вогник у радіусі', 'огонёк в радиусе', 'a wisp is in range')),
              ('{ward_spirit} Spirit', ('уламок привида {c_ghost_shard}', 'осколок призрака {c_ghost_shard}', 'a ghost shard {c_ghost_shard}'), ('заселяє трупи духом, проявляє привидів', 'заселяет трупы духом, проявляет призраков', 'stirs corpses, reveals ghosts'), ('власник уламка ще в грі', 'владелец осколка ещё в игре', 'the shard\'s owner is still playing')),
              ('{ward_light} Light', ('1 шматок золота {i_gold_drop}', '1 кусок золота {i_gold_drop}', 'a deformed gold chunk {i_gold_drop}'), ('лікує кінцівки; нестабільний перетворює їх на золото', 'лечит конечности; нестабильный превращает их в золото', 'heals limbs; unstable turns them to gold'), ('ви не в темряві', 'вы не в темноте', 'you are not in the dark')),
@@ -157,9 +172,9 @@ def ward(b):
     b.h(('Матеріал і самоцвіт', 'Материал и самоцвет', 'Material and gem'))
     b.figs(('ward_mat0', ('дерево', 'дерево', 'wood')), ('ward_mat1', ('камінь', 'камень', 'stone')), ('ward_mat2', ('метал', 'металл', 'metal')),
            ('ward_mat3', ('золото', 'золото', 'gold')), ('ward_mat4', ('лецит', 'лецит', 'lecit')))
-    b.ul(('Камінь: 25 {i_mat_stone}. Метал чи золото: шматок {i_metal_drop} / {i_gold_drop} на кам\'яний оберіг. Лецит: обидва по черзі.',
-          'Камень: 25 {i_mat_stone}. Металл или золото: кусок {i_metal_drop} / {i_gold_drop} на каменный оберег. Лецит: оба по очереди.',
-          'Stone: 25 {i_mat_stone}. Metal or gold: a chunk {i_metal_drop} / {i_gold_drop} on a stone ward. Lecit: both in turn.'),
+    b.ul(('Камінь: 25 {i_mat_stone}. Метал чи золото: шматок {i_metal_drop} / {i_gold_drop} на кам\'яний оберіг. Лецит: обидва по черзі або краплина лециту {i_lecit_drop} на кам\'яний оберіг; він ще й сильніший.',
+          'Камень: 25 {i_mat_stone}. Металл или золото: кусок {i_metal_drop} / {i_gold_drop} на каменный оберег. Лецит: оба по очереди или капля лецита {i_lecit_drop} на каменный оберег; он ещё и сильнее.',
+          'Stone: 25 {i_mat_stone}. Metal or gold: a chunk {i_metal_drop} / {i_gold_drop} on a stone ward. Lecit: both in turn, or a lecit drop {i_lecit_drop} on a stone ward; it is also stronger.'),
          ('Камінь і метал заряджаються швидше, золотий має найбільший радіус.', 'Камень и металл заряжаются быстрее, золотой имеет наибольший радиус.', 'Stone and metal recharge faster, gold reaches farthest.'),
          ('Самоцвіт підсилює й розширює ауру; нестабільний {i_unstable_gem} дає червону руну з побічними ефектами.',
           'Самоцвет усиливает и расширяет ауру; нестабильный {i_unstable_gem} даёт красную руну с побочными эффектами.',
@@ -178,6 +193,9 @@ def enchants(b):
     b.table((('Самоцвіт', 'Самоцвет', 'Gem'), ('У тілі: сила · швидкість ніг', 'В теле: сила · скорость ног', 'In a body: strength · leg speed'), ('На посохові', 'На посохе', 'On a staff')),
             (('{i_weak_gem} Weak', '+25% · +10%', '+25%'), ('{i_gem} Gem', '+25% · +20%', '+50%'), ('{i_strong_gem} Strong', '+50% · +30%', '+75%'),
              ('{i_unstable_gem} Unstable', ('+50% · +30%, вибухає від ударів', '+50% · +30%, взрывается от ударов', '+50% · +30%, explodes when hit'), '+100%')))
+    b.note(('Самоцвіт вставляють на операції в порожнє місце серця (серце потім можна повернути). Тіло з самоцвітом після смерті віддає його назад (слабкий — з шансом 1/2).',
+            'Самоцвет вставляют на операции в пустое место сердца (сердце потом можно вернуть). Тело с самоцветом после смерти отдаёт его обратно (слабый — с шансом 1/2).',
+            'A gem goes into the empty heart slot during surgery (the heart can go back afterwards). A gemmed body gives it up when it dies (a weak gem half the time).'))
     b.warn(('Нестабільний самоцвіт сам вибухає час від часу й від удару об землю. Тримати його в тілі — небезпечно для всіх поруч.',
             'Нестабильный самоцвет сам взрывается время от времени и от удара о землю. Держать его в теле опасно для всех рядом.',
             'An unstable gem blows up now and then and when it hits the ground. Keeping one in your body endangers everyone near.'))
@@ -193,3 +211,6 @@ def enchants(b):
              (('{=LightInfuse} Світло', '{=LightInfuse} Свет', '{=LightInfuse} Light'), ('удари лікують; золото летить угору', 'удары лечат; золото летит вверх', 'blows heal; gold floats'), '@light'),
              (('{=DarkInfuse} Темрява', '{=DarkInfuse} Тьма', '{=DarkInfuse} Darkness'), ('отруює темрявою носія й сусідів', 'отравляет тьмой носителя и соседей', 'corrupts bearer and neighbours'), '@dark'),
              (('{=InfuseNature} Природа', '{=InfuseNature} Природа', '{=InfuseNature} Nature'), ('10 есенції; кінцівки тіла на 25% сильніші й на 25% повільніші', '10 эссенции; конечности тела на 25% сильнее и на 25% медленнее', '10 essence; on a body limbs are 25% stronger and slower'), '@nature')))
+    b.note(('Слабкі самоцвіти також дає LandFish (@alchemy). Ними ж роблять Duram (@metal).',
+            'Слабые самоцветы даёт и LandFish (@alchemy). Из них же делают Duram (@metal).',
+            'The landfish also yields weak gems (@alchemy), and they turn metal into Duram (@metal).'))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cut the wiki pictures out of the ROS_v6 sprites.
+"""Cut the wiki pictures out of the ROS_v11 sprites.
 
-    python -I make_images.py "<KAG>/Mods/ROS_v6"
+    python -I make_images.py "<KAG>/Mods/ROS_v11"
 
 Writes into img/ next to this file. Needs Pillow. <KAG>/Base is searched for
 what the mod does not ship.
@@ -86,14 +86,14 @@ for n, name in enumerate(STAFFS):
 ITEMS = '''herb salad egg_salad bread toast garlic_bread cooked_steak steak_salad burger boiled_egg fried_egg
 breakfast cooked_denshy cooked_joomsh stirfry grain denshy joomsh flower_bundle egg steak berry fish_stick
 jar blood_jar dye_jar oil_jar ectoplasm_jar ectoplasma_jar life_oil_jar wisp_jar
-metal_bar metal_bar_large gold_bar dark_bar duram_bar lecit_bar metal_ore gold_ore metal_drop gold_drop
+metal_bar metal_bar_large gold_bar duram_bar lecit_bar metal_ore gold_ore metal_drop gold_drop
 metal_drop_dirty glass_drop dark_pearl mat_sand mat_dirt mat_fizz mat_bullet mat_wood mat_stone
 weak_gem gem strong_gem unstable_gem core dark_core heart coin fibre cloth bison_leather chicken_leather
 human_leather log stick seed lantern drill sponge log_cage flesh_limb rotten_limb loose_ectoplasm
 tek tek_air tek_blood tek_dark tek_death tek_flora tek_gold tek_life tek_stone tek_water tek_fire_skrap
 tek_cloth tek_food tek_metal tek_volatiles tek_wood tek_armour tek_economy tek_grand_masonry tek_smithing
 tek_surgery spellbook_missile spellbook_ascend keg mat_bombs mat_arrows'''.split()
-DIRECT = {'metal_bar', 'metal_bar_large', 'gold_bar', 'dark_bar', 'duram_bar', 'lecit_bar', 'metal_drop_dirty',
+DIRECT = {'metal_bar', 'metal_bar_large', 'gold_bar', 'duram_bar', 'lecit_bar', 'metal_drop_dirty',
           'cloth', 'log', 'stick', 'metal_ore', 'gold_ore', 'metal_drop', 'gold_drop', 'glass_drop', 'fibre',
           'flesh_limb', 'rotten_limb', 'loose_ectoplasm'}
 for name in ITEMS:
@@ -120,7 +120,7 @@ for name, sheet in (('b_astrolabe', 'Astrolabe.png'), ('b_research', 'ResearchDe
     put(name, im)
 # items whose .cfg does not name an inventory picture: the sprite itself
 for name, sheet in (('metal_bar', 'MetalBar'), ('metal_bar_large', 'MetalBarLarge'), ('gold_bar', 'GoldBar'),
-                    ('dark_bar', 'DarkBar'), ('duram_bar', 'DuramBar'), ('lecit_bar', 'LecitBar'),
+                    ('duram_bar', 'DuramBar'), ('lecit_bar', 'LecitBar'),
                     ('metal_drop_dirty', 'MetalDropDirty')):
     cut('i_' + name, sheet + '.png', scale=3)
 cut('i_cloth', 'Cloth.png', 8, 8, 0, 3)
@@ -234,6 +234,25 @@ cut('c_dark_pillar', 'DarkPillar.png', 64, 256, 0, 1)
 cut('c_evil_ghost', 'Ghost.png', 11, 14, 0, 3)
 cut('c_blood_bolt', 'RealmBloodBolt.png', 16, 8, 0, 3)
 
+# ------------------------------------------------------------------ alchemy, warhammers, the crown
+for n, name in enumerate(['metal_warhammer', 'gold_warhammer', 'duram_warhammer', 'wooden_warhammer']):
+    cut('i_' + name, 'WarHammer_Icon.png', 24, 24, n)
+cut('i_wood_spade', 'Pole_Icon.png', 24, 24, 5)
+cut('i_torch', 'TorchIcon.png', 24, 24, 0)
+cut('i_bucket', 'Bucket.png', 16, 16, 0, 3)
+cut('i_lecit_drop', 'LecitDrop.png', 10, 10, 0, 3)
+cut('i_duram_drop', 'DuramDrop.png', 10, 10, 0, 3)
+cut('i_tek_alchemy', 'TekAlchemy.png', 16, 16, 0)
+cut('b_alchemy', 'AlchemyStation.png', 24, 24, 0)
+cut('b_washbasin', 'WashBasin.png', 16, 24, 0)
+cut('b_fishbowl', 'Fishbowl.png', 16, 24, 0)
+cut('b_alchemy_cage', 'CageModule.png', 16, 24, 0)
+cut('b_seedmaker', 'Seedmaker.png', 16, 24, 0)
+cut('c_landfish', 'Landfish.png', 16, 16, 0, 3)
+castle = mod.frame('AirCastle.png', 82, 125, 0)
+castle.alpha_composite(mod.frame('AirCastle.png', 82, 125, 1))
+put('c_air_castle', castle, 2)
+
 # ------------------------------------------------------------------ home page and page icons
 heads = [Image.open(os.path.join(OUT, 'body_%s.png' % n)) for n in
          ('human', 'zombie', 'wood', 'golem', 'metal', 'gold', 'shadow', 'wraith', 'soul')]
@@ -283,6 +302,7 @@ for page, im in {
              Image.open(os.path.join(OUT, 'b_research.png')).height // 2), Image.NEAREST),
         'sources': mod.frame('GoldOre.png', 10, 10, 0), 'jars': mod.frame('wisp_jar.png', 7, 8, 0),
         'world': mod.frame('RealmSunMinimap.png', 16, 16, 0), 'plants': mod.icon('denshy'),
+        'alchemy': mod.frame('AlchemyStation.png', 24, 24, 0), 'crown': mod.frame('WarHammer_Icon.png', 24, 24, 1),
         'nights': mod.frame('ElementalHead.png', 16, 16, 0),
         'animals': mod.frame('Chicken.png', 16, 16, 0), 'ghosts': body('RealmSoul'),
         'beings': mod.frame('GoldenBeingIcon.png', 16, 16, 0), 'unknown': mod.frame('Poltergeist.png', 12, 15, 0),
