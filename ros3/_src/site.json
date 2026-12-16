@@ -1,7 +1,7 @@
 {
  "name": "Realm of Secrets",
  "badge": "3",
- "version": "v11",
+ "version": "v12",
  "short": "RoS3",
  "tagline": {
   "ua": "Вікі моду для King Arthur's Gold: тіло з окремими частинами, магія, ремесло й таємниці світу.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">",
@@ -9,9 +9,9 @@
   "en": "Wiki for a King Arthur's Gold mod: a body made of parts, magic, crafting and the secrets of the world.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">"
  },
  "footer": {
-  "ua": "Складено з коду моду ROS_v11. У грі не перевірено.",
-  "ru": "Составлено по коду мода ROS_v11. В игре не проверено.",
-  "en": "Compiled from the ROS_v11 mod code. Not tested in game."
+  "ua": "Складено з коду моду ROS_v12. У грі не перевірено.",
+  "ru": "Составлено по коду мода ROS_v12. В игре не проверено.",
+  "en": "Compiled from the ROS_v12 mod code. Not tested in game."
  },
  "cta": [
   {

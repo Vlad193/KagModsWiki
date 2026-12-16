@@ -24,7 +24,7 @@ def weapons(b):
     b.h(('Древкова зброя, щит, лук', 'Древковое оружие, щит, лук', 'Polearms, shield, bow'))
     b.table(head, (
         ('{i_stick} Stick', 0.25, ('відштовхує вас від місця удару (стрибки з палицею); довбає камінь', 'отталкивает вас от места удара; долбит камень', 'pogo-jumps you off whatever you hit; breaks rock'), ('з дерев', 'с деревьев', 'from trees')),
-        ('{i_spade} Spade', 0.5, ('копає камінь і ґрунт (ґрунт удвічі), добуває пісок', 'копает камень и грунт (грунт вдвое), добывает песок', 'digs rock and soil (soil twice as hard), collects sand'), ('стіл + Grand Masonry', 'стол + Grand Masonry', 'table + Grand Masonry')),
+        ('{i_spade} Spade', 0.5, ('копає камінь і ґрунт (ґрунт удвічі), добуває пісок; кам\'яні споруди не бере', 'копает камень и грунт (грунт вдвое), добывает песок; каменные постройки не берёт', 'digs rock and soil (soil twice as hard), collects sand; does not break stone structures'), ('стіл + Grand Masonry', 'стол + Grand Masonry', 'table + Grand Masonry')),
         ('{i_wood_spade} Wooden Spade', 0.5, ('дерев\'яна лопата', 'деревянная лопата', 'a wooden spade'), ('з палиці {i_stick}', 'из палки {i_stick}', 'from a stick {i_stick}')),
         ('{i_metal_spade} Metal Spade', 0.75, ('краща лопата', 'лучшая лопата', 'the better spade'), ('ковадло: Pick з великого злитка', 'наковальня: Pick из большого слитка', 'anvil: Pick from a large bar')),
         ('{i_spear} Spear', 0.5, ('колючий удар здалеку', 'колющий удар издалека', 'long pierce'), wood),
@@ -56,7 +56,7 @@ def weapons(b):
         ('{i_metal_axe} Metal Axe', 3, ('гостра', 'острый', 'sharp'), anvil),
         ('{i_gold_axe} Gold Axe', 4, ('гостра, повільна', 'острый, медленный', 'sharp, slow'), anvil),
         ('{i_mallet} Mallet', 0.5, ('швидкий; будує дерев\'яне', 'быстрый; строит деревянное', 'fast; builds wood'), wood),
-        ('{i_torch} Torch', 0.5, ('б\'є вогнем, світить і відганяє злих привидів', 'бьёт огнём, светит и отгоняет злых призраков', 'hits with fire, gives light and wards off evil ghosts'), ('з палиці {i_stick}', 'из палки {i_stick}', 'from a stick {i_stick}')),
+        ('{i_torch} Torch', 0.5, ('б\'є вогнем (людей обпікає, але не підпалює), світить і відганяє злих привидів', 'бьёт огнём (людей обжигает, но не поджигает), светит и отгоняет злых призраков', 'hits with fire (burns people without setting them alight), gives light and wards off evil ghosts'), ('з палиці {i_stick}', 'из палки {i_stick}', 'from a stick {i_stick}')),
         ('{i_stone_hammer} Stone Hammer', 1, ('будує дерев\'яне й кам\'яне', 'строит деревянное и каменное', 'builds wood and stone'), ('стіл + Grand Masonry', 'стол + Grand Masonry', 'table + Grand Masonry')),
         ('{i_metal_hammer} Metal Hammer', 1.5, ('будує все, зокрема метал і скло', 'строит всё, включая металл и стекло', 'builds everything, metal and glass too'), anvil),
         ('{i_gold_hammer} Golden Hammer', 2, ('будує все, повільний удар', 'строит всё, медленный удар', 'builds everything, slow swing'), anvil),

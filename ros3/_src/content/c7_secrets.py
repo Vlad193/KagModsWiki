@@ -57,7 +57,7 @@ def research(b):
         ('{i_tek_flora} Flora + {i_tek_stone} Stone', '{i_tek_volatiles} Volatiles', ('поки ні для чого', 'пока ни для чего', 'no use yet')),
         ('{i_tek_gold} Gold + {i_tek_stone} Stone', '{i_tek_metal} Metal', ('теорії', 'теории', 'theories')),
         ('{i_tek_stone} Stone + {i_tek_wood} Wood', '{i_tek_grand_masonry} Grand Masonry', ('кам\'яний молот і лопата', 'каменный молот и лопата', 'stone hammer and spade')),
-        ('{i_tek_metal} Metal + {i_tek_cloth} Cloth', '{i_tek_armour} Improved Armour', ('обладунки й шоломи на ковадлі', 'доспехи и шлемы на наковальне', 'armour and helmets on the anvil')),
+        ('{i_tek_metal} Metal + {i_tek_cloth} Cloth', '{i_tek_armour} Armour', ('обладунки й шоломи на ковадлі', 'доспехи и шлемы на наковальне', 'armour and helmets on the anvil')),
         ('{i_tek_metal} Metal + {i_tek_blood} Anatomy', '{i_tek_surgery} Surgery', ('операції без втрат', 'операции без потерь', 'surgery without harm')),
         (('{i_tek_gold} Gold + Cloth або Food', '{i_tek_gold} Gold + Cloth или Food', '{i_tek_gold} Gold + Cloth or Food'), '{i_tek_economy} Ekonomy', ('поки ні для чого', 'пока ни для чего', 'no use yet')),
         (('{i_tek_fire_skrap} Fire + Stone або Metal', '{i_tek_fire_skrap} Fire + Stone или Metal', '{i_tek_fire_skrap} Fire + Stone or Metal'), '{i_tek_smithing} Smithing', ('збудувати ковадло', 'построить наковальню', 'building the anvil')),

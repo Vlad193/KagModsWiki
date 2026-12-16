@@ -5,7 +5,7 @@ def world(b):
     b.p(('Карта щоразу нова: згенерована 600×150 з печерами, залишками стін, лісами, водою й грибними печерами. Готових карт у ротації немає.',
          'Карта каждый раз новая: сгенерированная 600×150 с пещерами, остатками стен, лесами, водой и грибными пещерами. Готовых карт в ротации нет.',
          'The map is new every time: a generated 600×150 world with caves, wall ruins, forests, water and mushroom caverns. There are no hand-made maps in the rotation.'))
-    b.p(('Гравці з\'являються на випадковій безпечній землі.', 'Игроки появляются на случайной безопасной земле.', 'Players spawn on random safe ground.'))
+    b.p(('Гравці з\'являються на випадковій безпечній землі, не біля самих країв карти (зазвичай не ближче 20 блоків).', 'Игроки появляются на случайной безопасной земле, не у самых краёв карты (обычно не ближе 20 блоков).', 'Players spawn on random safe ground, away from the map edges (usually at least 20 tiles).'))
     b.note(('Перемоги в режимі немає: раунд закінчують голосуванням «Next Map» (не частіше ніж раз на 30 хвилин; генерується нова карта) або адмін.',
             'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 30 минут; генерируется новая карта) или админ.',
             'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 30 minutes; a new map is generated) or by an admin.'))
@@ -74,7 +74,7 @@ def nights(b):
           'Ночью бросаются в атаку, когда рядом собралось мышей не меньше номера дня (минимум 5), и отступают, когда осталась пятая часть стаи. Днём атакуют всегда.',
           'At night they attack once at least as many bats as the day number (minimum 5) have gathered and give up when a fifth of the flock is left. By day they always attack.'),
          ('Вдаряючись об блоки, поволі їх прогризають (не частіше ніж раз на 15 с кожен).', 'Ударяясь о блоки, понемногу их разрушают (не чаще раза в 15 с каждая).', 'Bumping into blocks, they slowly break them (at most once every 15 s each).'),
-         ('На денному світлі гинуть приблизно за 4 хвилини. Швидше — меч чи Light Beam.', 'На дневном свету гибнут примерно за 4 минуты. Быстрее — меч или Light Beam.', 'Daylight kills them in about 4 minutes; a sword or Light Beam is quicker.'))
+         ('На денному світлі гинуть приблизно за 20 секунд.', 'На дневном свету гибнут примерно за 20 секунд.', 'Daylight kills them in about 20 seconds.'))
 
     b.h(('Кам\'яний елементаль', 'Каменный элементаль', 'Stone elemental'))
     b.figs(('c_elemental', ('Елементаль', 'Элементаль', 'Elemental')), ('c_life_boulder', 'Life Boulder'), ('c_elemental_head', ('Голова', 'Голова', 'Head')))
@@ -106,14 +106,14 @@ def nights(b):
 
     b.h(('Темний стовп', 'Тёмный столб', 'Dark pillar'))
     b.figs(('c_dark_pillar', ('Стовп', 'Столб', 'Pillar')), ('body_shadow', ('Мисливець', 'Охотник', 'Hunter')), ('i_dark_sword', 'Dark Sword'))
-    b.ul(('50 здоров\'я. Стоїть, доки не зруйнуєте (мечем, інструментом, стрілами чи Light Beam).', '50 здоровья. Стоит, пока не разрушите (мечом, инструментом, стрелами или Light Beam).', '50 health. It stands until destroyed with a sword, a tool, arrows or Light Beam.'),
+    b.ul(('50 здоров\'я. Стоїть, доки не зруйнуєте (мечем, інструментом, стрілами чи Light Beam). Ближня зброя дістає будь-яку його частину, не лише основу.', '50 здоровья. Стоит, пока не разрушите (мечом, инструментом, стрелами или Light Beam). Ближнее оружие достаёт любую его часть, не только основание.', '50 health. It stands until destroyed with a sword, a tool, arrows or Light Beam. Melee reaches any part of it, not just the base.'),
          ('Поки він є, вночі ви з двома очима бачите як з одним.', 'Пока он есть, ночью вы с двумя глазами видите как с одним.', 'While it stands, two good eyes see like one at night.'),
-         ('Породжує тіньових мисливців з темними мечами: біля стовпа їх стільки, скільки гравців, але не більше за номер дня.',
-          'Порождает теневых охотников с тёмными мечами: у столба их столько, сколько игроков, но не больше номера дня.',
-          'It spawns shadow hunters with dark swords: as many as there are players, capped at the day number.'),
-         ('Кожні 3 хвилини шле загін (до «номера дня») на випадкових гравців. Мисливці проходять крізь стіни.',
-          'Каждые 3 минуты шлёт отряд (до «номера дня») на случайных игроков. Охотники проходят сквозь стены.',
-          'Every 3 minutes it sends a party (up to the day number) after random players. Hunters pass through walls.'),
+         ('Породжує тіньових мисливців з темними мечами, доки біля нього їх не стане стільки, скільки гравців (або більше, якщо розмір загону більший). Поки хтось ближче 20 блоків, нові з\'являються не частіше ніж раз на 2 хвилини.',
+          'Порождает теневых охотников с тёмными мечами, пока возле него их не станет столько, сколько игроков (или больше, если размер отряда больше). Пока кто-то ближе 20 блоков, новые появляются не чаще раза в 2 минуты.',
+          'It spawns shadow hunters with dark swords until there are as many around it as there are players (more if the party size is larger). While someone is within 20 tiles, new ones appear at most once every 2 minutes.'),
+         ('Раз на добу, на світанку, шле загін на випадкових гравців: 1 мисливець у дні 1–5, 2 у дні 6–10 і так далі. Світанок одразу після ночі появи пропускається. Мисливці проходять крізь стіни.',
+          'Раз в сутки, на рассвете, шлёт отряд на случайных игроков: 1 охотник в дни 1–5, 2 в дни 6–10 и так далее. Рассвет сразу после ночи появления пропускается. Охотники проходят сквозь стены.',
+          'Once a day, at dawn, it sends a party after random players: 1 hunter on days 1–5, 2 on days 6–10 and so on. The dawn right after the night it erupts is skipped. Hunters pass through walls.'),
          ('Вдарите по стовпу — усі мисливці за 40 блоків кинуться на вас.', 'Ударите по столбу — все охотники в 40 блоках бросятся на вас.', 'Strike the pillar and every hunter within 40 tiles comes for you.'),
          ('Загиблий мисливець кидає <b>Dark Sword</b> {i_dark_sword} — готовий темний меч.', 'Погибший охотник роняет <b>Dark Sword</b> {i_dark_sword} — готовый тёмный меч.', 'A slain hunter drops a ready <b>Dark Sword</b> {i_dark_sword}.'))
 @page('crown', ('Повітряний замок Корони', 'Воздушный замок Короны', 'The Crown\'s air castle'), ('Збирачі золота з неба: як відкупитися чи перемогти', 'Сборщики золота с неба: как откупиться или победить', 'Gold collectors from the sky: pay them or beat them'),

@@ -104,8 +104,9 @@ def metal(b):
           '<b>Дым.</b> Поставьте над горном трубу (25 камня) и не перекрывайте выход: иначе столб заполняется дымом и топка гаснет. Fizz горит без дыма.',
           '<b>Smoke.</b> Put a chimney (25 stone) above and keep its outlet clear, or the stack fills with smoke and the fire dies. Fizz powder burns without smoke.'))
     b.h(('Замовлення горна', 'Заказы горна', 'Smelter orders'))
-    b.p(('Покладіть сировину в горно, відкрийте інвентар і виберіть замовлення.', 'Положите сырьё в горн, откройте инвентарь и выберите заказ.',
-         'Put the material in the smelter, open it and pick an order.'))
+    b.p(('Покладіть сировину в горно, відкрийте інвентар і виберіть замовлення. Готове, зокрема скло, лишається в інвентарі горна.',
+         'Положите сырьё в горн, откройте инвентарь и выберите заказ. Готовое, включая стекло, остаётся в инвентаре горна.',
+         'Put the material in the smelter, open it and pick an order. The result, glass included, stays in the smelter\'s inventory.'))
     b.table((('Отримуєте', 'Получаете', 'You get'), ('З чого', 'Из чего', 'From'), ('Температура', 'Температура', 'Temperature')), (
         ('{i_metal_bar} Metal Bar', '{i_metal_ore} 1', '500 °C'), ('{i_metal_bar} Metal Bar', '{i_metal_drop} 1', '400 °C'),
         ('{i_gold_bar} Gold Bar', '{i_gold_ore} 1', '250 °C'), ('{i_gold_bar} Gold Bar', '{i_gold_drop} 1', '200 °C'),
