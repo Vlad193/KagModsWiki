@@ -2,13 +2,13 @@
       ('Карти й час', 'Карты и время', 'Maps and time'))
 def world(b):
     b.h(('Ротація', 'Ротация', 'Rotation'))
-    b.p(('Карта щоразу нова: згенерована 600×150 з печерами, залишками стін, лісами, водою й грибними печерами. Готових карт у ротації немає.',
-         'Карта каждый раз новая: сгенерированная 600×150 с пещерами, остатками стен, лесами, водой и грибными пещерами. Готовых карт в ротации нет.',
-         'The map is new every time: a generated 600×150 world with caves, wall ruins, forests, water and mushroom caverns. There are no hand-made maps in the rotation.'))
+    b.p(('Карта щоразу нова: згенерована 500×124 із плиток 4×4 блоки: 3–6 областей зліва направо (луки, ліс, пустеля, джунглі, океан), пагорби, печери, тунелі, жили руди, руїни стін, водойми й помости. Готових карт у ротації немає.',
+         'Карта каждый раз новая: сгенерированная 500×124 из плиток 4×4 блока: 3–6 областей слева направо (луга, лес, пустыня, джунгли, океан), холмы, пещеры, туннели, жилы руды, руины стен, водоёмы и мостки. Готовых карт в ротации нет.',
+         'The map is new every time: a generated 500×124 world stitched from 4×4-block tiles: 3 to 6 regions from left to right (grassland, forest, desert, jungle, ocean), hills, caves, tunnels, ore veins, wall ruins, ponds and piers. There are no hand-made maps in the rotation.'))
     b.p(('Гравці з\'являються на випадковій безпечній землі, не біля самих країв карти (зазвичай не ближче 20 блоків).', 'Игроки появляются на случайной безопасной земле, не у самых краёв карты (обычно не ближе 20 блоков).', 'Players spawn on random safe ground, away from the map edges (usually at least 20 tiles).'))
-    b.note(('Перемоги в режимі немає: раунд закінчують голосуванням «Next Map» (не частіше ніж раз на 30 хвилин; генерується нова карта) або адмін.',
-            'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 30 минут; генерируется новая карта) или админ.',
-            'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 30 minutes; a new map is generated) or by an admin.'))
+    b.note(('Перемоги в режимі немає: раунд закінчують голосуванням «Next Map» (не частіше ніж раз на 10 хвилин; генерується нова карта) або адмін.',
+            'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 10 минут; генерируется новая карта) или админ.',
+            'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 10 minutes; a new map is generated) or by an admin.'))
     b.h(('Доба', 'Сутки', 'Day cycle'))
     b.ul(('Доба триває 15 хвилин: ігрова година — 37.5 с. Старт раунду — світанок (05:00), годинник у кутку.',
           'Сутки длятся 15 минут: игровой час — 37.5 с. Старт раунда — рассвет (05:00), часы в углу.',
@@ -27,7 +27,7 @@ def world(b):
     ))
     b.ul(('Біля води земля заростає травою, кущами, деревами й квітами; без води — пересихає.', 'У воды земля зарастает травой, кустами, деревьями и цветами; без воды — пересыхает.',
           'Land near water overgrows with grass, bushes, trees and flowers; without water it dries out.'),
-         ('Кури та бізон з\'являються знову, коли їх мало.', 'Куры и бизон появляются снова, когда их мало.', 'Chickens and a bison respawn when they run low.'))
+         ('Кури та бізон з\'являються знову, коли їх мало; бізон не з\'являється ближче ніж за 20 блоків від гравця.', 'Куры и бизон появляются снова, когда их мало; бизон не появляется ближе чем в 20 блоках от игрока.', 'Chickens and a bison respawn when they run low; the bison never appears within 20 tiles of a player.'))
     b.note(('Раз на 15 хвилин гра прибирає речі, що лежать покинуті понад 30 хвилин. Цінне складайте в скрині й на полиці.',
             'Раз в 15 минут игра убирает вещи, брошенные больше 30 минут назад. Ценное складывайте в сундуки и на полки.',
             'Every 15 minutes the game removes items left lying for over 30 minutes. Keep valuables in chests and on shelves.'))
@@ -36,9 +36,9 @@ def world(b):
 @page('nights', ('Нічні події', 'Ночные события', 'Night events'), ('Сім напастей і як їх пережити', 'Семь напастей и как их пережить', 'Seven disasters and how to survive them'),
       ('Ночі', 'Ночи', 'Nights'))
 def nights(b):
-    b.p(('О 21:00 гра обирає одну з семи подій (рівні шанси) і пише про неї в чат. Першої ночі раунду — лише кажани або орда. «День» нижче — номер доби від старту раунду (нова кожні 15 хвилин, на світанку).',
-         'В 21:00 игра выбирает одно из семи событий (равные шансы) и пишет о нём в чат. В первую ночь раунда — только летучие мыши или орда. «День» ниже — номер суток от старта раунда (новые каждые 15 минут, на рассвете).',
-         'At 21:00 one of seven events is picked (equal odds) and announced in chat. The first night of a round brings only bats or the horde. "Day" below is the day number of the round (a new one every 15 minutes, at dawn).'))
+    b.p(('О 21:00 гра обирає одну з семи подій (рівні шанси) і пише про неї в чат. Першої ночі раунду — лише кажани або Корона. «День» нижче — номер доби від старту раунду (нова кожні 15 хвилин, на світанку).',
+         'В 21:00 игра выбирает одно из семи событий (равные шансы) и пишет о нём в чат. В первую ночь раунда — только летучие мыши или Корона. «День» ниже — номер суток от старта раунда (новые каждые 15 минут, на рассвете).',
+         'At 21:00 one of seven events is picked (equal odds) and announced in chat. The first night of a round brings only bats or the Crown. "Day" below is the day number of the round (a new one every 15 minutes, at dawn).'))
     b.table((('Повідомлення в чаті', 'Сообщение в чате', 'Chat message'), ('Подія', 'Событие', 'Event'), ('Що відбувається', 'Что происходит', 'What happens'), ('Як пережити', 'Как пережить', 'How to cope')), (
         ('<i>Tis a terrible day for rain...</i>', ('{c_bat} Кривавий дощ', '{c_bat} Кровавый дождь', '{c_bat} Blood rain'),
          ('Дощ до наступної ночі. Одразу «гравці × день» кажанів, далі по одному кожні 5 с до ранку.', 'Дождь до следующей ночи. Сразу «игроки × день» мышей, затем по одной каждые 5 с до утра.', 'Rain until the next nightfall. "Players × day" bats at once, then one every 5 s until morning.'),
@@ -78,9 +78,9 @@ def nights(b):
 
     b.h(('Кам\'яний елементаль', 'Каменный элементаль', 'Stone elemental'))
     b.figs(('c_elemental', ('Елементаль', 'Элементаль', 'Elemental')), ('c_life_boulder', 'Life Boulder'), ('c_elemental_head', ('Голова', 'Голова', 'Head')))
-    b.p(('Складається з 12 живих брил: голова, ядро, по дві в нозі, по три в руці. Одинак отримує одного, група — двох з обох боків.',
-         'Состоит из 12 живых глыб: голова, ядро, по две в ноге, по три в руке. Одиночка получает одного, группа — двух с обеих сторон.',
-         'Built of 12 living boulders: head, core, two per leg, three per arm. A lone player gets one, a group gets one on each side.'))
+    b.p(('Складається з 12 живих брил: голова, ядро, по дві в нозі, по три в руці. Одинак отримує одного, група — двох з обох боків. Брили вилазять із землі приблизно за секунду.',
+         'Состоит из 12 живых глыб: голова, ядро, по две в ноге, по три в руке. Одиночка получает одного, группа — двух с обеих сторон. Глыбы вылезают из земли примерно за секунду.',
+         'Built of 12 living boulders: head, core, two per leg, three per arm. A lone player gets one, a group gets one on each side. The boulders climb out of the ground in about a second.'))
     b.ul(('<b>Вбити:</b> зруйнуйте і ядро, і голову. Кожна брила — 6 здоров\'я, меч і стріли б\'ють по каменю вдвічі слабше. Голова випускає вогника {c_wisp} (@soul).',
           '<b>Убить:</b> разрушьте и ядро, и голову. Каждая глыба — 6 здоровья, меч и стрелы бьют по камню вдвое слабее. Голова выпускает огонька {c_wisp} (@soul).',
           '<b>To kill it</b> destroy both the core and the head. Each boulder has 6 health; swords and arrows do half. The head releases a wisp {c_wisp} (@soul).'),
@@ -98,7 +98,7 @@ def nights(b):
           'Зомби вылезают у кустов и деревьев и идут к ближайшему игроку, а без игроков — к постройкам. Ночью вдвое быстрее.',
           'Zombies rise by bushes and trees and march on the nearest player, or on buildings. Twice as fast at night.'),
          ('Відсталі під природним ґрунтом «прокопуються» й виринають біля орди.', 'Отставшие под природным грунтом «прокапываются» и выныривают у орды.', 'Stragglers under natural ground dig through and surface with the horde.'),
-         ('Удар зомбі вночі — 2, удень — 0.5. Тримаючи атаку вночі, вони лізуть по задній стіні.', 'Удар зомби ночью — 2, днём — 0.5. Удерживая атаку ночью, они лезут по задней стене.', 'A zombie hit does 2 at night, 0.5 by day. While attacking at night they can climb back walls.'),
+         ('Удар зомбі вночі — 2, удень — 0.5, раз на 2 с. Тримаючи атаку вночі, вони лізуть по задній стіні. Самі удари блоки не ламають: перешкоду на шляху пробивають, лише застрягши.', 'Удар зомби ночью — 2, днём — 0.5, раз в 2 с. Удерживая атаку ночью, они лезут по задней стене. Сами удары блоки не ломают: преграду на пути пробивают, только застряв.', 'A zombie hit does 2 at night, 0.5 by day, once every 2 s. While attacking at night they can climb back walls. The blows themselves do not break blocks: zombies only punch through an obstacle once stuck on their path.'),
          ('Орда загризає бізона й акул, повз яких проходить.', 'Орда загрызает бизона и акул, мимо которых идёт.', 'The horde also tears apart bison and sharks it passes.'))
     b.note(('Зомбі орди першими днями гнилі: кінцівки ледь тримаються, інколи без руки. З 10-го дня виходять цілими.',
             'Зомби орды в первые дни гнилые: конечности еле держатся, иногда без руки. С 10-го дня выходят целыми.',
@@ -193,7 +193,10 @@ def ghosts(b):
          ('Говорите «по-ектоплазмовому»: чують лише привиди та ті, хто має духовний зір (він же пише привидам повідомленням, що починається з «s »).',
           'Говорите «по-эктоплазменному»: слышат лишь призраки и обладающие духовным зрением (они отвечают сообщением, начинающимся с «s »).',
           'Your chat is spectral: only ghosts and those with spirit sight hear it (they can answer by starting a message with "s ").'),
-         ('Ектоплазма тане по 2 кожні 3 с. Скінчиться — з\'явитеся заново.', 'Эктоплазма тает по 2 каждые 3 с. Кончится — появитесь заново.', 'Ectoplasm drains 2 every 3 s. When it is gone you respawn.'))
+         ('Ектоплазма тане по 2 кожні 3 с. Скінчиться — з\'явитеся заново.', 'Эктоплазма тает по 2 каждые 3 с. Кончится — появитесь заново.', 'Ectoplasm drains 2 every 3 s. When it is gone you respawn.'),
+         ('Якщо темряви більше, ніж 10 × ектоплазми, плату беруть темрявою: 1 темряви замість 1 ектоплазми.',
+          'Если тьмы больше, чем 10 × эктоплазмы, плату берут тьмой: 1 тьмы вместо 1 эктоплазмы.',
+          'When darkness exceeds 10 × ectoplasm, the upkeep is paid in darkness: 1 darkness instead of 1 ectoplasm.'))
     b.h(('Як повернутися', 'Как вернуться', 'Coming back'))
     b.ol(('При 50 ектоплазми відкриється Ethereal Possession (@spirit).', 'При 50 эктоплазмы откроется Ethereal Possession (@spirit).', 'At 50 ectoplasm you learn Ethereal Possession (@spirit).'),
          ('Підлетіть до тіла без господаря з цілим тулубом (хоч і до власного) й застосуйте.', 'Подлетите к телу без хозяина с целым туловищем (хоть и к своему) и примените.', 'Fly to an ownerless body with a sound torso, even your own, and use it.'),
@@ -235,7 +238,7 @@ def beings(b):
          ('Гинучи, залишає нове темне осердя.', 'Погибая, оставляет новое тёмное ядро.', 'When it dies it leaves a new dark core.'))
     b.h(('Золота істота', 'Золотое существо', 'The golden being'))
     b.figs(('c_golden_being', ''))
-    b.ul(('Як стати: торкнутися повної кулі Light-вівтаря (@altar).', 'Как стать: коснуться полного шара Light-алтаря (@altar).', 'Touch a full Light altar orb (@altar) to become one.'),
+    b.ul(('Як стати: торкнутися кулі Light-вівтаря з 1000 золота (@altar).', 'Как стать: коснуться шара Light-алтаря с 1000 золота (@altar).', 'Touch a Light altar orb holding 1000 gold (@altar) to become one.'),
          ('Світловий зір, потужність світлових заклять ×5, темрява на нього не діє. ЛКМ — довгий промінь, що палить темних і лікує інших.',
           'Световое зрение, мощь световых заклинаний ×5, тьма на него не действует. ЛКМ — длинный луч, жгущий тёмных и лечащий остальных.',
           'Light sight, light spells ×5, immune to darkness. Left click fires a long beam that sears the dark and heals the rest.'),
@@ -281,7 +284,4 @@ def unknown(b):
     b.ul(('Як саме голем зі штучною головою обирає, кого слухати: налаштування наказів схоже, не підключене.',
           'Как именно голем с искусственной головой выбирает, кого слушать: настройка приказов похоже, не подключена.',
           'How a golem with an artificial head picks whom to obey: the order settings seem not to be wired up.'),
-         ('Як «вжити» перлину темряви заради темряви, про що каже опис закляття: такого коду не знайдено.',
-          'Как «употребить» жемчужину тьмы ради тьмы, о чём говорит описание заклинания: такого кода не найдено.',
-          'How to consume a dark pearl for darkness, as the spell text says: no such code was found.'),
          ('Точні швидкості ударів і відчуття керування.', 'Точные скорости ударов и ощущения управления.', 'Exact attack speeds and the feel of the controls.'))

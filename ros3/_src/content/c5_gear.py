@@ -37,11 +37,11 @@ def weapons(b):
             'Стрелы {i_mat_arrows} не крафтят и не продают. Их носят лучники Короны (по 30, @crown); воткнувшиеся стрелы можно подбирать.',
             'Arrows {i_mat_arrows} are neither crafted nor sold. Crown archers carry 30 each (@crown); stuck arrows can be picked up again.'))
     b.h(('Бойові молоти', 'Боевые молоты', 'Warhammers'))
-    b.p(('Дві руки. Удар іде знизу вгору й підкидає ціль, ламає блоки, споруди, двері, шипи, драбини й скрині — зокрема й свої. Кують на ковадлі (@anvil).',
-         'Две руки. Удар идёт снизу вверх и подбрасывает цель, ломает блоки, постройки, двери, шипы, лестницы и сундуки — в том числе свои. Куют на наковальне (@anvil).',
-         'Two hands. The upswing throws the target upwards and wrecks blocks, buildings, doors, spikes, ladders and chests, your own included. Forged on an anvil (@anvil).'))
+    b.p(('Дві руки. Удар іде знизу вгору й підкидає ціль, ламає споруди, двері, шипи, драбини й скрині — зокрема й свої. Збудовані блоки теж, але приблизно половину за удар; природний ґрунт і камінь гравцеві не піддаються. Кують на ковадлі (@anvil).',
+         'Две руки. Удар идёт снизу вверх и подбрасывает цель, ломает постройки, двери, шипы, лестницы и сундуки — в том числе свои. Построенные блоки тоже, но примерно половину за удар; природный грунт и камень игроку не поддаются. Куют на наковальне (@anvil).',
+         'Two hands. The upswing throws the target upwards and wrecks buildings, doors, spikes, ladders and chests, your own included. Built blocks too, but only about half per swing; natural soil and rock do not give way to a player. Forged on an anvil (@anvil).'))
     b.table((('Молот', 'Молот', 'Warhammer'), ('Шкода', 'Урон', 'Damage'), ('Особливість', 'Особенность', 'Notes'), ('З чого кують', 'Из чего куют', 'Forged from')), (
-        ('{i_wooden_warhammer} Wooden Warhammer', 2, ('не бере металеві двері', 'не берёт металлические двери', 'cannot break metal doors'), '{i_log}'),
+        ('{i_wooden_warhammer} Wooden Warhammer', 2, ('найслабший', 'самый слабый', 'the weakest'), '{i_log}'),
         ('{i_metal_warhammer} Metal Warhammer', 5, ('повільніший замах', 'замах медленнее', 'slower swing'), '{i_metal_bar}'),
         ('{i_duram_warhammer} Duram Warhammer', 6, ('повільніший замах', 'замах медленнее', 'slower swing'), '{i_duram_bar}'),
         ('{i_gold_warhammer} Gold Warhammer', 8, ('удвічі повільніший', 'вдвое медленнее', 'half as fast'), '{i_gold_bar}'),

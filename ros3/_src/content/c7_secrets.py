@@ -26,13 +26,13 @@ def altar(b):
           'Up to 1000 light (sun, Light Beam, the golden being\'s beam) and 1000 gold ("Offer gold", +25 per bar). More gold means faster charging and giving, up to ×5.'),
          ('Золоту кулю можна бити: випадають шматки золота {i_gold_drop}.', 'Золотой шар можно бить: выпадают куски золота {i_gold_drop}.', 'Strike a gold-filled orb and gold chunks {i_gold_drop} fall out.'),
          ('Куля світить і відганяє злих привидів.', 'Шар светит и отгоняет злых призраков.', 'The orb gives light and keeps evil ghosts away.'),
-         ('Повна куля (1000 і 1000) + жива людина зі здатністю до світла, яка її торкнеться, = золота істота (@beings).',
-          'Полный шар (1000 и 1000) + живой человек со способностью к свету, коснувшийся его, = золотое существо (@beings).',
-          'A full orb (1000 and 1000) touched by a living human with the light ability makes a golden being (@beings).'))
+         ('Куля з 1000 золота + жива людина зі здатністю до світла, яка її торкнеться, = золота істота (@beings). Якщо в кулі менше 1000 світла, бракуюче (до 50) списується з вашого світла.',
+          'Шар с 1000 золота + живой человек со способностью к свету, коснувшийся его, = золотое существо (@beings). Если в шаре меньше 1000 света, недостающее (до 50) списывается с вашего света.',
+          'An orb with 1000 gold touched by a living human with the light ability makes a golden being (@beings). If the orb holds less than 1000 light, the missing part (up to 50) is taken from your own light.'))
     b.h(('Переходи', 'Переходы', 'Travel'))
-    b.p(('Між вівтарями Light (50 світла з кулі) або Dark (10 вашої темряви): кнопка «Travel», до вівтарів того самого виду, куди вам відчинено.',
-         'Между алтарями Light (50 света из шара) или Dark (10 вашей тьмы): кнопка «Travel», к алтарям того же вида, куда вам открыто.',
-         'Between Light altars (50 light from the orb) or Dark altars (10 of your darkness): press "Travel" to any altar of the same kind that you may use.'))
+    b.p(('Між вівтарями Light (50 світла з кулі) або Dark (10 вашої темряви): кнопка «Travel», до будь-якого вівтаря того самого виду.',
+         'Между алтарями Light (50 света из шара) или Dark (10 вашей тьмы): кнопка «Travel», к любому алтарю того же вида.',
+         'Between Light altars (50 light from the orb) or Dark altars (10 of your darkness): press "Travel" to any altar of the same kind.'))
 
 
 @page('research', ('Дослідження й технології', 'Исследования и технологии', 'Research and technology'),
@@ -118,7 +118,7 @@ def sources(b):
         ('{i_mat_arrows} Arrows', ('лучники Корони (@crown)', 'лучники Короны (@crown)', 'Crown archers (@crown)'), ('лук', 'лук', 'the bow')),
         ('{i_loose_ectoplasm} Ectoplasm', ('лілії, зниклі привиди', 'лилии, исчезнувшие призраки', 'lilies, faded ghosts'), '@jars'),
         ('{c_wisp} Wisp', ('Дерево життя, зрідка інші дерева', 'Дерево жизни, изредка другие деревья', 'the Life Tree, rarely other trees'), '@jars'),
-        ('{i_dark_pearl} Pearl', ('@dark, істота темряви', '@dark, существо тьмы', '@dark, the dark being'), ('посох, оберіг, вівтар', 'посох, оберег, алтарь', 'staff, ward, altar')),
+        ('{i_dark_pearl} Pearl', ('@dark, істота темряви', '@dark, существо тьмы', '@dark, the dark being'), ('посох, оберіг, вівтар; з\'їсти — +80–90 темряви', 'посох, оберег, алтарь; съесть — +80–90 тьмы', 'staff, ward, altar; eat it for +80–90 darkness')),
         ('{i_coin} Coin', ('крамниць немає, монети не потрібні', 'лавок нет, монеты не нужны', 'there is no shop, so coins are useless'), '—'),
     ))
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cut the wiki pictures out of the ROS_v12 sprites.
+"""Cut the wiki pictures out of the ROS_v13 sprites.
 
-    python -I make_images.py "<KAG>/Mods/ROS_v12"
+    python -I make_images.py "<KAG>/Mods/ROS_v13"
 
 Writes into img/ next to this file. Needs Pillow. <KAG>/Base is searched for
 what the mod does not ship.

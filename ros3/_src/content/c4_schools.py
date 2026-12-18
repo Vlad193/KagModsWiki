@@ -299,7 +299,7 @@ def dark_page(b):
             '1000 тьмы у живого человека превращают его в существо тьмы (@beings), если такого или тёмного ядра ещё нет в мире.',
             '1000 darkness turns a living human into the dark being (@beings), if neither one nor a dark core exists yet.'))
     b.table(HEAD, (
-        spell('DarkPearlIcon', 'Shadow Pearl', need(DARK, 300), dark_(100), V, 10, ('Створює перлину темряви.', 'Создаёт жемчужину тьмы.', 'Forms a pearl of darkness.')),
+        spell('DarkPearlIcon', 'Shadow Pearl', need(DARK, 300), dark_(100), V, 10, ('Створює перлину темряви; з\'їдена, вона дає 80–90 темряви.', 'Создаёт жемчужину тьмы; съеденная, она даёт 80–90 тьмы.', 'Forms a pearl of darkness; eaten, it gives 80 to 90 darkness.')),
         spell('DarkRecall', 'Nothing to Fear', need(DARK, 400), dark_(20), I, 10, ('Телепорт у випадкове темне сухе місце.', 'Телепорт в случайное тёмное сухое место.', 'Teleports you to a random dark, dry spot.')),
         spell('DarkInfuse', 'Infuse: Darkness', need(DARK, 600), dark_(100), V, 5, ('Проклятий предмет отруює темрявою власника й тих, хто поруч.', 'Проклятый предмет отравляет тьмой владельца и тех, кто рядом.', 'A cursed item corrupts its bearer and everyone close.')),
         spell('DarkRegrowth', 'Dark Growth', need(DARK, 600), dark_(100), T, 0, ('Тіньова копія втраченої руки чи ноги.', 'Теневая копия потерянной руки или ноги.', 'A shadow copy of a missing arm or leg.')),
