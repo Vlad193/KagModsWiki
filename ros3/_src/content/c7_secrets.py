@@ -1,8 +1,8 @@
 @page('altar', ('Вівтар', 'Алтарь', 'Altar'), ('Вісім видів, жертви та переходи', 'Восемь видов, жертвы и переходы', 'Eight kinds, sacrifices and travel'))
 def altar(b):
-    b.p(('Вівтар (100 каменю) — це ще й операційний стіл. Звичайний вівтар можна <b>один раз</b> наситити, і він назавжди стане одним із семи видів.',
-         'Алтарь (100 камня) — это ещё и операционный стол. Обычный алтарь можно <b>один раз</b> насытить, и он навсегда станет одним из семи видов.',
-         'An altar (100 stone) is also an operating table. A plain altar can be infused <b>once</b> and becomes one of seven kinds for good.'))
+    b.p(('Вівтар (100 каменю) — це ще й операційний стіл. Звичайний вівтар можна <b>один раз</b> наситити, і він назавжди стане одним із семи видів. На кожному вівтарі є кнопка «Set spawn point»: наступне нове життя почнеться на ньому (навіть якщо місце захаращене); знищений вівтар вибір скасовує.',
+         'Алтарь (100 камня) — это ещё и операционный стол. Обычный алтарь можно <b>один раз</b> насытить, и он навсегда станет одним из семи видов. На каждом алтаре есть кнопка «Set spawn point»: следующая новая жизнь начнётся на нём (даже если место загромождено); разрушенный алтарь отменяет выбор.',
+         'An altar (100 stone) is also an operating table. A plain altar can be infused <b>once</b> and becomes one of seven kinds for good. Every altar has a "Set spawn point" button: your next fresh life appears on it (even if the spot is obstructed); when it is destroyed, the choice is lost.'))
     b.table((('Вид', 'Вид', 'Kind'), ('Чим наситити', 'Чем насытить', 'Infuse with'), ('Що дає', 'Что даёт', 'What it does')), (
         ('{altar_plain} Plain', '—', ('операції', 'операции', 'surgery')),
         ('{altar_flow} Flow', '{i_tek_air} Air', ('дії в коді немає', 'действия в коде нет', 'no effect in the code')),

@@ -61,7 +61,7 @@ def recipes(b):
          'Hold the stick and press "Create". The stick is used up.'))
     b.table(head, (('{i_hachet} Hatchet', '25 ' + S), ('{i_mallet} Mallet', '1 {i_log}'), ('{i_spear} Spear', '25 ' + S),
                    ('{i_staff} Staff', '—'), ('{ward_none} Ward', '—'), (('{b_stickfire} Багаття', '{b_stickfire} Костёр', '{b_stickfire} Campfire'), '—'),
-                   ('{i_wood_spade} Wooden Spade', '—'), ('{i_torch} Torch', '—')))
+                   ('{i_wood_spade} Wooden Spade', '—'), ('{i_torch} Torch', '—'), ('{i_stone_knife} Stone Knife', '10 ' + S)))
     b.h(('З колоди {i_log}', 'Из бревна {i_log}', 'From a log {i_log}'))
     b.table(head, (('{b_cage} Cage', ('— (ловить вогника, курку, рибу)', '— (ловит огонька, курицу, рыбу)', '— (catches a wisp, chicken or fish)')),
                    ('{i_core} Core', '—')))

@@ -10,10 +10,10 @@ def world(b):
             'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 10 минут; генерируется новая карта) или админ.',
             'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 10 minutes; a new map is generated) or by an admin.'))
     b.h(('Доба', 'Сутки', 'Day cycle'))
-    b.ul(('Доба триває 15 хвилин: ігрова година — 37.5 с. Старт раунду — світанок (05:00), годинник у кутку.',
-          'Сутки длятся 15 минут: игровой час — 37.5 с. Старт раунда — рассвет (05:00), часы в углу.',
-          'A day lasts 15 minutes, 37.5 s per game hour. Rounds start at dawn (05:00); the clock is in the corner.'),
-         ('Ніч 21:00–05:00 (5 хвилин), щоразу з подією (@nights). Світло Light-вівтаря набирається лише вдень.', 'Ночь 21:00–05:00 (5 минут), каждый раз с событием (@nights). Свет Light-алтаря копится только днём.', 'Night runs 21:00–05:00 (5 minutes) and always brings an event (@nights). The Light altar only charges by day.'))
+    b.ul(('Доба триває 15 хвилин: ігрова година — 37.5 с. Старт раунду — світанок (06:00), годинник у кутку.',
+          'Сутки длятся 15 минут: игровой час — 37.5 с. Старт раунда — рассвет (06:00), часы в углу.',
+          'A day lasts 15 minutes, 37.5 s per game hour. Rounds start at dawn (06:00); the clock is in the corner.'),
+         ('Ніч 21:00–06:00 (близько 5.6 хвилини), щоразу з подією (@nights). Світло Light-вівтаря набирається лише вдень.', 'Ночь 21:00–06:00 (около 5.6 минуты), каждый раз с событием (@nights). Свет Light-алтаря копится только днём.', 'Night runs 21:00–06:00 (about 5.6 minutes) and always brings an event (@nights). The Light altar only charges by day.'))
     b.h(('Погода й природа', 'Погода и природа', 'Weather and nature'))
     b.p(('Щоранку гра кидає погоду (якщо не триває погода нічної події):', 'Каждое утро игра бросает погоду (если не идёт погода ночного события):', 'Each dawn the weather is rolled, unless a night event\'s weather is still running:'))
     b.table((('Погода', 'Погода', 'Weather'), ('Шанс', 'Шанс', 'Chance'), ('Тепло під небом', 'Тепло под небом', 'Warmth under open sky'), ('Заростання', 'Зарастание', 'Plant growth')), (
@@ -94,9 +94,9 @@ def nights(b):
 
     b.h(('Орда зомбі', 'Орда зомби', 'Zombie horde'))
     b.figs(('body_zombie', ('Зомбі', 'Зомби', 'Zombie')))
-    b.ul(('Зомбі вилазять біля кущів і дерев та йдуть до найближчого гравця, а без гравців — до споруд. Уночі вдвічі швидше.',
-          'Зомби вылезают у кустов и деревьев и идут к ближайшему игроку, а без игроков — к постройкам. Ночью вдвое быстрее.',
-          'Zombies rise by bushes and trees and march on the nearest player, or on buildings. Twice as fast at night.'),
+    b.ul(('Зомбі вилазять біля кущів і дерев та йдуть до найближчого гравця, а без гравців — до споруд. Рух орди веде маркер, який зникає на світанку.',
+          'Зомби вылезают у кустов и деревьев и идут к ближайшему игроку, а без игроков — к постройкам. Движение орды ведёт маркер, исчезающий на рассвете.',
+          'Zombies rise by bushes and trees and march on the nearest player, or on buildings. A marker leads the march and disappears at dawn.'),
          ('Відсталі під природним ґрунтом «прокопуються» й виринають біля орди.', 'Отставшие под природным грунтом «прокапываются» и выныривают у орды.', 'Stragglers under natural ground dig through and surface with the horde.'),
          ('Удар зомбі вночі — 2, удень — 0.5, раз на 2 с. Тримаючи атаку вночі, вони лізуть по задній стіні. Самі удари блоки не ламають: перешкоду на шляху пробивають, лише застрягши.', 'Удар зомби ночью — 2, днём — 0.5, раз в 2 с. Удерживая атаку ночью, они лезут по задней стене. Сами удары блоки не ломают: преграду на пути пробивают, только застряв.', 'A zombie hit does 2 at night, 0.5 by day, once every 2 s. While attacking at night they can climb back walls. The blows themselves do not break blocks: zombies only punch through an obstacle once stuck on their path.'),
          ('Орда загризає бізона й акул, повз яких проходить.', 'Орда загрызает бизона и акул, мимо которых идёт.', 'The horde also tears apart bison and sharks it passes.'))
@@ -148,7 +148,7 @@ def crown(b):
 def plants(b):
     b.table((('Рослина', 'Растение', 'Plant'), ('Дає', 'Даёт', 'Gives')), (
         (('Дерева (сосна, кущисте, велике)', 'Деревья (сосна, кустистое, большое)', 'Trees (pine, bushy, large)'), ('{i_log} колоди, {i_stick} палиці, {i_seed} насіння', '{i_log} брёвна, {i_stick} палки, {i_seed} семена', 'logs {i_log}, sticks {i_stick}, seeds {i_seed}')),
-        (('Дерево життя', 'Дерево жизни', 'Life Tree'), ('накопичує до 1000 життя, народжує вогників {c_wisp}', 'копит до 1000 жизни, рождает огоньков {c_wisp}', 'stores up to 1000 life and breeds wisps {c_wisp}')),
+        (('Дерево життя', 'Дерево жизни', 'Life Tree'), ('накопичує до 1000 життя, народжує вогників {c_wisp} (кожен коштує дереву життя, і лише коли в ньому понад 900)', 'копит до 1000 жизни, рождает огоньков {c_wisp} (каждый стоит дереву жизни, и лишь когда в нём больше 900)', 'stores up to 1000 life and breeds wisps {c_wisp} (each costs the tree life, and only while it holds over 900)')),
         (('Кущ і великий кущ', 'Куст и большой куст', 'Bush and large bush'), ('{i_fibre} волокно', '{i_fibre} волокно', 'fibre {i_fibre}')),
         (('Квіти', 'Цветы', 'Flowers'), '{i_flower_bundle} Flower Bundle'),
         (('Лілія', 'Лилия', 'Lily'), ('випускає ектоплазму замість есенції', 'выпускает эктоплазму вместо эссенции', 'sheds ectoplasm instead of essence')),
@@ -193,7 +193,7 @@ def ghosts(b):
          ('Говорите «по-ектоплазмовому»: чують лише привиди та ті, хто має духовний зір (він же пише привидам повідомленням, що починається з «s »).',
           'Говорите «по-эктоплазменному»: слышат лишь призраки и обладающие духовным зрением (они отвечают сообщением, начинающимся с «s »).',
           'Your chat is spectral: only ghosts and those with spirit sight hear it (they can answer by starting a message with "s ").'),
-         ('Ектоплазма тане по 2 кожні 3 с. Скінчиться — з\'явитеся заново.', 'Эктоплазма тает по 2 каждые 3 с. Кончится — появитесь заново.', 'Ectoplasm drains 2 every 3 s. When it is gone you respawn.'),
+         ('Ектоплазма тане по 1 кожні 3 с. Скінчиться — з\'явитеся заново.', 'Эктоплазма тает по 1 каждые 3 с. Кончится — появитесь заново.', 'Ectoplasm drains 1 every 3 s. When it is gone you respawn.'),
          ('Якщо темряви більше, ніж 10 × ектоплазми, плату беруть темрявою: 1 темряви замість 1 ектоплазми.',
           'Если тьмы больше, чем 10 × эктоплазмы, плату берут тьмой: 1 тьмы вместо 1 эктоплазмы.',
           'When darkness exceeds 10 × ectoplasm, the upkeep is paid in darkness: 1 darkness instead of 1 ectoplasm.'))
@@ -264,16 +264,15 @@ def unknown(b):
          'Вики составлена по коду, в игре ничего не проверялось. Ниже — то, чего, судя по коду, в обычном матче не получить.',
          'This wiki was written from the code; nothing was tested in game. Below is what, going by the code, a normal match never gives you.'))
     b.table((('Що', 'Что', 'What'), ('Чому', 'Почему', 'Why')), (
-        ('{=AscendIcon} Ascend', ('не відкривається порогами; книгу може написати лише той, хто вже знає', 'не открывается порогами; книгу может написать лишь знающий', 'no threshold grants it, and only someone who knows it can write the book')),
+        ('{=AscendIcon} Ascend', ('лишилося в коді як заклинання посохів, але вивчити його не можна', 'осталось в коде как заклинание посохов, но изучить его нельзя', 'kept in the code as a staff spell, but it cannot be studied')),
         ('{=ImbueCorpse} Imbue: Corpse, {=GuardianSwitch} Guardian\'s Switch', ('перше вимагає «memories», яких ніхто не дає; друге — лише для прив\'язаного привида-канібала', 'первое требует «memories», которых никто не даёт; второе — только для привязанного призрака-каннибала', 'the first needs "memories" nothing grants; the second is only for a tethered cannibal ghost')),
-        ('{=CorruptOrb} Persistant Orb, {=CorruptTendril} Tendrils of Pain, {i_dark_staff} Greater Dark Staff', ('нікому не видаються', 'никому не выдаются', 'granted to nobody')),
-        (('Закляття Flow', 'Заклинания Flow', 'Flow spells'), ('їх немає; вівтар Flow нічого не робить', 'их нет; алтарь Flow ничего не делает', 'there are none; the Flow altar does nothing')),
+        ('{=CorruptOrb} Persistent Orb, {=CorruptTendril} Tendrils of Pain, {i_dark_staff} Greater Dark Staff', ('нікому не видаються', 'никому не выдаются', 'granted to nobody')),
+        (('Закляття Flow', 'Заклинания Flow', 'Flow spells'), ('лише Flow Vision, і той лише з книги; вівтар Flow нічого не робить', 'только Flow Vision, и то лишь из книги; алтарь Flow ничего не делает', 'only Flow Vision, and only from a book; the Flow altar does nothing')),
         ('{body_fairy} {body_goblin} {body_gnome}', ('тіла без джерела', 'тела без источника', 'bodies with no source')),
         ('{i_mat_bullet}', ('виливаються, але стріляти ними нічим', 'отливаются, но стрелять ими нечем', 'can be cast but nothing fires them')),
         ('Volatiles, Ekonomy, Mechanics, Minting', ('технології без застосування або без рецепта', 'технологии без применения или рецепта', 'tech with no use or no recipe')),
         ('{i_grapple} {i_drill} {i_pirate_hat}', ('не крафтяться й не продаються', 'не крафтятся и не продаются', 'neither crafted nor sold')),
         (('Меморіальний камінь {b_memorial}', 'Мемориальный камень {b_memorial}', 'Memorial stone {b_memorial}'), ('буває лише на готових картах, яких немає в ротації', 'бывает только на готовых картах, которых нет в ротации', 'only hand-made maps have it, and none is in the rotation')),
-        (('Бар\'єр', 'Барьер', 'Barrier'), ('закляття лише екіпажу Корони', 'заклинание только экипажа Короны', 'a spell only the Crown crew has')),
         (('Метеорити', 'Метеориты', 'Meteors'), ('їхню появу вимкнено в коді погоди', 'их появление выключено в коде погоды', 'their spawning is commented out in the weather script')),
         (('Торговий пост, монети', 'Торговый пост, монеты', 'Trading post, coins'), ('згенерована карта не має посту', 'на сгенерированной карте поста нет', 'the generated map has no post')),
         (('Мана-жили та кристали', 'Мана-жилы и кристаллы', 'Mana deposits and crystals'), ('бувають лише на готових картах, яких немає', 'бывают только на готовых картах, которых нет', 'only hand-made maps have them, and there are none')),

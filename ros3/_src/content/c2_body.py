@@ -93,11 +93,11 @@ def damage(b):
          'Times are for the torso; the head doubles them and a limb halves them. Armour never removes a hit entirely: at least 0.125 gets through. '
          'Protection values are on @armour; every hit the armour really blocks wears it, and in the end it breaks.'))
     b.h(('Втрата кінцівки', 'Потеря конечности', 'Losing a limb'))
-    b.p(('На 0 здоров\'я кінцівка з живої плоті перестає слухатися. Щоб відірвати, треба вибити ще: людську руку 3, ногу 2, голову 3, тулуб 4. '
+    b.p(('На 0 здоров\'я кінцівка з живої плоті перестає слухатися. Щоб відірвати, треба вибити ще: людську руку 3, ногу 2, голову 3, тулуб 12 (у гнилого 4). '
          'Дерев\'яні, кам\'яні, металеві, золоті й примарні руки та ноги відлітають одразу на нулі. Добитий тулуб — тіло зникає, а з нього випадають цілі кінцівки.',
-         'На 0 здоровья конечность из живой плоти перестаёт слушаться. Чтобы оторвать, нужно выбить ещё: человеческую руку 3, ногу 2, голову 3, туловище 4. '
+         'На 0 здоровья конечность из живой плоти перестаёт слушаться. Чтобы оторвать, нужно выбить ещё: человеческую руку 3, ногу 2, голову 3, туловище 12 (у гнилого 4). '
          'Деревянные, каменные, металлические, золотые и призрачные руки и ноги отлетают сразу на нуле. Добитое туловище — тело исчезает, из него выпадают целые конечности.',
-         'At 0 health a living limb stops obeying. To tear it off you must deal more: 3 for a human arm, 2 for a leg, 3 for the head, 4 for the torso. '
+         'At 0 health a living limb stops obeying. To tear it off you must deal more: 3 for a human arm, 2 for a leg, 3 for the head, 12 for the torso (4 for a rotten one). '
          'Wooden, stone, metal, gold and wraith arms and legs come off right at zero. A finished torso destroys the body, dropping its intact limbs.'))
     b.h(('Кров і сік', 'Кровь и сок', 'Blood and sap'))
     b.ul(('Колючий удар по живій плоті дає кровотечу «шкода × 4», ріжучий — «× 2», відірвана кінцівка — ще 40.',
@@ -200,7 +200,7 @@ def food(b):
     b.ul(('М\'ясо від 80 — поволі гоїться найслабша частина тіла. Лежачи в ліжку з м\'ясом від 60, гоїтесь ще.',
           'Мясо от 80 — понемногу заживает самая слабая часть тела. Лёжа в кровати с мясом от 60, заживаете ещё.',
           'Meat of 80 or more slowly heals your weakest part. Lying in a bed with 60 or more heals more.'),
-         ("М'ясо відновлює кров, коли її менше 100 і немає кровотечі (або просто тратиться, якщо його не менше, ніж крохмалю); зелень так само відновлює сік дерев'яним тілам. У холоді травлення швидше.", 'Мясо восстанавливает кровь, когда её меньше 100 и нет кровотечения (или просто тратится, если его не меньше крахмала); зелень так же восстанавливает сок деревянным телам. На холоде пищеварение быстрее.', 'Meat rebuilds blood while it is below 100 and you are not bleeding (and is spent anyway while it is at least as high as starch); greens rebuild sap in wooden bodies the same way. Cold speeds digestion up.'),
+         ("М'ясо відновлює кров, коли її менше 100 і немає кровотечі (або просто тратиться, якщо його не менше, ніж крохмалю); зелень так само відновлює сік дерев'яним тілам. У холоді травлення швидше. Кожне травлення повертає по 2 крові чи соку.", 'Мясо восстанавливает кровь, когда её меньше 100 и нет кровотечения (или просто тратится, если его не меньше крахмала); зелень так же восстанавливает сок деревянным телам. На холоде пищеварение быстрее. Каждое пищеварение возвращает по 2 крови или сока.', 'Meat rebuilds blood while it is below 100 and you are not bleeding (and is spent anyway while it is at least as high as starch); greens rebuild sap in wooden bodies the same way. Cold speeds digestion up. Each digestion returns 2 blood or sap.'),
          ('Усі три запаси ≤ 20 — голод калічить тулуб і кінцівки.', 'Все три запаса ≤ 20 — голод калечит туловище и конечности.', 'All three at 20 or less: starvation damages torso and limbs.'))
     b.p(('Їсти: візьміть страву в руки й застосуйте закляття <b>Eat</b> {=EatIcon} (є в кожного; поставте на панель або натисніть у меню).',
          'Есть: возьмите блюдо в руки и примените заклинание <b>Eat</b> {=EatIcon} (есть у каждого; поставьте на панель или нажмите в меню).',
