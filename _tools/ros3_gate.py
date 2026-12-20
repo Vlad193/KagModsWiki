@@ -50,6 +50,9 @@ REDIRECT = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title
             '<a href="ru/spoilers.html">Русский</a></p></body></html>\n')
 
 
+EYE = ('M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z')
+
+
 def read(path):
     with open(path, encoding='utf-8', newline='') as f:
         return f.read()
@@ -67,10 +70,16 @@ if 'data-gate' not in text:
     text = text.replace('href="../index.html"', 'href="../../index.html"')
     text = re.sub(r'(href|src)="\.\./assets/', r'\1="../../assets/', text)
     text = re.sub(r'(href|src)="assets/', r'\1="../assets/', text)
+    text = text.replace('url(assets/', 'url(../assets/')
     text = re.sub(r'(href|src)="en/', r'\1="', text)
     text = re.sub(r'href="(ua|ru)/', r'href="../\1/', text)
     text = text.replace('data-root="en/"', 'data-root=""')
     write(os.path.join(WIKI, 'en', 'index.html'), text)
+
+# (also repairs a home page moved by an earlier version of this script)
+home = os.path.join(WIKI, 'en', 'index.html')
+fixed = read(home).replace('url(assets/', 'url(../assets/')
+write(home, fixed)
 
 # 2. links to the old English home
 for lang in ('en', 'ua', 'ru'):
@@ -82,8 +91,30 @@ for lang in ('en', 'ua', 'ru'):
         path = os.path.join(folder, name)
         old = read(path)
         new = old.replace('href="../index.html"', 'href="%s"' % target)
+        if 'data-spoil' not in new:
+            new = re.sub(r'(<nav id="tree"><a class="home[^"]*" href="[^"]*">.*?</a>)', lambda m: m.group(1) + (
+                '<a class="home" data-spoil="1" href="spoilers.html"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true">'
+                '<path d="%s"/></svg>%s</a>' % (EYE, TEXT[lang][1])), new, count=1, flags=re.S)
         if new != old:
             write(path, new)
+
+# 2b. a warning block under the banner of each home page
+BOX = {
+    'en': ('This wiki reveals the whole game: secrets, hidden places and rare items. If you are only starting, use the beginner guide instead.',
+           'Go to the beginner guide'),
+    'ua': ('Ця вікі розкриває всю гру: таємниці, приховані місця й рідкісні предмети. Якщо ви тільки починаєте, скористайтеся посібником для початківців.',
+           'Перейти до посібника для початківців'),
+    'ru': ('Эта вики раскрывает всю игру: секреты, скрытые места и редкие предметы. Если вы только начинаете, воспользуйтесь руководством для новичков.',
+           'Перейти к руководству для новичков'),
+}
+for lang, (msg, btn) in BOX.items():
+    path = os.path.join(WIKI, lang, 'index.html')
+    text = read(path)
+    if 'data-spoilbox' not in text:
+        box = ('<div class="warn" data-spoilbox="1"><b>%s</b> %s<div class="cta" style="justify-content:flex-start;margin-top:12px">'
+               '<a href="../../ros3ns/%sindex.html">%s</a></div></div>' % (TEXT[lang][2], msg, '' if lang == 'en' else lang + '/', btn))
+        text = text.replace('<h2>', box + '<h2>', 1)
+        write(path, text)
 
 # 3. warning pages (same header as the other pages, minus menu and search) and the redirect
 def header(lang):
