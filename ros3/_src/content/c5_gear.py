@@ -152,9 +152,17 @@ def staffs(b):
         ('{i_blood_staff} Blood', '<b>Hemoric Bolt</b> {c_blood_bolt}', ('5 крові', '5 крови', '5 blood'), ('Залп кривавих стріл: @blood.', 'Залп кровавых стрел: @blood.', 'A volley of blood bolts: @blood.')),
         ('{i_gold_staff} Gold', '<b>Light Beam</b> {=LightBeam}', ('1 світла; вдень 0', '1 света; днём 0', '1 light; 0 by day'), ('Промінь: @light.', 'Луч: @light.', 'Beam: @light.')),
         ('{i_spirit_staff} Spirit', '<b>Siphon</b>', '—', ('Тягне ектоплазму з привидів і духів-вартових у конусі 45° на 5 блоків; збирається дотиком, не діє при 1000 ектоплазми. Поки посох у руці, ви бачите духів (Spirit Vision).', 'Тянет эктоплазму из призраков и духов-стражей в конусе 45° на 5 блоков; собирается касанием, не работает при 1000 эктоплазмы. Пока посох в руке, вы видите духов (Spirit Vision).', 'Draws ectoplasm from ghosts and guardian spirits in a 45° cone out to 5 tiles; collected on contact, unusable at 1000 ectoplasm. While the staff is in hand you see spirits (Spirit Vision).')),
+        ('{i_dark_staff} Dark', '<b>Persistent Orb</b> {=CorruptOrb}', ('1 темряви; 0 у темряві (немає ні дня, ні світла біля вас)', '1 тьмы; 0 в темноте (нет ни дня, ни света рядом с вами)', '1 darkness; free in the dark (no daylight and no light around you)'),
+         ('Темна куля прямо вперед: пролітає крізь ворогів і шкодить дотиком, а влучивши в рельєф, прилипає на 10 с і лишається міною для тих, хто торкнеться. Перехоплений снаряд (Vortex, стріла) обеззброює її. Шкода росте з силою Dark.',
+          'Тёмный шар прямо вперёд: пролетает сквозь врагов и вредит касанием, а попав в рельеф, прилипает на 10 с и остаётся миной для тех, кто коснётся. Перехваченный снаряд (Vortex, стрела) обезвреживает её. Урон растёт с силой Dark.',
+          'A dark orb straight ahead: it passes through enemies hurting on contact, and when it hits terrain it sticks for 10 s as a mine for anyone who touches it. Intercepting it (Vortex, an arrow) disarms it. Damage grows with Dark power.')),
         (('Усі інші', 'Все остальные', 'All others'), '<b>Magic Missile</b> {=MagicMissileIcon}', ('1 життя', '1 жизнь', '1 life'), ('Магічні стріли: @magic.', 'Магические стрелы: @magic.', 'Magic bolts: @magic.')),
     ))
 
+    b.h(('Bright Beacon у руці', 'Bright Beacon в руке', 'Bright Beacon in hand'))
+    b.p(('Світну кульку {=lo_icon} <b>Bright Beacon</b> із Light-шляху можна підняти: вона стає посохом без злиття (Combine немає). У руці вона дає той самий <b>Light Beam</b>, що й Gold Staff, але без безкоштовного дня, і ще тримає на відстані тих, хто боїться світла, у радіусі 64 px (8 блоків).',
+         'Светящийся шарик {=lo_icon} <b>Bright Beacon</b> с Light-пути можно поднять: он становится посохом без слияния (Combine нет). В руке он даёт тот же <b>Light Beam</b>, что и Gold Staff, но без бесплатного дня, и ещё держит на расстоянии тех, кто боится света, в радиусе 64 px (8 блоков).',
+         'The glowing orb {=lo_icon} <b>Bright Beacon</b> from the Light path can be picked up: it becomes a staff that cannot be combined (no Combine). In hand it gives the same <b>Light Beam</b> as the Gold Staff but without the free daytime casting, and also keeps away those who fear light within 64 px (8 tiles).'))
 
 @page('ward', ('Обереги', 'Обереги', 'Wards'), ('Тотеми з аурою на вісім стихій', 'Тотемы с аурой восьми стихий', 'Totems with an aura, one per element'))
 def ward(b):
