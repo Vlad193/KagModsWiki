@@ -7,7 +7,7 @@ Safe to run repeatedly.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WIKIS = ('ros3', 'kiwi', 'tcr', 'ww')
+WIKIS = ('ros3', 'ros3ns', 'kiwi', 'tcr', 'ww')
 # wikis with a page that gets its own tab under Home and a button on the home page
 TABS = {'ww': 'book'}
 LABELS = {'uk': 'Всі моди', 'ru': 'Все моды', 'en': 'All mods'}
@@ -43,6 +43,8 @@ def own_tab(text, tab):
 def patch(path):
     with open(path, encoding='utf-8', newline='') as f:
         old_text = f.read()
+    if 'data-gate' in old_text:
+        return False
     # the "Home" entry of the site tree gets the Home icon
     text = re.sub(r'(<a class="home[^"]*" href="[^"]*">)\u2302 ', lambda m: m.group(1) + HOME, old_text)
     if 'class="allmods"' not in text:

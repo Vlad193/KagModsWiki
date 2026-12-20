@@ -1,0 +1,76 @@
+{
+ "name": "Realm of Secrets",
+ "badge": "3",
+ "version": "v14",
+ "short": "RoS3",
+ "tagline": {
+  "ua": "Вікі моду для King Arthur's Gold: тіло з окремих частин, виживання й перші кроки в Realm of Secrets 3.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">",
+  "ru": "Вики мода для King Arthur's Gold: тело из отдельных частей, выживание и первые шаги в Realm of Secrets 3.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">",
+  "en": "Wiki for a King Arthur's Gold mod: a body made of parts, survival and the first steps in Realm of Secrets 3.<br><img src=\"assets/img/home_bodies.png\" alt=\"\" style=\"image-rendering:pixelated;max-width:100%;margin-top:14px\">"
+ },
+ "footer": {
+  "ua": "Складено з коду моду ROS_v14. У грі не перевірено.",
+  "ru": "Составлено по коду мода ROS_v14. В игре не проверено.",
+  "en": "Compiled from the ROS_v14 mod code. Not tested in game."
+ },
+ "cta": [
+  {
+   "page": "start",
+   "label": {
+    "ua": "Почати грати",
+    "ru": "Начать играть",
+    "en": "Start playing"
+   }
+  },
+  {
+   "page": "craft",
+   "label": {
+    "ua": "Перший крафт",
+    "ru": "Первый крафт",
+    "en": "First crafting"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "begin",
+   "title": {
+    "ua": "Початок",
+    "ru": "Начало",
+    "en": "Getting started"
+   },
+   "pages": [
+    "about",
+    "start",
+    "controls",
+    "health",
+    "food",
+    "craft",
+    "night"
+   ]
+  }
+ ],
+ "pages": {
+  "about": {
+   "icon": "p_about.png"
+  },
+  "start": {
+   "icon": "p_start.png"
+  },
+  "controls": {
+   "icon": "p_controls.png"
+  },
+  "health": {
+   "icon": "p_health.png"
+  },
+  "food": {
+   "icon": "p_food.png"
+  },
+  "craft": {
+   "icon": "p_craft.png"
+  },
+  "night": {
+   "icon": "p_night.png"
+  }
+ }
+}
