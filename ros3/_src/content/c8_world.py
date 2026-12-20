@@ -2,13 +2,16 @@
       ('Карти й час', 'Карты и время', 'Maps and time'))
 def world(b):
     b.h(('Ротація', 'Ротация', 'Rotation'))
-    b.p(('Карта щоразу нова: згенерована 500×124 із плиток 4×4 блоки: 3–6 областей зліва направо (луки, ліс, пустеля, джунглі, океан), пагорби, печери, тунелі, жили руди, руїни стін, водойми й помости. Готових карт у ротації немає.',
-         'Карта каждый раз новая: сгенерированная 500×124 из плиток 4×4 блока: 3–6 областей слева направо (луга, лес, пустыня, джунгли, океан), холмы, пещеры, туннели, жилы руды, руины стен, водоёмы и мостки. Готовых карт в ротации нет.',
-         'The map is new every time: a generated 500×124 world stitched from 4×4-block tiles: 3 to 6 regions from left to right (grassland, forest, desert, jungle, ocean), hills, caves, tunnels, ore veins, wall ruins, ponds and piers. There are no hand-made maps in the rotation.'))
+    b.p(('Карта щоразу нова: згенерована 500×124 із плиток 4×4 блоки: 3–6 областей зліва направо (луки, ліс, пустеля, джунглі, океан), пагорби, печери, тунелі, жили руди, руїни стін, водойми й помости. Дно карти — бедрок, а в одній печері біля дна стоїть єдиний меморіальний камінь {b_memorial} (@spirit). Готових карт у ротації немає.',
+         'Карта каждый раз новая: сгенерированная 500×124 из плиток 4×4 блока: 3–6 областей слева направо (луга, лес, пустыня, джунгли, океан), холмы, пещеры, туннели, жилы руды, руины стен, водоёмы и мостки. Дно карты — бедрок, а в одной пещере у дна стоит единственный мемориальный камень {b_memorial} (@spirit). Готовых карт в ротации нет.',
+         'The map is new every time: a generated 500×124 world stitched from 4×4-block tiles: 3 to 6 regions from left to right (grassland, forest, desert, jungle, ocean), hills, caves, tunnels, ore veins, wall ruins, ponds and piers. The bottom is bedrock, and one cave near the bottom holds the only memorial stone on the map {b_memorial} (@spirit). There are no hand-made maps in the rotation.'))
     b.p(('Гравці з\'являються на випадковій безпечній землі, не біля самих країв карти (зазвичай не ближче 20 блоків).', 'Игроки появляются на случайной безопасной земле, не у самых краёв карты (обычно не ближе 20 блоков).', 'Players spawn on random safe ground, away from the map edges (usually at least 20 tiles).'))
     b.note(('Перемоги в режимі немає: раунд закінчують голосуванням «Next Map» (не частіше ніж раз на 10 хвилин; генерується нова карта) або адмін.',
             'Победы в режиме нет: раунд заканчивают голосованием «Next Map» (не чаще раза в 10 минут; генерируется новая карта) или админ.',
             'The mode has no victory condition: a round ends with a "Next Map" vote (at most every 10 minutes; a new map is generated) or by an admin.'))
+    b.note(('<b>Голосування.</b> Є «Kick» (бан на 30 хвилин; за гріфінг, тімкілінг чи AFK голосують лише свої) і «Next Map». Меню «Surrender» у коді закоментоване.',
+            '<b>Голосования.</b> Есть «Kick» (бан на 30 минут; за гриферство, тимкилл или AFK голосуют только свои) и «Next Map». Меню «Surrender» в коде закомментировано.',
+            '<b>Votes.</b> There are "Kick" (a 30-minute ban; for griefing, team killing or AFK only your own side votes) and "Next Map". The "Surrender" menu entry is commented out in the code.'))
     b.h(('Доба', 'Сутки', 'Day cycle'))
     b.ul(('Доба триває 15 хвилин: ігрова година — 37.5 с. Старт раунду — світанок (06:00), годинник у кутку.',
           'Сутки длятся 15 минут: игровой час — 37.5 с. Старт раунда — рассвет (06:00), часы в углу.',
@@ -159,6 +162,15 @@ def plants(b):
     b.warn(('Дерево життя одне на карту. Воно прив\'язує людей у межах 96 px і тягне з них по 1 життя за секунду, доки не набере 500. Life Flow дозволяє тягнути назад (@soul).',
             'Дерево жизни одно на карту. Оно привязывает людей в пределах 96 px и тянет из них по 1 жизни в секунду, пока не наберёт 500. Life Flow позволяет тянуть обратно (@soul).',
             'There is one Life Tree per map. It binds people within 96 px and drains 1 life a second from them until it holds 500. Life Flow lets you pull it back (@soul).'))
+    b.ul(('<b>Дерево життя б\'ється у відповідь.</b> Кожен удар по ньому (не вогнем) випускає над ним Wisp\'s Kiss (раз на 0.5 с, 1 життя дерева), а коли дерево тримає понад 100 життя і удар сильніший за 1.5 — ще й дві великі кулі Unnerving Cage (100 життя, раз на 15 с); його іскри летять на нападника.',
+          '<b>Дерево жизни бьёт в ответ.</b> Каждый удар по нему (не огнём) выпускает над ним Wisp\'s Kiss (раз в 0.5 с, 1 жизнь дерева), а когда дерево держит больше 100 жизни и удар сильнее 1.5 — ещё и два больших шара Unnerving Cage (100 жизни, раз в 15 с); его искры летят на нападающего.',
+          '<b>The Life Tree strikes back.</b> Every hit on it (except fire) sends a Wisp\'s Kiss up (once per 0.5 s, 1 life from the tree), and if the tree holds over 100 life and the blow is stronger than 1.5 it also fires two large Unnerving Cage orbs (100 life, once per 15 s); its sparks fly at the attacker.'),
+         ('Нападник із душею прив\'язується до дерева й втрачає по 1 життя за такт, поки душа не скінчиться: ці втрати йдуть дереву навіть коли воно повне.',
+          'Нападающий с душой привязывается к дереву и теряет по 1 жизни за такт, пока душа не кончится: эти потери идут дереву даже когда оно полное.',
+          'An attacker with a soul is bound to the tree and loses 1 life a tick until the soul is empty; the tree takes it even when it is full.'),
+         ('Дикі вогники з дерева виходять, лише коли в ньому понад 900 життя, і кожен коштує дереву своєї душі.',
+          'Дикие огоньки из дерева выходят, лишь когда в нём больше 900 жизни, и каждый стоит дереву своей души.',
+          'Wild wisps leave the tree only while it holds over 900 life, and each costs the tree its own soul.'))
     b.p(('Живі рослини час від часу пускають <b>есенцію природи</b> — її видно лише з природним зором. Вона тече по ланцюжку рослин у вівтар Nature (@nature).',
          'Живые растения время от времени выпускают <b>эссенцию природы</b> — её видно лишь природным зрением. Она течёт по цепочке растений в алтарь Nature (@nature).',
          'Living plants release <b>nature essence</b> now and then, visible only with nature sight. It flows along a chain of plants into a Nature altar (@nature).'))
@@ -177,10 +189,19 @@ def animals(b):
         (('{c_shark} Акула', '{c_shark} Акула', '{c_shark} Shark'), '—', ('лише у воді згенерованої карти', 'только в воде сгенерированной карты', 'in the generated map\'s water')),
         (('{c_bison} Бізон', '{c_bison} Бизон', '{c_bison} Bison'), ('стейки {i_steak} і 4 шкіри {i_bison_leather}', 'стейки {i_steak} и 4 шкуры {i_bison_leather}', 'steaks {i_steak} and 4 hides {i_bison_leather}'), ('можна їздити верхи', 'можно ездить верхом', 'can be ridden')),
         (('{c_bat} Кривавий кажан', '{c_bat} Кровавая мышь', '{c_bat} Blood bat'), '—', ('прилітає з кривавим дощем і нападає зграями: @nights', 'прилетает с кровавым дождём и нападает стаями: @nights', 'arrives with blood rain and attacks in flocks: @nights')),
-        (('{c_landfish} LandFish', '{c_landfish} LandFish', '{c_landfish} LandFish'), ('{i_weak_gem} кожні 5 хв і після смерті', '{i_weak_gem} каждые 5 мин и после смерти', '{i_weak_gem} every 5 min and on death'), ('створюється в алхімії (@alchemy); можна їздити', 'создаётся в алхимии (@alchemy); можно ездить', 'made by alchemy (@alchemy); rideable')),
+        (('{c_landfish} LandFish', '{c_landfish} LandFish', '{c_landfish} LandFish'), ('{i_weak_gem} кожні 5 хв і після смерті', '{i_weak_gem} каждые 5 мин и после смерти', '{i_weak_gem} every 5 min and on death'), ('створюється в алхімії (@alchemy)', 'создаётся в алхимии (@alchemy)', 'made by alchemy (@alchemy)')),
         ('{c_slime} Slime', ('сік при дотику', 'сок при касании', 'sap on touch'), ('зливаються до розміру 8 й діляться від ударів', 'сливаются до размера 8 и делятся от ударов', 'merge up to size 8 and split when hurt')),
         ('{c_ent} Ent', ('+10 соку тим, хто поруч', '+10 сока тем, кто рядом', '+10 sap to those nearby'), ('кусає чужих; здоров\'я від кількості дерева', 'кусает чужих; здоровье от количества дерева', 'bites strangers; health depends on the wood used')),
     ))
+    b.ul(('<b>Здоров\'я</b>: курка й LandFish 6, риба 4, бізон 32, акула 48, кажан 2.',
+          '<b>Здоровье</b>: курица и LandFish 6, рыба 4, бизон 32, акула 48, летучая мышь 2.',
+          '<b>Health</b>: chicken and LandFish 6, fish 4, bison 32, shark 48, bat 2.'),
+         ('<b>Верхи.</b> На бізоні чи акулі їхати може будь-хто з тулубом (чужу звірину не обрати, лише нічию). Курку, рибу й LandFish осідлають лише тіла з тулубом феї чи гобліна, а таких тіл у грі немає, тож на практиці їх не осідлати.',
+          '<b>Верхом.</b> На бизоне или акуле ехать может любой с туловищем (чужого зверя нельзя, только ничьего). Курицу, рыбу и LandFish седлают лишь тела с туловищем феи или гоблина, а таких тел в игре нет, так что на практике их не оседлать.',
+          '<b>Riding.</b> Anyone with a torso can ride a bison or shark (an owned animal only for friends). Chickens, fish and LandFish take only fairy or goblin torsos, and no such body exists in the game, so in practice they cannot be ridden.'),
+         ('Дикий бізон перші 3 с не слухається, потім ви керуєте ним лише ліворуч-праворуч (він виконує команди не завжди), ↑ — зіскочити. Коли він рухається, за 3 с після посадки він скидає вершника: приручити його в моді нічим.',
+          'Дикий бизон первые 3 с не слушается, потом вы управляете им лишь влево-вправо (он выполняет команды не всегда), ↑ — спрыгнуть. Когда он движется, через 3 с после посадки он сбрасывает наездника: приручить его в моде нечем.',
+          'A wild bison ignores you for the first 3 s, then you steer it left and right only (it obeys only some of the time), up jumps off. Once it is moving it throws the rider 3 s after mounting: the mod has no way to tame it.'))
 
 
 @page('ghosts', ('Привиди та духи', 'Призраки и духи', 'Ghosts and spirits'), ('Що відбувається після смерті', 'Что происходит после смерти', 'What happens after death'),
@@ -234,23 +255,41 @@ def beings(b):
          ('Літає; у темряві й воді проходить крізь стіни. ЛКМ — кулі темряви, ПКМ — щупальце. Темрява лікує його й є його боєзапасом; світло з\'їдає.',
           'Летает; в темноте и воде проходит сквозь стены. ЛКМ — шары тьмы, ПКМ — щупальце. Тьма лечит его и служит боезапасом; свет съедает.',
           'It flies and passes through walls in the dark and in water. Left click throws orbs of darkness, right click a tendril. Darkness is its health and ammunition; light eats it.'),
-         ('Кує для свити: перлину, темний меч і один на світ Shadow Blade.', 'Куёт для свиты: жемчужину, тёмный меч и один на мир Shadow Blade.', 'It forges pearls, dark swords and the one Shadow Blade for followers.'),
-         ('Гинучи, залишає нове темне осердя.', 'Погибая, оставляет новое тёмное ядро.', 'When it dies it leaves a new dark core.'))
+         ('Кує для свити (меню Abilities): Concentrate Darkness — перлина, 50 темряви; Forge Dark Sword — темний меч, 50 (вбивство ним дає зайву темряву, меч прив\'язаний до кувача); Forge Dark Great-Blade — єдиний на світ Shadow Blade, 200.', 'Куёт для свиты (меню Abilities): Concentrate Darkness — жемчужина, 50 тьмы; Forge Dark Sword — тёмный меч, 50 (убийство им даёт лишнюю тьму, меч привязан к кузнецу); Forge Dark Great-Blade — единственный в мире Shadow Blade, 200.', 'It forges for followers (Abilities menu): Concentrate Darkness, a pearl for 50 darkness; Forge Dark Sword, a dark sword for 50 (kills with it grant extra darkness, and the sword is bound to its forger); Forge Dark Great-Blade, the only Shadow Blade in the world, for 200.'),
+         ('Гинучи, залишає нове темне осердя.', 'Погибая, оставляет новое тёмное ядро.', 'When it dies it leaves a new dark core.'),
+         ('Здоров\'я 100. Стартує з 1000 темряви й гине, коли вона скінчиться; при появі випускає вісім хвиль темряви. Лікується по 1 здоров\'я за 14 тіків ціною 1 темряви.',
+          'Здоровье 100. Стартует с 1000 тьмы и гибнет, когда она кончится; при появлении выпускает восемь волн тьмы. Лечится по 1 здоровью за 14 тиков ценой 1 тьмы.',
+          'Health 100. It starts with 1000 darkness and dies when it is gone; on arrival it releases eight waves of darkness. It heals 1 health every 14 ticks for 1 darkness.'),
+         ('Крізь стіни проходить лише там, де темно (світло ≤ 64) або у воді; на світлі стіни її зупиняють, а темрява тане по 1 за 20 с. Не стикається з іншими тілами.',
+          'Сквозь стены проходит лишь там, где темно (свет ≤ 64) или в воде; на свету стены её останавливают, а тьма тает по 1 за 20 с. Не сталкивается с другими телами.',
+          'It passes through walls only where it is dark (light ≤ 64) or in water; in the light walls stop it and darkness drains 1 every 20 s. It collides with no other body.'),
+         ('ЛКМ — залп із п\'яти <b>Persistent Orb</b> (кожні 1/3 с по одній, 1 темряви за залп): куля пролітає крізь ворогів, прилипає до рельєфу на 10 с, шкодить дотиком і вибухає від щупальця. ПКМ — щупальце Tendrils of Pain раз на 0.5 с, від 10 темряви, 1 темряви за раз. Світловий промінь знімає темряву (десята частина дози за раз).',
+          'ЛКМ — залп из пяти <b>Persistent Orb</b> (каждые 1/3 с по одному, 1 тьмы за залп): шар пролетает сквозь врагов, прилипает к рельефу на 10 с, вредит касанием и взрывается от щупальца. ПКМ — щупальце Tendrils of Pain раз в 0.5 с, от 10 тьмы, 1 тьмы за раз. Луч света снимает тьму (десятая доля дозы за раз).',
+          'Left click fires a volley of five <b>Persistent Orbs</b> (one every 1/3 s, 1 darkness per volley): an orb passes through enemies, sticks to terrain for 10 s, hurts on contact and detonates from a tendril. Right click throws Tendrils of Pain every 0.5 s, from 10 darkness up, 1 darkness each. Beams of light strip darkness (a tenth of a dose at a time).'))
     b.h(('Золота істота', 'Золотое существо', 'The golden being'))
     b.figs(('c_golden_being', ''))
     b.ul(('Як стати: торкнутися кулі Light-вівтаря з 1000 золота (@altar).', 'Как стать: коснуться шара Light-алтаря с 1000 золота (@altar).', 'Touch a Light altar orb holding 1000 gold (@altar) to become one.'),
          ('Світловий зір, потужність світлових заклять ×5, темрява на нього не діє. ЛКМ — довгий промінь, що палить темних і лікує інших.',
           'Световое зрение, мощь световых заклинаний ×5, тьма на него не действует. ЛКМ — длинный луч, жгущий тёмных и лечащий остальных.',
           'Light sight, light spells ×5, immune to darkness. Left click fires a long beam that sears the dark and heals the rest.'),
-         ('Набирає світло з куль вівтарів поруч, перелітає до них, викликає Golden Fish.', 'Набирает свет из шаров алтарей рядом, перелетает к ним, призывает Golden Fish.', 'Draws light from nearby orbs, flies to them, summons Golden Fish.'))
+         ('Набирає світло з куль вівтарів поруч, перелітає до них, викликає Golden Fish.', 'Набирает свет из шаров алтарей рядом, перелетает к ним, призывает Golden Fish.', 'Draws light from nearby orbs, flies to them, summons Golden Fish.'),
+         ('Здоров\'я 1000, власне світло радіусом 16 блоків, нейтральна команда. Промінь б\'є на 100 блоків, ширшає, поки ви тримаєте ЛКМ, і коштує 1 світла за секунду.',
+          'Здоровье 1000, собственный свет радиусом 16 блоков, нейтральная команда. Луч бьёт на 100 блоков, расширяется, пока вы держите ЛКМ, и стоит 1 света в секунду.',
+          'Health 1000, its own light with a 16-tile radius, a neutral team. The beam reaches 100 tiles, widens while you hold left click and costs 1 light a second.'),
+         ('Кажанів, темний стовп і злих привидів промінь шкодить (злий привид гине від будь-якого дотику, кажан отримує подвійно); решті віддає до 100 лікування за імпульс. Світло шкодить істоті темряви й тим, у кого понад 100 крові чи є темрява. Промінь у кулю вівтаря додає їй по 1 світла за секунду.',
+          'Летучих мышей, тёмный столб и злых призраков луч ранит (злой призрак гибнет от любого касания, мышь получает вдвое); остальных лечит до 100 за импульс. Свет вредит существу тьмы и тем, у кого больше 100 крови или есть тьма. Луч в шар алтаря добавляет ему по 1 света в секунду.',
+          'The beam hurts bats, the dark pillar and evil ghosts (an evil ghost dies at any touch, a bat takes double); everything else is restored for up to 100 a pulse. Light harms the dark being and anyone with over 100 blood or any darkness. Aimed at an altar orb it adds 1 light a second.'))
     b.h(('Істота природи', 'Существо природы', 'The nature being'))
     b.figs(('c_nature_being', ''))
-    b.ul(('Як стати: лише випадково, коли згасає привид (шанс 1 з 20, якщо на карті є рослини й такої істоти ще немає). Коштує одне життя.',
-          'Как стать: только случайно, когда угасает призрак (шанс 1 из 20, если на карте есть растения и такого существа ещё нет). Стоит одну жизнь.',
-          'Only by chance when a ghost fades (1 in 20, if the map has plants and no such being exists). It costs a life.'),
+    b.ul(('Як стати: лише випадково, коли згасає привид (шанс 1 з 20), якщо на сервері не менше 10 гравців, на карті є рослини й такої істоти (чи її могили) ще немає. З\'являється в найщільнішому скупченні рослин. Коштує одне життя; вийшли з сервера — істота гине.',
+          'Как стать: только случайно, когда угасает призрак (шанс 1 из 20), если на сервере не меньше 10 игроков, на карте есть растения и такого существа (или его могилы) ещё нет. Появляется в самом плотном скоплении растений. Стоит одну жизнь; вышли с сервера — существо гибнет.',
+          'Only by chance when a ghost fades (1 in 20), if the server has at least 10 players, the map has plants and no such being (or its grave) exists. It appears in the densest cluster of plants. It costs a life; if you leave the server it dies.'),
          ('Невидима для звичайних очей. Рухаючись, набирає «flow»; ЛКМ притягує ним предмети. Накладає природні закляття й Summon: Druid.',
           'Невидима обычному глазу. Двигаясь, набирает «flow»; ЛКМ притягивает им предметы. Колдует заклинания природы и Summon: Druid.',
-          'Invisible to ordinary eyes. Moving gathers "flow", which pulls objects with left click. It casts nature spells and Summon: Druid.'))
+          'Invisible to ordinary eyes. Moving gathers "flow", which pulls objects with left click. It casts nature spells and Summon: Druid.'),
+         ('Здоров\'я 10; на відкритому повітрі помалу лікується. Літає крізь стіни й рельєф, бачить привидів і есенцію природи, має планки Nature і Flow. Кожні 4 px руху дають 1 flow; ЛКМ тягне до курсора (радіус 4 блоки) вільні предмети, по 1 flow за такт.',
+          'Здоровье 10; на открытом воздухе понемногу лечится. Летает сквозь стены и рельеф, видит призраков и эссенцию природы, имеет полоски Nature и Flow. Каждые 4 px движения дают 1 flow; ЛКМ тянет к курсору (радиус 4 блока) свободные предметы, по 1 flow за такт.',
+          'Health 10; it slowly heals in open air. It flies through walls and ground, sees ghosts and nature essence, and has Nature and Flow bars. Every 4 px of movement gives 1 flow; left click drags loose objects toward the cursor (4-tile radius) for 1 flow a tick.'))
     b.h(('Інші духи', 'Другие духи', 'Other spirits'))
     b.p(('Злі привиди описані на сторінці @ghosts. Блукаючий привид і полтергейст {c_poltergeist} є у файлах, але їх ніщо не створює.',
          'Злые призраки описаны на странице @ghosts. Блуждающий призрак и полтергейст {c_poltergeist} есть в файлах, но их ничто не создаёт.',
@@ -266,18 +305,17 @@ def unknown(b):
     b.table((('Що', 'Что', 'What'), ('Чому', 'Почему', 'Why')), (
         ('{=AscendIcon} Ascend', ('лишилося в коді як заклинання посохів, але вивчити його не можна', 'осталось в коде как заклинание посохов, но изучить его нельзя', 'kept in the code as a staff spell, but it cannot be studied')),
         ('{=ImbueCorpse} Imbue: Corpse, {=GuardianSwitch} Guardian\'s Switch', ('перше вимагає «memories», яких ніхто не дає; друге — лише для прив\'язаного привида-канібала', 'первое требует «memories», которых никто не даёт; второе — только для привязанного призрака-каннибала', 'the first needs "memories" nothing grants; the second is only for a tethered cannibal ghost')),
-        ('{=CorruptOrb} Persistent Orb, {=CorruptTendril} Tendrils of Pain, {i_dark_staff} Greater Dark Staff', ('нікому не видаються', 'никому не выдаются', 'granted to nobody')),
+        ('{=CorruptOrb} Persistent Orb, {=CorruptTendril} Tendrils of Pain, {i_dark_staff} Greater Dark Staff', ('на панель заклять їх ніхто не отримує: ними б\'є лише істота темряви', 'на панель заклинаний их никто не получает: ими бьёт только существо тьмы', 'nobody gets them for the hotbar: only the dark being fires them')),
         (('Закляття Flow', 'Заклинания Flow', 'Flow spells'), ('лише Flow Vision, і той лише з книги; вівтар Flow нічого не робить', 'только Flow Vision, и то лишь из книги; алтарь Flow ничего не делает', 'only Flow Vision, and only from a book; the Flow altar does nothing')),
         ('{body_fairy} {body_goblin} {body_gnome}', ('тіла без джерела', 'тела без источника', 'bodies with no source')),
         ('{i_mat_bullet}', ('виливаються, але стріляти ними нічим', 'отливаются, но стрелять ими нечем', 'can be cast but nothing fires them')),
         ('Volatiles, Ekonomy, Mechanics, Minting', ('технології без застосування або без рецепта', 'технологии без применения или рецепта', 'tech with no use or no recipe')),
-        ('{i_grapple} {i_drill} {i_pirate_hat}', ('не крафтяться й не продаються', 'не крафтятся и не продаются', 'neither crafted nor sold')),
-        (('Меморіальний камінь {b_memorial}', 'Мемориальный камень {b_memorial}', 'Memorial stone {b_memorial}'), ('буває лише на готових картах, яких немає в ротації', 'бывает только на готовых картах, которых нет в ротации', 'only hand-made maps have it, and none is in the rotation')),
+        ('{i_drill} {i_pirate_hat}', ('не крафтяться й не продаються', 'не крафтятся и не продаются', 'neither crafted nor sold')),
+        (('Могила природи', 'Могила природы', 'Nature\'s Grave'), ('мала б з\'являтися, коли гине «викликана» істота природи, але ніщо не виставляє цей прапор: вона перетворила б усі рослини на колючки, відкопала б шахту до дна й розривала б усе в радіусі 20 блоків', 'должна была бы появляться, когда гибнет «призванное» существо природы, но ничто не ставит этот флаг: она превратила бы все растения в колючки, прорыла бы шахту до дна и рвала бы всё в радиусе 20 блоков', 'would appear when a "summoned" nature being dies, but nothing sets that flag: it would turn every plant into thorns, dig a shaft to the bottom and gib everything within 20 tiles')),
         (('Метеорити', 'Метеориты', 'Meteors'), ('їхню появу вимкнено в коді погоди', 'их появление выключено в коде погоды', 'their spawning is commented out in the weather script')),
         (('Торговий пост, монети', 'Торговый пост, монеты', 'Trading post, coins'), ('згенерована карта не має посту', 'на сгенерированной карте поста нет', 'the generated map has no post')),
         (('Мана-жили та кристали', 'Мана-жилы и кристаллы', 'Mana deposits and crystals'), ('бувають лише на готових картах, яких немає', 'бывают только на готовых картах, которых нет', 'only hand-made maps have them, and there are none')),
         (('Конвеєр, підйомник, дроппер, авто-пила', 'Конвейер, подъёмник, дроппер, авто-пила', 'Conveyor, climber, dropper, auto-saw'), ('блоби є, меню будівництва їх не пропонує', 'блобы есть, меню стройки их не предлагает', 'the blobs exist but no menu builds them')),
-        (('Класи будівельника, лицаря, лучника', 'Классы строителя, рыцаря, лучника', 'Builder, knight and archer classes'), ('залишки ванілі: усі гравці — «людина»', 'остатки ванили: все игроки — «человек»', 'vanilla leftovers: every player is a "humanoid"')),
     ))
     b.h(('Неперевірене', 'Непроверенное', 'Unverified'))
     b.ul(('Як саме голем зі штучною головою обирає, кого слухати: налаштування наказів схоже, не підключене.',

@@ -2,9 +2,9 @@
       ('Шкода, удари й що чим добувати', 'Урон, удары и что чем добывать', 'Damage, attacks and what gathers what'),
       ('Зброя', 'Оружие', 'Weapons'))
 def weapons(b):
-    b.p(('Шкода — повний удар звичайною людською рукою. Сильні кінцівки (метал, золото, камінь, канібал) множать її на 1.5. Зброю беруть у слот руки (@controls).',
-         'Урон — полный удар обычной человеческой рукой. Сильные конечности (металл, золото, камень, каннибал) умножают его на 1.5. Оружие берут в слот руки (@controls).',
-         'Damage is a full blow with an ordinary human arm. Strong limbs (metal, gold, stone, cannibal) multiply it by 1.5. Weapons go into a hand slot (@controls).'))
+    b.p(('Шкода — повний удар звичайною людською рукою. Сильні кінцівки (метал, золото, камінь, канібал) множать її на 1.5. Зброю беруть у слот руки (@controls). Частину зброї й броні безкоштовно дають класи при появі (@start).',
+         'Урон — полный удар обычной человеческой рукой. Сильные конечности (металл, золото, камень, каннибал) умножают его на 1.5. Оружие берут в слот руки (@controls). Часть оружия и брони бесплатно дают классы при появлении (@start).',
+         'Damage is a full blow with an ordinary human arm. Strong limbs (metal, gold, stone, cannibal) multiply it by 1.5. Weapons go into a hand slot (@controls). Spawn classes hand out some weapons and armour for free (@start).'))
     head = (('Зброя', 'Оружие', 'Weapon'), ('Шкода', 'Урон', 'Damage'), ('Особливість', 'Особенность', 'Notes'), ('Як отримати', 'Как получить', 'How to get it'))
     wood = ('з палиці {i_stick}', 'из палки {i_stick}', 'carved from a stick {i_stick}')
     table_ = ('стіл', 'стол', 'table')
@@ -31,11 +31,11 @@ def weapons(b):
         ('{i_pike} Pike', 1, ('найдовший укол', 'самый длинный укол', 'the longest stab'), anvil),
         ('{i_metal_shield} Metal Shield', '—', ('блокує з боку прицілу; вгору — планер, вниз — ковзання; відбиває вибух', 'блокирует со стороны прицела; вверх — планер, вниз — скольжение; отражает взрыв', 'blocks where you aim; up glides, down slides; rides explosions'), anvil),
         ('{i_bow} Bow', 1, ('стріли звичайні, водяні, вогняні, бомбові; довгий заряд — три постріли поспіль; недотягнута стріла — 0.5', 'стрелы обычные, водяные, огненные, бомбовые; долгий заряд — три выстрела подряд; недотянутая стрела — 0.5', 'normal, water, fire and bomb arrows; a long charge gives a triple shot; a weak arrow does 0.5'), table_),
-        ('{i_grapple} Grapple', '—', ('гак-кішка на ПКМ-слот', 'крюк-кошка', 'grappling hook'), ('лише з меню класів, якого в режимі немає', 'только из меню классов, которого в режиме нет', 'only from the class menu, which this mode lacks')),
+        ('{i_grapple} Grapple', '—', ('гак-кішка на ПКМ-слот', 'крюк-кошка', 'grappling hook'), ('лише з класу Archer (@start)', 'только из класса Archer (@start)', 'only from the Archer class (@start)')),
     ))
-    b.warn(('Стріл {i_mat_arrows} не крафтять і не продають. Їх носять лучники Корони (по 30, @crown); встромлені стріли можна підбирати.',
-            'Стрелы {i_mat_arrows} не крафтят и не продают. Их носят лучники Короны (по 30, @crown); воткнувшиеся стрелы можно подбирать.',
-            'Arrows {i_mat_arrows} are neither crafted nor sold. Crown archers carry 30 each (@crown); stuck arrows can be picked up again.'))
+    b.warn(('Стріл {i_mat_arrows} не крафтять і не продають. 60 штук (два стеки по 30) дає клас Archer (@start), по 30 носять лучники Корони (@crown); встромлені стріли можна підбирати.',
+            'Стрелы {i_mat_arrows} не крафтят и не продают. 60 штук (два стека по 30) выдаёт класс Archer (@start), по 30 носят лучники Короны (@crown); воткнувшиеся стрелы можно подбирать.',
+            'Arrows {i_mat_arrows} are neither crafted nor sold. The Archer class gives 60 (two stacks of 30, @start) and Crown archers carry 30 each (@crown); stuck arrows can be picked up again.'))
     b.h(('Бойові молоти', 'Боевые молоты', 'Warhammers'))
     b.p(('Дві руки. Удар іде знизу вгору й підкидає ціль, ламає споруди, двері, шипи, драбини й скрині — зокрема й свої. Збудовані блоки теж, але приблизно половину за удар; природний ґрунт і камінь гравцеві не піддаються. Кують на ковадлі (@anvil).',
          'Две руки. Удар идёт снизу вверх и подбрасывает цель, ломает постройки, двери, шипы, лестницы и сундуки — в том числе свои. Построенные блоки тоже, но примерно половину за удар; природный грунт и камень игроку не поддаются. Куют на наковальне (@anvil).',
@@ -84,7 +84,7 @@ def armour(b):
         ('{i_human_shirt} Human Jacket', 1, 6, rack),
         ('{i_bison_shirt} Hide Tunic', 1.5, 8, rack),
         ('{i_blood_shirt} Blood Shirt', 1.5, 8, ('@blood: Hemoric Congealing', '@blood: Hemoric Congealing', '@blood: Hemoric Congealing')),
-        ('{i_metal_armour} Metal Armour', 2, 12, anvil),
+        ('{i_metal_armour} Metal Armour', 2, 12, ('ковадло + Armour Tek; клас Knight (@start)', 'наковальня + Armour Tek; класс Knight (@start)', 'anvil + Armour Tek; the Knight class (@start)')),
         ('{i_gold_armour} Gold Armour', 2, 12, anvil),
     ))
     b.h(('Голова', 'Голова', 'Head'))
@@ -151,6 +151,7 @@ def staffs(b):
         ('{i_fire_staff} Fire', '<b>Searing Bolt</b> {=SearingBolt}', ('30 тепла', '30 тепла', '30 heat'), ('Вогняна куля: @heat.', 'Огненный шар: @heat.', 'Fireball: @heat.')),
         ('{i_blood_staff} Blood', '<b>Hemoric Bolt</b> {c_blood_bolt}', ('5 крові', '5 крови', '5 blood'), ('Залп кривавих стріл: @blood.', 'Залп кровавых стрел: @blood.', 'A volley of blood bolts: @blood.')),
         ('{i_gold_staff} Gold', '<b>Light Beam</b> {=LightBeam}', ('1 світла; вдень 0', '1 света; днём 0', '1 light; 0 by day'), ('Промінь: @light.', 'Луч: @light.', 'Beam: @light.')),
+        ('{i_spirit_staff} Spirit', '<b>Siphon</b>', '—', ('Тягне ектоплазму з привидів і духів-вартових у конусі 45° на 5 блоків; збирається дотиком, не діє при 1000 ектоплазми. Поки посох у руці, ви бачите духів (Spirit Vision).', 'Тянет эктоплазму из призраков и духов-стражей в конусе 45° на 5 блоков; собирается касанием, не работает при 1000 эктоплазмы. Пока посох в руке, вы видите духов (Spirit Vision).', 'Draws ectoplasm from ghosts and guardian spirits in a 45° cone out to 5 tiles; collected on contact, unusable at 1000 ectoplasm. While the staff is in hand you see spirits (Spirit Vision).')),
         (('Усі інші', 'Все остальные', 'All others'), '<b>Magic Missile</b> {=MagicMissileIcon}', ('1 життя', '1 жизнь', '1 life'), ('Магічні стріли: @magic.', 'Магические стрелы: @magic.', 'Magic bolts: @magic.')),
     ))
 

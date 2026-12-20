@@ -29,9 +29,9 @@ def build(b):
         ('{b_anvil} Anvil', ('2 {i_metal_bar_large} + Smithing Tek', '2 {i_metal_bar_large} + Smithing Tek', '2 {i_metal_bar_large} + Smithing Tek'), ('@anvil', '@anvil', '@anvil')),
     ))
     b.h(('Модулі', 'Модули', 'Modules'))
-    b.p(('Стіл, полиця, кухня, горно й алхімічна станція мають кнопку <b>Build Module</b> (якщо збоку вільно). Набір модулів залежить від споруди.',
-         'У стола, полки, кухни, горна и алхимической станции есть кнопка <b>Build Module</b> (если сбоку свободно). Набор модулей зависит от постройки.',
-         'Tables, shelves, kitchens, smelters and alchemy stations have a <b>Build Module</b> button when the side is clear. What you can fit depends on the structure.'))
+    b.p(('Стіл, полиця, кухня, горно й алхімічна станція мають кнопку <b>Build Module</b> (якщо збоку вільно). Набір модулів залежить від споруди; з кожного боку лише один модуль, а якщо місця немає, кнопка показує «no space».',
+         'У стола, полки, кухни, горна и алхимической станции есть кнопка <b>Build Module</b> (если сбоку свободно). Набор модулей зависит от постройки; с каждой стороны только один модуль, а если места нет, кнопка показывает «no space».',
+         'Tables, shelves, kitchens, smelters and alchemy stations have a <b>Build Module</b> button when the side is clear. What you can fit depends on the structure; each side takes one module, and a blocked side shows "no space".'))
     b.table((('Модуль', 'Модуль', 'Module'), ('Біля чого', 'У чего', 'Next to'), ('Ціна', 'Цена', 'Cost'), ('Для чого', 'Для чего', 'Use')), (
         ('{b_chair} Chair', ('усі п\'ять', 'все пять', 'all five'), '25 ' + W, ('сидіти', 'сидеть', 'sit')),
         ('{b_loom} Loom', ('стіл', 'стол', 'table'), '50 ' + W, ('волокно {i_fibre} → тканина {i_cloth}', 'волокно {i_fibre} → ткань {i_cloth}', 'fibre {i_fibre} → cloth {i_cloth}')),
@@ -157,9 +157,9 @@ def alchemy(b):
          'Клетка сбоку станции держит курицу или огонька. Раз в минуту забирайте из неё банку крови или банку огонька: тратится одна банка из станции, животное остаётся живым.',
          'A cage beside the station holds a chicken or a wisp. Once a minute collect a blood jar or wisp jar from it; one stored jar is used and the creature lives.'))
     b.h('LandFish')
-    b.p(('Сухопутна риба кожні 5 хвилин дає слабкий самоцвіт {i_weak_gem}, ще один лишає після смерті. На неї можна сісти. Кажани вважають її здобиччю.',
-         'Сухопутная рыба каждые 5 минут даёт слабый самоцвет {i_weak_gem}, ещё один оставляет после смерти. На неё можно сесть. Летучие мыши считают её добычей.',
-         'The landfish drops a weak gem {i_weak_gem} every 5 minutes and one more when it dies. You can ride it. Bats hunt it.'))
+    b.p(('Сухопутна риба кожні 5 хвилин дає слабкий самоцвіт {i_weak_gem}, ще один лишає після смерті. Сісти на неї можуть лише тіла з тулубом феї чи гобліна, яких у грі немає. Кажани вважають її здобиччю.',
+         'Сухопутная рыба каждые 5 минут даёт слабый самоцвет {i_weak_gem}, ещё один оставляет после смерти. Сесть на неё могут лишь тела с туловищем феи или гоблина, которых в игре нет. Летучие мыши считают её добычей.',
+         'The landfish drops a weak gem {i_weak_gem} every 5 minutes and one more when it dies. Only fairy or goblin torsos can ride it, and no such body exists in the game. Bats hunt it.'))
 
 
 @page('anvil', ('Ковадло', 'Наковальня', 'Anvil'), ('Що кують із кожного злитка', 'Что куют из каждого слитка', 'What each bar can be forged into'))

@@ -146,6 +146,18 @@ def spirit(b):
         ('<b>Spirit Vision</b>', pth('Harvest', 0, 'study'), '—', P, '—', ('Показує привидів, примарні кінцівки й блукаючі духи.', 'Показывает призраков, призрачные конечности и блуждающие духи.', 'Reveals ghosts, spectral limbs and wandering spirit.')),
     ))
 
+    b.h(('Меморіальний камінь', 'Мемориальный камень', 'The memorial stone'))
+    b.figs(('b_memorial', ('Меморіальний камінь', 'Мемориальный камень', 'Memorial stone')))
+    b.ul(('На кожній згенерованій карті стоїть один камінь, у печері біля дна (@world).',
+          'На каждой сгенерированной карте стоит один камень, в пещере у дна (@world).',
+          'Every generated map has one stone, in a cave near the bottom (@world).'),
+         ('У радіусі 8 блоків усі бачать привидів, примарні кінцівки, насіння смерті й духів-вартових, а на суші примарні кінцівки Manifest не їдять ектоплазму.',
+          'В радиусе 8 блоков все видят призраков, призрачные конечности, семена смерти и духов-стражей, а на суше призрачные конечности Manifest не едят эктоплазму.',
+          'Within 8 tiles everyone sees ghosts, spectral limbs, death seeds and guardian spirits, and on dry land Manifest wraith limbs eat no ectoplasm.'),
+         ('Краплі ектоплазми поблизу не зникають, а підтягуються до каменя. Привидів видно ширше, тож тут легко збирати XP шляхів Manifestation і Harvest (+50%, @magic).',
+          'Капли эктоплазмы поблизости не исчезают, а подтягиваются к камню. Призраков видно шире, так что здесь легко копить XP путей Manifestation и Harvest (+50%, @magic).',
+          'Ectoplasm drops nearby do not fade and are pulled toward the stone. Here the Manifestation and Harvest paths earn XP easily (+50%, @magic).'))
+
 
 @page('blood', ('Blood — кров', 'Blood — кровь', 'Blood — blood'), ('Лікування, крила, залежність', 'Лечение, крылья, зависимость', 'Healing, wings, addiction'))
 def blood_page(b):
